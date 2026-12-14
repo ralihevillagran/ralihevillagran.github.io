@@ -1,0 +1,558 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Difracción de la luz · Óptica</title><style>:root{--ink:#172e3e;--muted:#526776;--blue:#007e96;--soft:#f0f6f8;--line:#dce5ea}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;color:var(--ink);background:white;font:17px/1.8 system-ui,sans-serif}header{position:sticky;top:0;z-index:9;background:#fffffff5;border-bottom:1px solid var(--line);padding:18px 28px;display:flex;justify-content:space-between;align-items:center}header a{font-weight:750;letter-spacing:2px;text-decoration:none;color:var(--ink)}header small{font-weight:400;letter-spacing:0;margin-left:20px;color:var(--muted)}button{font:14px system-ui;background:white;border:1px solid var(--line);border-radius:6px;padding:10px 14px;cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #ca752e;outline-offset:3px}aside{position:fixed;top:76px;bottom:0;width:250px;padding:35px 22px;border-right:1px solid var(--line);overflow:auto}aside b,.eyebrow{font-size:12px;letter-spacing:2px;color:var(--blue)}nav{margin-top:15px}nav a{display:block;font-size:14px;padding:7px 10px;color:var(--muted);text-decoration:none;border-left:2px solid transparent}nav a:hover,nav a.active{background:var(--soft);border-color:var(--blue);color:var(--blue)}aside p{font-size:12px;border-top:1px solid var(--line);margin-top:25px;padding-top:20px;color:var(--muted)}main{margin-left:250px;padding:50px 7%;max-width:1400px}.hero h1{font:normal clamp(48px,6vw,80px)/1.08 Georgia,serif;letter-spacing:-2px;margin:25px 0}.hero em{color:var(--blue)}.intro{font-size:20px;color:var(--muted);max-width:680px}.cta{display:inline-block;background:var(--ink);color:white;padding:10px 17px;border-radius:5px;text-decoration:none;margin:15px 20px 18px 0}.hero>a:not(.cta){font-size:14px;color:var(--ink)}#cover{width:100%;height:150px;display:block;border-radius:8px;margin:20px 0 35px}.notice{border-left:3px solid var(--blue);background:var(--soft);padding:18px 22px;font-size:15px}section{padding:55px 0 25px;border-bottom:1px solid var(--line)}h2{font:36px/1.2 Georgia,serif;margin:12px 0 28px}h3{font-size:21px;margin-top:30px}.ref{color:var(--blue);font-size:12px;letter-spacing:1.8px}.eq{font:23px/1.65 Georgia,serif;text-align:center;padding:20px;background:var(--soft);border-radius:6px;overflow:auto;margin:22px 0}.eq small{display:block;font:14px/1.6 system-ui;color:var(--muted);margin-top:10px}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;line-height:1.2;margin:0 4px;text-align:center}.frac span:first-child{border-bottom:1px solid;padding-bottom:3px}.frac span:last-child{padding-top:3px}.example,details{border:1px solid var(--line);border-radius:6px;padding:20px 24px;margin:25px 0}.example>b{color:var(--blue)}summary{cursor:pointer;font-weight:650}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px;margin:25px 0}td,th{padding:12px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--soft)}.key{border-left:3px solid #b76b36;padding:12px 20px;background:#fff8f1}.lab{border:1px solid #cadce3;border-radius:9px;margin:35px 0;overflow:hidden}.lab header{position:static;padding:15px 20px;background:var(--soft)}.lab h3{margin:0;font-size:18px}.lab canvas{display:block;width:100%;height:290px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:20px 24px}label{font-size:14px;color:var(--muted)}output{display:block;color:var(--ink);font-size:19px;font-weight:650}input{width:100%;accent-color:var(--blue)}.result{margin:0 24px 15px;padding-top:15px;border-top:1px solid var(--line);color:var(--blue);font-size:16px}.caption{padding:0 24px 18px;font-size:13px;color:var(--muted)}footer{font-size:13px;color:var(--muted);margin-top:45px}.class-mode aside{display:none}.class-mode main{margin:auto;max-width:1100px;font-size:21px}.class-mode .eq{font-size:28px}@media(max-width:950px){aside{width:210px;padding:20px 12px}main{margin-left:210px;padding:30px 5%}.controls{grid-template-columns:1fr}header small{display:none}}@media(max-width:650px){header{padding:12px 15px}header a{font-size:14px}header button{font-size:12px;padding:8px}aside{position:static;width:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--line)}aside>b,aside>p{display:none}nav{display:flex;overflow:auto;margin:0}nav a{white-space:nowrap}main{margin:0;padding:25px 20px}.intro{font-size:18px}.eq{font-size:20px;padding:15px}h2{font-size:31px}.lab canvas{height:240px}}@media print{body{font-size:11pt}body>header,aside,.controls,button,.hero>a{display:none!important}main{margin:0;padding:0;max-width:none}h1{font-size:32pt!important}h2{font-size:23pt}.eq{font-size:16pt}section{padding-top:22px}.lab,details,.example{break-inside:avoid}footer{font-size:9pt}}
+</style><style> :root{--ink:#102842;--blue:#006e69;--soft:#eff7f7;--muted:#4b6276;--line:#dce5e9}html{scroll-padding-top:84px}body{font:17px/1.72 Arial,sans-serif}body>header{height:72px;padding:0 3%;background:white}body>header a,body>header div,body>header button{display:flex;align-items:center;gap:10px}body>header a{font: bold 26px Georgia;letter-spacing:-.7px}body>header small{border-left:1px solid var(--line);padding-left:20px;font:15px Arial}button{color:var(--ink);font-weight:500;border-radius:8px}button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}#mode{background:#103347;color:white;border-color:#103347}aside{top:72px;background:#f7f9fa;width:252px;padding:42px 19px}aside b,.eyebrow,.ref{font: bold 12px Arial;letter-spacing:1.7px;text-transform:uppercase}aside b,aside p{margin-left:12px}aside p{font-size:14px}nav a{padding:9px 11px;border:none;font-size:15px;border-radius:6px;margin-bottom:3px}nav a.active,nav a:hover{background:#dff0ed;color:#006760}nav a:nth-last-child(2){border-top:1px solid var(--line);margin-top:20px}main{margin-left:252px;padding:32px clamp(24px,4vw,75px) 60px;max-width:1460px}.hero{background:#071d32;position:relative;isolation:isolate;overflow:hidden;border-radius:16px;display:grid;grid-template-columns:46% 54%;color:white}.lead{padding:44px 0 42px clamp(26px,3.1vw,58px)}.hero .eyebrow{color:#70dfcf;line-height:1.6}.hero h1{font:normal clamp(48px,5.2vw,84px)/1 Georgia;letter-spacing:-2px;margin:23px 0}.hero p{margin:0;color:#d4e4f1;font-size:18px;line-height:1.5;max-width:355px}.wave{position:relative;min-height:290px}#cover{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;mask-image:linear-gradient(90deg,transparent,#000 16%)}.wave label{position:absolute;bottom:22px;left:14%;width:73%;background:#061a2fea;color:white;border:1px solid #ffffff36;padding:10px 16px;border-radius:10px}.wave output{float:right;color:#80ffea;font-size:15px}.wave input{accent-color:#62e4d0;margin:7px 0 0;display:block}#pause{position:absolute;right:16px;top:16px;color:white;background:#082337cc;border:1px solid #ffffff55;border-radius:50%;height:36px;width:36px;padding:0}.quick{display:flex;align-items:center;justify-content:space-around;gap:12px;margin-top:14px;padding:15px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}.quick a{color:#006e69;text-decoration:none;font-size:15px;padding:4px}.quick a:hover{text-decoration:underline}.quick strong{font-size:15px}.quick strong:before{content:'∿';font-size:24px;vertical-align:middle;color:var(--blue);margin-right:8px}section{padding:42px 0 26px}section>p{max-width:83ch}h2{font:normal 39px/1.15 Georgia;margin:12px 0 20px}.lab header{position:static}.lab .caption{font-size:14px}.lab input{cursor:pointer}.lab .result{font-weight:600}.lab .controls{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.lab{scroll-margin-top:12px}.eq{font-family:'Cambria Math',Georgia,serif}.example{border-left:4px solid #087d78}.example p:last-child{margin-bottom:0}.diagram{margin:25px auto;background:#f5f8fb;border-radius:12px;padding:15px;text-align:center}.diagram svg{display:block;width:100%;max-width:670px;margin:auto}.diagram figcaption{font-size:15px;color:var(--muted)}.diagram label{display:block;margin:auto;max-width:500px}.diagram input{max-width:450px;display:block;margin:10px auto}.diagram output{font-size:16px}.answer{display:block;margin:10px 0;color:#603f9a}.question{padding:18px 0;border-bottom:1px solid var(--line)}.question button{margin:3px 8px 3px 0}.question button[aria-pressed=true]{background:#12344a;color:white}.class-mode main{max-width:1200px}.class-mode .lab label,.class-mode .lab .caption,.class-mode .lab .result{font-size:18px}.class-mode #notes h2{font-size:46px}.class-mode .lab canvas.plot{height:34vh}.class-mode .hero{display:grid} @media(max-width:620px){.class-mode .hero{display:block}}.class-mode .quick{margin:0}#jump{max-width:34vw;background:white;border:1px solid var(--line);padding:10px;border-radius:7px;color:var(--ink);font-size:15px}
+@media(max-width:1080px){aside{width:215px;padding:25px 10px}main{margin-left:215px;padding:24px}.lead{padding:30px 0 30px 26px}.hero p{font-size:16px}}
+@media(max-width:850px){aside{display:none}main{margin:auto;padding:20px}#jump{max-width:26vw}body>header small{display:none}.hero{grid-template-columns:48% 52%}#print span{display:none}}
+@media(max-width:620px){.hero{display:block}.lead{padding:25px 22px 0}.hero h1{font-size:45px;margin:14px 0}.hero h1 br{display:none}.hero h1 br:after{content:' '}.wave{min-height:235px}.wave label{left:6%;width:88%;bottom:10px}#cover{mask-image:linear-gradient(transparent,#000 18%)}.quick{gap:6px;padding:12px 0}.quick strong{width:100%;text-align:center}.quick a{font-size:14px}main{padding:14px}body>header{gap:3px;height:64px}body>header a{font-size:20px;gap:4px}body>header div{gap:5px}body>header button,#jump{padding:8px;font-size:13px}body>header a svg{width:25px}#mode svg{display:none}#jump{width:22vw}h2{font-size:32px}.diagram{padding:5px}.lab header{padding:10px}.lab h3{font-size:16px}.lab .controls{gap:10px}.class-mode #notes h2{font-size:32px}.class-mode .eq{font-size:22px}}
+@media print{body>header,aside,.quick,.wave,.question button,.diagram input{display:none!important}main,.class-mode main{margin:0;padding:0}.hero,.class-mode .hero{display:block;background:none;color:black}.lead{padding:0}.hero p,.hero .eyebrow{color:black}.hero br{display:none}.lab .controls{display:flex!important;flex-wrap:wrap}.lab input{display:none}.diagram,.eq{break-inside:avoid}h2,h3{break-after:avoid}}
+
+#pause svg{margin:auto;display:block} @media print{.question button{display:inline-block!important}.hero{display:block!important}}</style><style>
+body.showtime{overflow:hidden}
+.showtime>main,.showtime>aside,.showtime>header,body:not(.showtime) #stage,#stage [hidden]{display:none!important}
+#stage{--u:min(1vw,1.82vh);--teal:#006c68;--coral:#b63946;--navy:#071d32;--mint:#6bf2d7;position:fixed;inset:0;display:flex;flex-direction:column;background:#f8faf9;font:calc(2.04 * var(--u))/1.38 Arial,sans-serif;color:#102a40;isolation:isolate}
+#stage.start{background:var(--navy);color:white}
+#stage .stripe{display:flex;align-items:center;gap:1em;padding:0 4vw;height:9vh;flex:none;border-bottom:1px solid #17395d24;font-size:calc(1.32 * var(--u));font-weight:bold}
+#stage.start .stripe{border-color:#ffffff25}
+#stage .brand{display:flex;align-items:center;gap:.65em;font:bold 1.38em Georgia,serif}
+#stage .brand svg{width:1.55em;height:1.4em}
+#stage .unit{letter-spacing:.11em;font-size:.87em;text-transform:uppercase;color:var(--teal)}
+#stage.start .unit,#stage.start .brand svg{color:var(--mint)}
+#stage .unit:before{content:"/";margin-right:1em;color:#8598a8}
+#stage button,#toc button,#stage select{border:1px solid #bbd0d6;background:#fff;color:#14374b;font:600 calc(1.3 * var(--u))/1.25 Arial,sans-serif;border-radius:.52em;padding:.64em 1em;white-space:normal}
+#stage button:hover,#toc button:hover,#stage button[aria-pressed=true],#toc [aria-current=true]{border-color:#218d85;background:#ddf6f0;color:#005c55}
+#stage button:disabled{opacity:.35;cursor:default}
+#stage button.primary,#stage button.primary:hover{background:var(--teal);color:white;border-color:transparent}
+#stage button.primary:hover{background:#004f49}
+#stage .tools{display:flex;align-items:center;gap:.6em;margin-left:auto}
+#stage.start .stripe button,#stage.start .bar button{background:transparent;color:white;border-color:#ffffff55}
+#stage.start .stripe button:hover,#stage.start .bar button:hover{background:#17445b}
+#stage.start .bar .primary{background:var(--mint);color:var(--navy);border-color:transparent}
+#stage #frames{flex:1;min-height:0;overflow:auto}
+#stage .page{width:100%;max-width:calc(143 * var(--u));margin:0 auto;padding:4.2vh 4vw 3.5vh;min-height:100%;display:flex;flex-direction:column;gap:2.3vh}
+#stage h2{font:normal calc(4.15 * var(--u))/1.07 Georgia,serif;letter-spacing:-.035em;margin:0}
+#stage p{margin:0;max-width:unset}
+#stage .eyeline{color:var(--teal);font:bold .63em/1.2 Arial;letter-spacing:.13em;text-transform:uppercase}
+#stage .page>h2{margin-top:-.6vh}
+#stage .pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;flex:1}
+#stage .pair.wide{grid-template-columns:1.36fr 1fr}
+#stage .stack{display:flex;flex-direction:column;gap:2.8vh;min-width:0}
+#stage .fine,#stage figcaption{font-size:.77em;color:#485f72;line-height:1.38}
+#stage .math{font:normal 1.39em/1.35 Georgia,serif;color:var(--teal);font-variant-numeric:lining-nums}
+#stage .math sub,#stage .math sup{font-size:.65em}
+#stage .ink{color:var(--coral)}
+#stage .callout{border-left:.18em solid #099d8a;padding:.55em .9em;background:#e7f4f0;font-size:.91em}
+#stage .panel{background:white;border:1px solid #d5e3e6;border-radius:.8em;padding:2.4vh 2vw}
+#stage .art{width:100%;display:block;height:auto;max-height:48vh}
+#stage .dark{background:var(--navy);color:white;border-radius:.8em;overflow:hidden}
+#stage .dark .fine{color:#c2d7e3}
+#stage .dark .math{color:var(--mint)}
+#stage .row{display:flex;flex-wrap:wrap;align-items:center;gap:.5em}
+#stage .bar{border-top:1px solid #cddcde;display:flex;gap:.7em;align-items:center;padding:0 4vw;height:10vh;flex:none;font-size:calc(1.38 * var(--u));position:relative}
+#stage.start .bar{border-color:#ffffff33}
+#stage .bar #progress{position:absolute;top:-2px;left:0;height:3px;background:#15bfa6}
+#stage #pageNo{font-variant-numeric:tabular-nums;font-weight:bold}
+#stage #meta{color:#546c7c;margin-left:.65em;font-size:.88em}
+#stage.start #meta{color:#c0d4dd}
+#stage #prev{margin-left:auto}
+#stage .page.cover{padding:0 0 0 5vw;display:grid;grid-template-columns:41% 59%;gap:0}
+#stage .cover .stack{align-self:center;gap:4vh}
+#stage .cover h1{color:white;font:normal calc(8 * var(--u))/.99 Georgia,serif;letter-spacing:-.055em;margin:0}
+#stage .cover .eyeline{color:var(--mint)}
+#stage .cover p{color:#d6e8f3;font-size:1.06em;max-width:23em}
+#stage .wave label{font-size:.77em;padding:.9em 1.2em;bottom:6%}
+#stage .wave output{font-size:1em}
+#stage #pause{width:2.1em;height:2.1em;right:4vw;top:4vh;padding:0;border-radius:50%;background:#09263f;color:white}
+#stage #pause svg{width:1.1em;height:1.1em}
+#stage input{cursor:pointer}
+#stage input[type=range]{height:1.35em;font-size:inherit;margin:.3em 0;vertical-align:middle}
+#stage label,#stage .caption{font-size:.79em}
+#stage output{font-size:1.1em;color:var(--teal)}
+#stage #width{color:var(--mint)}
+#stage .lab{border:none;margin:0;display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto;gap:1vh 2vw;overflow:visible;flex:1;align-items:center}
+#stage .lab header{grid-column:2;grid-row:1;background:none;padding:0 0 1vh;border:none;z-index:0;justify-content:flex-start;gap:.4em;flex-wrap:wrap}
+#stage .lab h3{display:none}
+#stage .lab canvas.plot{grid-column:1;grid-row:1/4;height:42vh;background:white;border-radius:.6em;border:1px solid #dde8e8}
+#stage #telescope .stars{grid-column:1;grid-row:1/3;height:17vh!important;border-radius:.45em}
+#stage #telescope canvas.plot{grid-row:3;height:27vh}
+#stage .lab .controls{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;justify-content:center;gap:1.2vh;padding:0;min-width:0}
+#stage .lab label{font-size:.78em;width:100%}
+#stage .lab input[type=checkbox]{width:1em!important;height:1em;font-size:1em;vertical-align:middle}
+#stage .lab output{float:right;font-size:1em}
+#stage .lab .result{grid-column:1/3;grid-row:4;padding:.55em .8em;background:#e5f4ef;color:#005d58;font-size:.79em;margin:0;border:none}
+#stage .lab .caption{grid-column:1/3;font-size:.65em;line-height:1.25;margin:0;padding:0}
+#stage figure.diagram{padding:.7em;width:100%;background:white;margin:0}
+#stage .diagram svg{max-height:26vh}
+#stage .diagram #phasors{height:22vh;max-width:100%}
+#stage .diagram #phaseVal{font-size:1em}
+#stage .diagram figcaption{font-size:.7em;margin-top:.6em}
+#stage .diagram label{font-size:.74em}
+#stage .diagram button,#stage .lab button{font-size:.61em}
+#stage .graph{display:block;width:100%;height:29vh}
+#stage .target{cursor:crosshair}
+#stage .questionText{font:normal 1.5em/1.22 Georgia,serif;max-width:29em}
+#stage .answers{display:flex;gap:.7em}
+#stage .answers button{font-size:1em;flex:1;text-align:left;padding:1em .8em}
+#stage .answers button span{display:block;color:var(--teal);font:bold .65em Arial;margin-bottom:.7em}
+#stage .answers button.miss{background:#fff1ed;border-color:#b64842;color:#8d3029}
+#stage .answers button.hit{background:#d3f5e6;border-color:#08836b}
+#stage .feedback{min-height:3.8em;font-size:.94em}
+#stage .challenge{justify-content:center;gap:4vh;flex:1}
+#stage .summary{display:grid;grid-template-columns:1fr 1fr;gap:2vh 3vw;align-content:center;flex:1}
+#stage .summary div{border-top:1px solid #90b5b7;padding:.48em 0;font-size:.86em}
+#stage .summary span{display:block}
+#toc{--u:clamp(11px,1vw,17px);width:min(95vw,1050px);max-height:90vh;padding:1.5em;border-radius:16px;border:none;background:#f8faf9;color:#102a40}
+#toc::backdrop{background:#061d32aa}
+#toc>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:1em;font:28px Georgia}
+#toc #jumpList{display:grid;grid-template-columns:1fr 1fr;gap:.42em}
+#toc #jumpList button{text-align:left;font-weight:500;display:flex;gap:.65em}
+#toc b{color:#007568}
+#backDeck{background:#006e69;color:white}
+@media(max-width:950px){body:not(.showtime)>header small,body:not(.showtime)>header button span{display:none}}
+@media(max-width:650px){body:not(.showtime)>header a{font-size:0;gap:0}body:not(.showtime)>header div{gap:3px}body:not(.showtime)>header #mode{display:none}#toc #jumpList{grid-template-columns:1fr}}
+@media(max-aspect-ratio: 11/10),(max-width:650px) and (min-height:490px){
+#stage{--u:clamp(9px,1.63vw,13px)}
+#stage .unit,#stage #meta{display:none}
+#stage .stripe,#stage .bar{height:auto;padding:12px 3vw;gap:.5em}
+#stage .page{padding:3.5vh 5vw}
+#stage .pair,#stage .pair.wide,#stage .page.cover,#stage .summary{display:flex;flex-direction:column;align-items:stretch;gap:3vh}
+#stage .page.cover{padding:4vh 0 0}
+#stage .cover .stack{padding:0 5vw;gap:2.5vh;width:100%}
+#stage .wave{min-height:38vh;flex:1}
+#stage .wave label{font-size:.9em;left:5%;width:90%}
+#stage .lab{display:flex;flex-direction:column;align-items:stretch;gap:1.5vh}
+#stage .lab canvas.plot{height:32vh}
+#stage .lab .caption{font-size:.8em}
+#stage .answers{flex-direction:column;gap:.5em}
+#stage .answers button{padding:.6em}
+#stage .answers button span{display:inline;margin-right:1em}
+#stage .lab header{order:0}
+#stage #next,#stage #prev{padding:.65em}
+#stage .tools{gap:.3em}
+#stage .stripe button{padding:.6em}
+#stage .art{max-height:40vh}
+#stage .diagram button{font-size:.7em}
+}
+@media print{#backDeck,#toc{display:none!important}}
+#stage .lab .controls label{line-height:1.28}
+#stage #telescope .result{font-size:.74em}
+#stage .lab header button{font-size:.59em}
+#stage #telescope .controls{gap:.3vh}
+#stage .lab input[type=range]{height:1em}
+#stage .page:has(.lab){padding-top:3vh;padding-bottom:2.4vh;gap:1.8vh}
+#stage .page:has(.lab) h2{font-size:calc(3.85 * var(--u))}
+#stage .summary .math{font-size:1.28em}
+#stage #rays svg{max-height:40vh}
+#stage .diagram #phasors{height:24vh}
+#stage .diagram button{padding:.54em .71em}
+#stage .page:has(#slot-phase) .pair{gap:2vw}
+#stage #phasePlot{max-height:25vh}
+#stage .page:has(#pick) .stack{gap:1.8vh}
+#stage #planes .art{max-height:30vh}
+#stage .page:has(#spectrum) .stack{gap:2vh}
+#stage .page:has(#spectrum) .row button{font-size:.62em}
+#stage .page:has(#spectrum) .row label{font-size:.7em}
+main .lab header{flex-wrap:wrap;gap:7px}
+main .lab header h3{margin-right:auto}
+#stage .page:has(#dist) h2{font-size:calc(3.68 * var(--u))}
+#stage .page:has(#slot-phase) .diagram{padding:.55em}
+#stage .page:has(#slot-phase) .diagram input{margin:.25em auto}
+#stage .page:has(#slot-phase) .stack{gap:1.9vh}
+#stage button:focus-visible, #toc button:focus-visible{outline:3px solid #cb7d30}
+
+</style></head><body>
+<header><a href="#inicio"><svg width="38" height="32" viewBox="0 0 38 32" stroke="#00887f" stroke-width="2.2" fill="none"><path d="M1 6v20M7 6v20M13 3v9m0 8v9M17 11q6 5 0 10M21 7q11 9 0 18M25 3q16 13 0 26"/></svg>Óptica <small>Licenciatura en Astronomía</small></a><div><button aria-label="Imprimir o guardar como PDF" id="print" title="Imprimir o guardar como PDF"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6z"/></svg><span>Imprimir</span></button><button id="backDeck">Diapositivas</button><button id="mode"></button></div></header>
+<aside><b>En este capítulo</b><nav></nav><p>Young y Freedman<br>13.ª edición · pp. 1190–1214</p></aside>
+<main id="inicio"><div class="hero"><div class="lead"><div class="eyebrow">Capítulo 36 &nbsp; / &nbsp; Óptica ondulatoria</div><h1>Difracción <br>de la luz</h1><p>¿Por qué se ensancha el haz de luz cuando estrechamos la rendija?</p></div>
+<div class="wave"><canvas id="cover" aria-label="Frentes de onda planos que atraviesan una rendija"></canvas><button id="pause" aria-label="Pausar ondas">Ⅱ</button><label>Ancho de la rendija <output id="width"></output><input aria-label="Ancho de la rendija en longitudes de onda" id="slit" type="range" min="0.5" max="5" value="1.5" step=".1"></label></div></div>
+<div class="quick"><strong>Simuladores</strong><a href="#single">Una rendija</a><a href="#double">Dos rendijas</a><a href="#many">N rendijas</a><a href="#telescope">Telescopio</a></div>
+<div id="notes"></div><footer>Referencia principal · H. D. Young y R. A. Freedman, con A. L. Ford, <i>University Physics with Modern Physics</i>, 13.ª edición, cap. 36. Las simulaciones representan modelos ideales.</footer></main><script>const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`,E=(s,n='')=>`<div class="eq">${s}<small>${n}</small></div>`,X=(t,p)=>`<div class="example"><b>${t}</b><p>${p}</p></div>`,T=(h,r)=>`<div class="table-wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const sections=[
+['concepto','Qué es la difracción','36.1',`<p>La difracción es la redistribución espacial de una onda al encontrar un obstáculo o atravesar una abertura. La propagación rectilínea es una aproximación: una abertura finita produce un patrón extendido.</p><p>El efecto angular es pequeño cuando a ≫ λ y considerable cuando a es comparable con λ. Si a ≪ λ, la transmisión puede ser débil y la aproximación escalar sencilla puede dejar de ser adecuada.</p><h3>Huygens–Fresnel</h3><p>Cada punto de un frente de onda aporta ondas secundarias. El campo resultante se obtiene sumando amplitudes con sus fases. Una sola rendija puede presentar cancelación entre contribuciones de sus distintas regiones.</p>${T(['Interferencia','Difracción'],[['Habitualmente, fuentes discretas coherentes.','Habitualmente, una distribución continua de fuentes.'],['Ejemplo: dos rendijas.','Ejemplo: una sola rendija.']])}<p class="key">Ambos fenómenos tienen el mismo origen: el principio de superposición. La distinción es una conveniencia, no una diferencia fundamental.</p>`],
+['regimen','Fresnel y Fraunhofer','36.1',`<p><b>Fresnel (campo cercano):</b> importa la curvatura de los frentes de onda. <b>Fraunhofer (campo lejano):</b> los rayos que llegan a una dirección de observación se consideran paralelos.</p>${E(`D ≫ ${F('a²','λ')}`,'Condición suficiente de campo lejano para onda plana incidente y abertura de escala a.')}<p>Una lente permite observar el patrón de Fraunhofer en su plano focal posterior sin necesitar una pantalla extremadamente distante. En estas notas suponemos incidencia normal e iluminación monocromática, coherente y uniforme.</p><p><b>Pregunta:</b> ¿basta con D ≫ a? No: la longitud de onda también interviene en la escala a²/λ.</p>`],
+['rendija','Una sola rendija','36.2',`<p>Una rendija de ancho a ilumina una pantalla a distancia D. Medimos y desde la proyección del centro de la rendija y θ desde su normal.</p>${E(`tan θ = ${F('y','D')} &nbsp; ; &nbsp; Δr = a sen θ &nbsp; ; &nbsp; φ = ${F('2πa','λ')} sen θ`)}<h3>Primer mínimo: cancelación por parejas</h3><p>Dividimos la rendija en dos mitades. Cada punto de una mitad tiene un compañero a distancia a/2 en la otra. La diferencia de camino es (a/2) sen θ. Si vale λ/2, cada pareja llega en oposición de fase y se cancela.</p>${E('a sen θ = λ','Condición del primer mínimo.')}<p>Para el segundo mínimo dividimos en cuatro partes y emparejamos partes consecutivas: (a/4) sen θ = λ/2. Para el mínimo de orden m positivo dividimos en 2m partes y aplicamos el mismo argumento.</p>${E('a sen θ = mλ, &nbsp; m = ±1, ±2, …','Solo existen direcciones con |mλ/a| ≤ 1.')}<p class="key">m = 0 no es un mínimo: todas las ondas llegan en fase y forman el máximo central.</p><h3>Posición y ancho del máximo central</h3>${E(`y<sub>m</sub> = D tan[arcsen(mλ/a)] ≈ ${F('mλD','a')}`,'La posición finita exacta requiere |mλ/a| < 1; la aproximación usa ángulos pequeños en radianes.')}<p>Entre mínimos consecutivos del mismo lado, Δy ≈ λD/a. El máximo central va de m = −1 a m = +1, por lo que su ancho es:</p>${E(`w ≈ ${F('2λD','a')} &nbsp; ; &nbsp; Δθ ≈ ${F('2λ','a')}`)}<div id="single"></div>${X('Ejemplo 1 · Láser y rendija','λ = 600 nm = 6 × 10⁻⁷ m; a = 0.20 mm = 2 × 10⁻⁴ m; D = 2.0 m. Entonces y₁ = λD/a = <b>6.0 mm</b>, y₂ = <b>12.0 mm</b> y w = 2y₁ = <b>12.0 mm</b>.')}<p>Reducir a a la mitad duplica el ancho angular. Duplicar D duplica el ancho sobre la pantalla, pero no el ancho angular.</p>`],
+['intensidad','Intensidad y fasores','36.3',`<p>Dividimos la rendija en N regiones iguales. En el eje, sus amplitudes se alinean y E₀ = NE₁. Fuera del eje, sus fases aumentan uniformemente y los fasores forman un polígono.</p><h3>Del polígono al arco</h3><p>Cuando N → ∞ aparece un arco de radio R y ángulo total de magnitud |φ|, con φ = 2πa sen θ/λ. Para φ positivo, su longitud es E₀ = Rφ; la cuerda tiene magnitud 2R |sen(φ/2)|. Para φ negativo se obtiene el mismo patrón por simetría.</p>${E(`E(θ) = E₀ ${F('sen(φ/2)','φ/2')}`,'Amplitud algebraica: el signo puede interpretarse como cambio de fase.')}<p>La intensidad es proporcional al cuadrado de la amplitud. Definimos β = φ/2:</p>${E(`β = ${F('πa sen θ','λ')} &nbsp; ; &nbsp; ${F('I(θ)','I₀')} = [${F('sen β','β')}]²`)}<p>En β = 0 usamos el límite sen β/β → 1: I(0) = I₀. Los ceros β = mπ, m ≠ 0, recuperan a sen θ = mλ.</p><details><summary>Máximos secundarios: deducción y valores</summary>${E(`${F('dI','dβ')} = ${F('2I₀ sen β','β³')}(β cos β − sen β)`)}<p>Además de los mínimos, los extremos satisfacen β cos β − sen β = 0; los máximos secundarios son las raíces no nulas de <b>tan β = β</b>.</p>${T(['Máximo','β','I/I₀'],[['Central','0','1'],['Primero','4.4934','0.0472'],['Segundo','7.7253','0.0165'],['Tercero','10.9041','0.0083']])}<p>a sen θ ≈ (m + ½)λ, m = 1, 2, …, es solo una aproximación.</p></details>${X('Ejemplo 2 · Intensidad relativa','Si a sen θ = λ/2, β = π/2. Por tanto I/I₀ = [sen(π/2)/(π/2)]² = 4/π² = <b>0.4053</b>.')}<p>Las gráficas normalizan por el I₀ de cada configuración. No mantienen necesariamente constante la potencia transmitida al cambiar a.</p>`],
+['multiple','Dos y muchas rendijas','36.4',`<p>a representa el ancho de cada rendija y d su separación entre centros. Cada abertura difracta y las ondas de distintas rendijas interfieren.</p>${E(`α = ${F('πd sen θ','λ')} &nbsp; ; &nbsp; β = ${F('πa sen θ','λ')}`)}<h3>Dos rendijas de ancho finito</h3>${E(`I = I₀ cos²α [${F('sen β','β')}]²`,'I₀ es la intensidad central de las dos rendijas juntas.')}<p>cos²α es el factor de interferencia; (sen β/β)² es la envolvente de difracción.</p><div id="double"></div><h3>Órdenes ausentes</h3><p>Un orden de interferencia d sen θ = mλ desaparece si coincide con un mínimo de difracción a sen θ = pλ, p ≠ 0.</p>${E(`m = p ${F('d','a')}`,'m debe ser entero y el ángulo físicamente accesible.')}<p>Con ancho finito, d sen θ = mλ identifica máximos del <b>factor</b> de interferencia. Los máximos del producto total pueden desplazarse ligeramente por la envolvente.</p>${X('Ejemplo 3 · Órdenes que desaparecen','a = 0.10 mm y d = 0.40 mm dan d/a = 4. Desaparecen los órdenes accesibles m = ±4, ±8, … Dentro del máximo central quedan siete órdenes del factor de interferencia: −3, −2, −1, 0, 1, 2, 3.')}<h3>N rendijas</h3><p>La fase entre rendijas sucesivas es φ = 2πd sen θ/λ. La suma geométrica de N fasores iguales proporciona E = E₁ sen(Nφ/2)/sen(φ/2). Puede deducirse usando las cuerdas de un círculo: una contribución corresponde a un ángulo φ, mientras que la resultante corresponde a Nφ.</p>${E(`${F('I','I₀')} = [${F('sen(Nα)','N sen α')}]² [${F('sen β','β')}]²`)}<p>En α = mπ, la razón normalizada tiene límite de magnitud 1. Entre órdenes principales sucesivos hay N − 1 mínimos del factor de interferencia. Más rendijas producen máximos más estrechos; con igual contribución individual, su intensidad en fase escala como N².</p><div id="many"></div>`],
+['redes','Redes y espectroscopía','36.5',`<p>Una red contiene muchos elementos dispersores paralelos equidistantes. Para incidencia normal:</p>${E('d sen θ<sub>m</sub> = mλ &nbsp; ; &nbsp; d = 1/ρ','ρ es la densidad de líneas por unidad de longitud.')}<p>En un orden positivo fijo, longitudes de onda mayores se desvían más. En orden cero todas se superponen. Puede haber solapamiento de órdenes si mλ = m′λ′.</p>${E('m<sub>máx</sub> = ⌊d/λ⌋','Un orden a 90° no alcanza una pantalla frontal finita. La envolvente puede suprimir órdenes permitidos.')} ${X('Ejemplo 4 · Red de 600 líneas/mm','d = 10⁻³/600 m = 1.667 μm. Para λ = 500 nm: sen θ₁ = 0.30 y sen θ₂ = 0.60. Así <b>θ₁ = 17.46°</b>, <b>θ₂ = 36.87°</b> y <b>m máx = 3</b>.')}<h3>Dispersión angular</h3><p>Derivamos la ecuación de la red manteniendo m fijo: d cos θ · dθ = m dλ.</p>${E(`${F('dθ','dλ')} = ${F('m','d cos θ')}`)}<h3>Poder de resolución espectral</h3><p>La dispersión separa posiciones; la resolución depende también del ancho de los picos. Para una red ideal uniformemente iluminada:</p>${E(`ℛ = ${F('λ','Δλ<sub>mín</sub>')} = |m|N`,'N es el número de líneas iluminadas, no necesariamente el total de la red.')}<details><summary>Deducción de ℛ = |m|N</summary><p>Para m positivo, la separación entre máximos de longitudes de onda próximas es Δθ ≈ mΔλ/(d cos θ). El primer cero junto a un máximo del factor de interferencia está a Δα = π/N; su distancia angular es λ/(Nd cos θ).</p><p>El criterio de Rayleigh iguala ambas separaciones: mΔλ/(d cos θ) = λ/(Nd cos θ), y por tanto λ/Δλ = mN. Se supone un orden utilizable y una envolvente que varía poco sobre el pico.</p></details>${X('Ejemplo 5 · Doblete del sodio','Para 589.0 y 589.6 nm: λ media = 589.3 nm, Δλ = 0.6 nm y ℛ ≥ 982.17. En segundo orden, N ≥ 491.09. Se necesitan <b>al menos 492 líneas iluminadas</b>.')}<h3>Aplicación astronómica</h3><p>La espectroscopía informa sobre composición, temperatura y movimiento. En el régimen Doppler no relativista, Δλ/λ ≈ Δv/c; un elemento de resolución corresponde a:</p>${E('Δv ≈ c/ℛ')}${T(['ℛ','Escala de velocidad'],[['1 000','300 km/s'],['10 000','30 km/s'],['50 000','6 km/s'],['100 000','3 km/s']])}<p>Esta escala no es la precisión de una medición de velocidad radial: ajustar muchas líneas puede permitir precisiones menores. La rendija, las aberraciones y el detector también limitan la resolución instrumental.</p>`],
+['bragg','Difracción de rayos X','36.6',`<p>Los rayos X pueden tener longitudes de onda comparables con la separación entre planos atómicos. Un cristal actúa como una distribución tridimensional de dispersores.</p><p>Para planos separados d<sub>c</sub>, los dos tramos adicionales del camino suman 2d<sub>c</sub> sen θ. La interferencia constructiva requiere:</p>${E('2d<sub>c</sub> sen θ = mλ, &nbsp; m = 1, 2, …','Ley de Bragg: θ se mide respecto del plano cristalino, no de su normal.')}<p>La estructura del cristal también determina la intensidad de las reflexiones y puede extinguir algunas geométricamente permitidas.</p>${X('Ejemplo 6 · Separación entre planos','λ = 0.154 nm, θ = 22° y m = 1. Entonces d<sub>c</sub> = λ/(2 sen 22°) = <b>0.206 nm</b>.')}`],
+['telescopios','Aberturas y telescopios','36.7',`<p>Una abertura circular ideal produce una región brillante central rodeada de anillos. El <b>disco de Airy</b> termina en el primer mínimo. A es el diámetro de la abertura.</p>${E(`sen θ₁ = 1.22 ${F('λ','A')} &nbsp; ; &nbsp; θ₁ ≈ 1.22 ${F('λ','A')}`,'θ₁ es el radio angular del disco, no su diámetro.')}<p>El factor 1.22 resulta de la geometría circular. La deducción completa utiliza funciones de Bessel; no se obtiene aplicando directamente el resultado de la rendija rectangular.</p><h3>Disco de Airy en el plano focal</h3>${E(`r₁ ≈ 1.22 ${F('λf','A')} &nbsp; ; &nbsp; w ≈ 2.44 ${F('λf','A')} = 2.44λF`,'f es la distancia focal y F = f/A el número focal.')}<h3>Criterio de Rayleigh</h3><p>Dos fuentes puntuales incoherentes de brillo similar están apenas resueltas cuando el máximo de una coincide con el primer mínimo de la otra. Se suman sus intensidades.</p>${E(`θ<sub>mín</sub> ≈ 1.22 ${F('λ','A')}`,'Criterio convencional para abertura circular sin obstrucción.')}<div id="telescope"></div><p>Con 1 rad ≈ 206265 segundos de arco:</p>${E(`θ<sub>mín</sub>('') ≈ 2.5164 × 10⁻⁴ ${F('λ (nm)','A (m)')}`)}${X('Ejemplo 7 · Telescopio de 20 cm','Para λ = 550 nm y A = 0.20 m, θ mín = 3.355 × 10⁻⁶ rad = <b>0.692″</b>. Dos estrellas separadas por 0.50″ no cumplen Rayleigh; con 1.0″ sí lo cumplen en el modelo ideal.')} ${X('Ejemplo 8 · Detalles lunares','Para s = 3.84 × 10⁸ m, la separación lineal ideal es ℓ ≈ sθ mín = <b>1.29 km</b>. Es una escala de separación de detalles; detectabilidad y resolución no son equivalentes.')}${T(['Abertura','Rayleigh a 550 nm'],[['10 cm','1.384″'],['20 cm','0.692″'],['50 cm','0.277″'],['1 m','0.138″'],['2.4 m','0.0577″'],['10 m','0.0138″']])}<h3>Aumento frente a resolución</h3><p>En ajuste normal, M = −f<sub>objetivo</sub>/f<sub>ocular</sub>. Un ocular de focal menor aumenta la imagen, pero no modifica λ/A. Una imagen mayor puede seguir sin mostrar nuevos detalles.</p><h3>El telescopio real</h3><p>El <i>seeing</i> es la degradación por turbulencia atmosférica. También importan aberraciones, alineación, obstrucción central, brillo relativo y muestreo. La óptica adaptativa compensa parte de la perturbación de la atmósfera.</p>`],
+['holografia','Holografía','36.8',`<p>Un holograma registra la interferencia entre una onda procedente del objeto y una referencia coherente. Aunque el medio registra intensidad, las franjas codifican información de fase relativa.</p><p>Al iluminarlo adecuadamente, la difracción reconstruye un frente de onda relacionado con el objeto y proporciona información de profundidad. Una fotografía convencional registra principalmente intensidad sin esa referencia de fase.</p><p>Puede tratarse cualitativamente como cierre del capítulo.</p>`],
+['formulario','Formulario','Síntesis',`${T(['Situación','Ecuación','Interpretación'],[['Rendija','a sen θ = mλ; m ≠ 0','Mínimos.'],['Ancho central','w ≈ 2λD/a','Ancho completo.'],['Intensidad','I/I₀ = (sen β/β)²','β = πa sen θ/λ.'],['Máximos secundarios','tan β = β; β ≠ 0','Soluciones numéricas.'],['Red normal','d sen θ = mλ','Órdenes de interferencia.'],['Órdenes ausentes','m = pd/a','m entero; p ≠ 0.'],['Dispersión','dθ/dλ = m/(d cos θ)','A orden fijo.'],['Resolución espectral','ℛ = λ/Δλ = |m|N','N líneas iluminadas.'],['Bragg','2d꜀ sen θ = mλ','Ángulo desde el plano.'],['Rayleigh','θ mín ≈ 1.22λ/A','Radio angular de Airy.'],['Diámetro focal','w ≈ 2.44λf/A','No confundir con radio.']])}<p class="key">No confundir a, d, D y A. Convertir nanómetros y milímetros antes de sustituir. Las aproximaciones de ángulo pequeño usan radianes.</p>`],
+['ruta','Guía para dar clase','Cuatro sesiones',`${T(['Sesión','Contenido','Pregunta de cierre'],[['1 · 70 min','Concepto, regímenes, mínimos y ejemplo 1.','¿Por qué una rendija más estrecha ensancha el patrón?'],['2 · 70 min','Fasores, intensidad y órdenes ausentes.','¿Cómo desaparece un máximo de interferencia?'],['3 · 70 min','N rendijas, redes y resolución espectral.','¿Dispersar más garantiza resolver mejor?'],['4 · 70 min','Airy, Rayleigh y telescopios.','¿Qué cambia al sustituir el ocular?']])}<p>Deja rayos X y holografía como complementos si el tiempo es corto. Antes de mover un control, pide una predicción y contrástala con el gráfico.</p><details><summary>Comprobación rápida con respuestas</summary><p>Si duplicamos λ, ¿qué pasa con w? <b>Se duplica.</b></p><p>Si duplicamos N con d fijo, ¿cambian los ángulos principales? <b>No; se estrechan los picos.</b></p><p>Si duplicamos A, ¿qué pasa con θ mín? <b>Se reduce a la mitad.</b></p><p>¿Es oscuro m = 0 en una rendija? <b>No, es el máximo central.</b></p></details><p>“Modo clase” amplía el texto. “Imprimir / PDF” abre la impresión del navegador, despliega las deducciones y conserva las gráficas en su estado actual. El PDF es estático; la página conserva la interacción.</p>`]
+];
+document.querySelector('#notes').innerHTML=sections.map(([id,t,ref,b])=>`<section id="${id}"><div class="ref">${ref.startsWith('36')?'YOUNG & FREEDMAN · § ':''}${ref}</div><h2>${t}</h2>${b}</section>`).join('');document.querySelector('nav').innerHTML=sections.map(([id,t])=>`<a href="#${id}">${t}</a>`).join('');
+</script><script>'use strict';
+const sinc=x=>Math.abs(x)<1e-9?1:Math.sin(x)/x;
+const lut=new Float64Array(3001);for(let k=0;k<=3000;k++){let x=k*.02;if(!k){lut[k]=1;continue}let s=0,n=120;for(let j=0;j<=n;j++){let t=j*Math.PI/n;s+=(j===0||j===n?1:j%2?4:2)*Math.cos(t-x*Math.sin(t))}lut[k]=(2*s/(3*n*x))**2}
+function airy(x){x=Math.abs(x);if(x>=60)return 0;let p=x/.02,i=Math.floor(p);return lut[i]*(1-p+i)+lut[i+1]*(p-i)}
+const specs={single:['Una rendija',[['λ · Longitud de onda',400,700,10,600,'nm'],['a · Ancho',.05,.6,.005,.2,'mm'],['D · Distancia',.5,4,.1,2,'m']],'Fraunhofer, ángulos pequeños e intensidad normalizada. Brillo de la banda realzado.'],double:['Dos rendijas',[['d/a · Separación relativa',1.5,10,.5,4,'']],'Azul: intensidad total. Naranja: envolvente. Eje u = a sen θ/λ; todo el intervalo es accesible si a/λ ≥ 3.'],many:['N rendijas',[['N · Rendijas iluminadas',2,32,1,4,'']],'I/I₀ = [sen(Nπu) / (N sen πu)]² para rendijas muy estrechas. Todo el intervalo es accesible si d/λ ≥ 2.5.'],telescope:['Resolver dos estrellas',[['A · Diámetro',.05,2,.05,.2,'m'],['λ · Longitud de onda',400,1000,10,550,'nm'],['Separación angular',.01,5.1,.01,1,'″']],'Fuentes puntuales incoherentes de igual brillo. Intensidades de Airy sumadas; sin atmósfera ni obstrucción. Imagen con brillo realzado.']};
+function ctx(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return {g,w:r.width,h:r.height}}
+function plot(c,curves,lim,label,band,ymax=1){let {g,w,h}=ctx(c),l=48,r=w-20,t=band?80:34,b=h-45;g.clearRect(0,0,w,h);if(band){for(let x=0;x<r-l;x++){let v=Math.max(0,Math.min(1,band((x/(r-l)*2-1)*lim)));g.fillStyle=`rgb(${30*Math.pow(v,.4)},${210*Math.pow(v,.4)},${240*Math.pow(v,.4)})`;g.fillRect(l+x,15,1,35)}}g.font=(w>530?'15':'12')+'px Arial';g.fillStyle='#526776';g.textAlign='right';for(let i=0;i<=4;i++){let y=b-(b-t)*i/4;g.strokeStyle='#e1e9ed';g.beginPath();g.moveTo(l,y);g.lineTo(r,y);g.stroke();g.fillText((ymax*i/4).toFixed(2),l-8,y+4)}g.textAlign='center';for(let i=0;i<=6;i++)g.fillText((-lim+i*2*lim/6).toFixed(lim<1?2:1),l+(r-l)*i/6,b+19);g.fillText(label,(r+l)/2,h-5);g.textAlign='left';g.fillText('I / I₀',l,t-10);for(const [f,color,dash] of curves){g.beginPath();g.strokeStyle=color;g.lineWidth=2;g.setLineDash(dash?[5,4]:[]);for(let i=0;i<=1800;i++){let x=l+i*(r-l)/1800,y=b-f(-lim+i*2*lim/1800)*(b-t)/ymax;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.setLineDash([])}
+function stars(c,sep,r){let {g,w,h}=ctx(c),nx=600,ny=135,im=g.createImageData(nx,ny),lim=Math.max(2.4,sep/r/2+1.7);for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){let xx=(x/(nx-1)*2-1)*lim,yy=(y/(ny-1)*2-1)*lim*h/w,half=sep/r/2,v=airy(3.831706*Math.hypot(xx-half,yy))+airy(3.831706*Math.hypot(xx+half,yy)),p=Math.sqrt(Math.min(1,v/1.7)),i=4*(y*nx+x);im.data[i]=220*p;im.data[i+1]=240*p;im.data[i+2]=255*p;im.data[i+3]=255}let tmp=document.createElement('canvas');tmp.width=nx;tmp.height=ny;tmp.getContext('2d').putImageData(im,0,0);g.drawImage(tmp,0,0,w,h)}
+let labs=[];function render(o){if(!o.canvas.clientWidth)return;let vals=o.inputs.map(x=>+x.value);o.outputs.forEach((el,i)=>el.textContent=vals[i].toFixed(o.id==='single'&&i===1||o.id==='telescope'&&i===2?3:specs[o.id][1][i][3]<1?2:0)+' '+specs[o.id][1][i][5]);let text='';if(o.id==='single'){let [lam,a,D]=vals,y=lam*1e-9*D/(a*1e-3)*1e3,f=x=>sinc(Math.PI*x/y)**2;plot(o.canvas,[[f,'#007e96']],Math.max(24,y*1.75),'y (mm)',f);text=`Primer mínimo: ±${y.toFixed(2)} mm · Ancho central: ${(2*y).toFixed(2)} mm`;if(a*a*1000/(lam*D)>.1)text+=' · El campo lejano puede ser una mala aproximación. La curva muestra el modelo de Fraunhofer.';}if(o.id==='double'){let [r]=vals,en=x=>sinc(Math.PI*x)**2,f=x=>en(x)*Math.cos(Math.PI*r*x)**2;plot(o.canvas,o.hideEnvelope?[[f,'#007e96']]:[[en,'#b96b35',true],[f,'#007e96']],3,'u = a sen θ / λ',f);text=`d/a = ${r.toFixed(1)} · Envolvente nula en u = ±1, ±2, …`;let k=Number.isInteger(r)?r:2*r;text+=` · Órdenes ausentes para ángulos accesibles: m = ±${k}, ±${2*k}, …`;}if(o.id==='many'){let [n]=vals,f=x=>Math.abs(Math.sin(Math.PI*x))<1e-8?1:(Math.sin(n*Math.PI*x)/(n*Math.sin(Math.PI*x)))**2;plot(o.canvas,[[f,'#007e96']],2.5,'u = d sen θ / λ',f);text=`${n-1} mínimos entre órdenes · Intensidad en fase: ${n*n} veces la de una rendija con igual contribución individual.`;}if(o.id==='telescope'){let [A,lam,sep]=vals,r=1.22*lam*1e-9/A*206264.806,f=x=>airy(3.831706*(x-sep/2)/r),q=x=>airy(3.831706*(x+sep/2)/r);plot(o.canvas,[[f,'#b96b35',true],[q,'#83a5b2',true],[x=>f(x)+q(x),'#007e96']],Math.max(2.5*r,sep/2+1.7*r),'Ángulo (segundos de arco)',null,2);stars(o.stars,sep,r);text=`Rayleigh: ${r.toFixed(3)}″ · Separación: ${sep.toFixed(3)}″ · ${Math.abs(sep-r)<1e-8?'Justo en el límite. Cumplen':sep>=r?'Cumplen':'No cumplen'} el criterio. Azul: suma; punteadas: cada estrella. I₀ es el máximo de una estrella.`;}o.result.textContent=text}
+for(let [id,[title,ranges,note]] of Object.entries(specs)){let root=document.getElementById(id);root.className='lab';root.innerHTML=`<header><h3>Laboratorio · ${title}</h3><button>Restablecer</button></header>${id==='telescope'?'<canvas class="stars" style="height:140px" role="img" aria-label="Imagen de dos estrellas con patrón de Airy"></canvas>':''}<canvas class="plot" role="img" aria-label="Gráfico interactivo de intensidad"></canvas><div class="controls">${ranges.map(([name,min,max,step,value,unit],i)=>`<label for="${id}-${i}">${name}<output for="${id}-${i}"></output><input type="range" id="${id}-${i}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`).join('')}</div><div class="result" aria-live="polite"></div><p class="caption">${note}</p>`;let o={id,inputs:[...root.querySelectorAll('input')],outputs:[...root.querySelectorAll('output')],canvas:root.querySelector('.plot'),stars:root.querySelector('.stars'),result:root.querySelector('.result')};labs.push(o);o.inputs.forEach(i=>i.oninput=()=>render(o));root.querySelector('button').onclick=()=>{o.inputs.forEach((i,n)=>i.value=ranges[n][4]);if(o.toggle){o.toggle.checked=true;o.hideEnvelope=false}render(o)};render(o)}
+</script><script>const $=s=>document.querySelector(s);
+const mode=$('#mode'),jump=document.createElement('select');
+jump.id='jump';jump.setAttribute('aria-label','Ir a un tema');
+jump.innerHTML='<option value="inicio">Temas</option>'+sections.map(([id,t])=>'<option value="'+id+'">'+t+'</option>').join('');
+$('#print').before(jump);
+jump.onchange=()=>{location.hash=jump.value};
+function layout(){
+ jump.hidden=!document.body.classList.contains('class-mode')&&innerWidth>850;
+ labs.forEach(render);buildWave()
+}
+function modeLabel(on){
+ mode.innerHTML='<svg viewBox="0 0 24 24"><path d="M2 4h20v13H2zM12 17v4m-5 0h10"/></svg>'+(on?'Salir de clase':'Modo clase');
+ mode.setAttribute('aria-pressed',on)
+}
+modeLabel(false);
+mode.onclick=()=>{let ref=[...document.querySelectorAll('section,.lab')].filter(el=>el.getBoundingClientRect().top<innerHeight/2).pop();
+ modeLabel(document.body.classList.toggle('class-mode'));layout();if(ref)ref.scrollIntoView({behavior:'instant'})};
+let before=[];
+window.onbeforeprint=()=>{before=[...document.querySelectorAll('details')].map(d=>[d,d.open]);before.forEach(([d])=>d.open=true)};
+window.onafterprint=()=>before.forEach(([d,v])=>d.open=v);
+$('#print').onclick=()=>window.print();
+function track(){if(document.body.classList.contains("showtime"))return;
+ let active=sections.filter(([id])=>$('#'+id).getBoundingClientRect().top<=innerHeight*.34).at(-1);
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)active=sections.at(-1);
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',!!active&&a.hash==='#'+active[0]));
+ if(document.activeElement!==jump)jump.value=active?active[0]:'inicio'
+}
+addEventListener('scroll',track,{passive:true});track();
+const two=labs.find(o=>o.id==='double');
+$('#double .controls').insertAdjacentHTML('beforeend','<label style="align-self:center"><input type="checkbox" checked style="width:auto" id="env"> Mostrar envolvente</label>');
+two.toggle=$('#env');two.toggle.onchange=()=>{two.hideEnvelope=!two.toggle.checked;render(two)};
+const slit=$('#slit'),pause=$('#pause'),canvas=$('#cover'),g=canvas.getContext('2d');
+let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,visible=true,phase=0,last=0,frame,field;
+function buildWave(){
+ if(!canvas.clientWidth)return;
+ const W=canvas.width=360,H=canvas.height=Math.round(360*canvas.clientHeight/canvas.clientWidth),X=89,Y=H*.42,L=Math.min(H/7,29),a=+slit.value*L,K=2*Math.PI/L;
+ $('#width').textContent=(+slit.value).toFixed(1)+' λ';
+ const re=new Float32Array(W*H),im=new Float32Array(W*H),pic=g.createImageData(W,H);
+ const n=32;
+ for(let x=0;x<W;x++)for(let y=0;y<H;y++){
+ const i=y*W+x,dx=x-X,dy=y-Y;
+ if(dx<0){re[i]=Math.cos(K*dx)*.66;im[i]=Math.sin(K*dx)*.66;continue}
+ if(dx<4&&Math.abs(dy)>a/2){re[i]=99;continue}
+ let A=0,B=0;
+ for(let j=0;j<n;j++){const h=dy-a*((j+.5)/n-.5),r=Math.sqrt(dx*dx+h*h+1),amp=1/Math.sqrt(r);A+=amp*Math.cos(K*r);B+=amp*Math.sin(K*r)}
+ const scale=1.7*Math.sqrt(dx+L)/n;re[i]=A*scale;im[i]=B*scale;
+ }
+ field={W,H,re,im,pic};draw()
+}
+function draw(){if(!field)return;
+ const {W,H,re,im,pic}=field,p=pic.data,c=Math.cos(phase),s=Math.sin(phase);
+ for(let i=0;i<re.length;i++){
+ const t=i*4,m=re[i]===99,v=Math.min(1,Math.max(0,(re[i]*c+im[i]*s)*.85)),b=Math.min(.55,Math.abs(re[i]*s-im[i]*c)*.25);
+ p[t]=m?175:7+v*v*v*110;p[t+1]=m?218:29+165*v*v+58*b;p[t+2]=m?228:50+165*v+65*b;p[t+3]=255}
+ g.putImageData(pic,0,0)
+}
+function animate(t){if(!running||!visible)return;if(t-last>40){phase+=.13;draw();last=t}frame=requestAnimationFrame(animate)}
+function play(){cancelAnimationFrame(frame);pause.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(running?'M8 5v14M16 5v14':'M6 4l13 8-13 8z')+'" stroke-width="3"/></svg>';pause.setAttribute('aria-label',running?'Pausar ondas':'Reproducir ondas');if(running&&visible)frame=requestAnimationFrame(animate)}
+pause.onclick=()=>{running=!running;play()};slit.oninput=buildWave;
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;play()}).observe(canvas);
+let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(layout,120)};
+layout();play();
+$('#concepto p').insertAdjacentHTML('afterend','<p class="notice">En la animación de arriba, cambia el ancho de la rendija y observa en qué direcciones se propagan las ondas. La animación ilustra las crestas de la onda con el contraste realzado. Las gráficas de los laboratorios muestran la intensidad media.</p>');
+$('#rendija p').insertAdjacentHTML('afterend',`<figure class="diagram"><svg viewBox="0 0 460 177" role="img" aria-label="Geometría de la rendija. El centro se proyecta en O y la distancia a P es y."><g fill="none" stroke="#183854"><path d="M75 10V58M75 112V145M388 9V146" stroke-width="5"/><path d="M75 85H388" stroke-dasharray="5 4"/><path d="M75 58L388 23 75 112M75 85L388 23" stroke="#007e78" stroke-width="1.6"/><path d="M55 58v54m-5 0h10m-10-54h10M75 149v10m0-5H388m0-5v10M407 23v62m-4 0h8m-8-62h8M139 85A64 64 0 0 0 137.78 72.56" stroke="#a13f46"/></g><g fill="#183854" font-size="14"><text x="35" y="90">a</text><text x="226" y="171">D</text><text x="416" y="59">y</text><text x="145" y="80">θ</text><text x="395" y="101">O</text><text x="395" y="18">P</text><text x="84" y="22">Rendija</text><text x="323" y="138">Pantalla</text></g><circle cx="388" cy="23" r="4" fill="#ab3545"/><circle cx="388" cy="85" r="3"/></svg><figcaption>La altura de P se mide desde O, a la altura del centro de la abertura. Esquema fuera de escala.</figcaption></figure>`);
+$('#intensidad h3').nextElementSibling.insertAdjacentHTML('afterend',`<figure class="diagram"><svg id="phasors" viewBox="0 0 420 192" role="img" aria-label="Suma geométrica de fasores a lo largo de la abertura"></svg><label>Desfase entre los extremos de la rendija<output id="phaseVal"></output><input type="range" min="0" max="4" step=".01" value="1" id="phase"></label><div><button data-phase="0">Centro</button> <button data-phase="2">Primer mínimo</button> <button data-phase="4">Segundo mínimo</button></div><figcaption>El arco turquesa suma las contribuciones. La cuerda roja representa la amplitud resultante.</figcaption></figure>`);
+function phasors(){
+ let q=+$('#phase').value,p=q*Math.PI,d=sinc(p/2),pt=t=>{let a=p*(t-.5);return p?[210+150*Math.sin(a)/p,95+150*(1-Math.cos(a))/p-75*(1-Math.cos(p/2))/p]:[135+150*t,95]};
+ let paths='';for(let i=0;i<32;i++){const a=pt(i/32),b=pt((i+1)/32);paths+='<path d="M'+a+' L'+b+'" stroke="'+(i%2?'#009789':'#006965')+'" stroke-width="3" />'}
+ $('#phasors').innerHTML=paths+'<path d="M'+pt(0)+'L'+pt(1)+'" stroke="#bf3448" stroke-width="2" stroke-dasharray="5 2"/>'+[0,1].map(t=>'<circle cx="'+pt(t)[0]+'" cy="'+pt(t)[1]+'" r="3" fill="#bf3448"/>').join('');
+ $('#phaseVal').textContent='φ = '+q.toFixed(2)+'π   ·   I / I₀ = '+(d*d).toFixed(4)
+}
+$('#phase').oninput=phasors;document.querySelectorAll('[data-phase]').forEach(b=>b.onclick=()=>{$('#phase').value=b.dataset.phase;phasors()});phasors();
+const quiz=[
+['Si a se reduce a la mitad y λ y D se mantienen fijas, ¿cómo cambia el ancho central?',['Se reduce a la mitad','Se duplica','Se mantiene'],1,'El ancho es inversamente proporcional a la abertura, pues w ≈ 2λD/a.'],
+['Si d/a = 2.5, ¿cuál es el primer orden positivo ausente, suponiendo que sea accesible?',['2','3','5'],2,'La condición m = 5p/2 da un entero por primera vez cuando p = 2.'],
+['Dos estrellas están separadas por 0.50″. A 550 nm, ¿qué abertura ideal alcanza el criterio de Rayleigh?',['10 cm','20 cm','30 cm'],2,'El diámetro mínimo es 1.22λ/θ ≈ 27.7 cm. Una abertura de 30 cm da un límite de 0.461″.']];
+$('#ruta').insertAdjacentHTML('beforebegin','<section id="practica"><div class="ref">Autoevaluación</div><h2>Comprueba lo aprendido</h2>'+quiz.map(([q,choices],i)=>'<div class="question"><p>'+q+'</p>'+choices.map((v,j)=>'<button data-i="'+i+'" data-j="'+j+'">'+v+'</button>').join('')+'<span class="answer" aria-live="polite"></span></div>').join('')+'</section>');
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const [q,c,k,h]=quiz[b.dataset.i];b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',b===x));b.parentElement.querySelector('span').textContent=(+b.dataset.j===k?'Correcto. ':'Vuelve a intentarlo. ')+h});
+sections.splice(-1,0,['practica','Autoevaluación']);$('nav a:last-child').insertAdjacentHTML('beforebegin','<a href="#practica">Autoevaluación</a>');jump.lastElementChild.insertAdjacentHTML('beforebegin','<option value="practica">Autoevaluación</option>');
+</script><div id="stage" aria-label="Presentación de óptica">
+<div class="stripe"><div class="brand"><svg viewBox="0 0 38 32" stroke="currentColor" stroke-width="2.2" fill="none" aria-hidden="true"><path d="M1 6v20M7 6v20M13 3v9m0 8v9M17 11q6 5 0 10M21 7q11 9 0 18M25 3q16 13 0 26"/></svg>Óptica</div>
+<span id="unit" class="unit"></span><div class="tools"><button id="showNotes" title="Abrir los apuntes (A)">Apuntes</button><button id="full" title="Alternar pantalla completa (F)">Pantalla completa</button></div></div>
+<div id="frames"></div>
+<div class="bar"><div id="progress"></div><button id="openList" title="Índice (I)">☰ &nbsp; Índice</button><span id="pageNo" aria-live="polite"></span><span id="meta"></span><button id="prev">← Anterior</button><button class="primary" id="next">Siguiente →</button></div></div>
+<dialog id="toc" aria-label="Índice de la presentación"><div>Difracción de la luz<button id="closeList">Cerrar ×</button></div><div id="jumpList"></div><p>← → &nbsp; Navegar &nbsp; · &nbsp; I &nbsp; Índice &nbsp; · &nbsp; A &nbsp; Apuntes &nbsp; · &nbsp; F &nbsp; Pantalla completa &nbsp; · &nbsp; Esc &nbsp; Volver</p></dialog>
+<script>
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const host=el('stage'),frames=el('frames'),toc=el('toc'),num=n=>String(n).padStart(2,'0');
+const pages=[],moves=[],checks=[];
+function card(ref,title,tag,body,cls=''){
+ const item=document.createElement('div');
+ item.className='page '+cls;item.hidden=true;
+ item.innerHTML=(cls==='cover'?'':'<div class="eyeline">'+tag+'</div><h2 tabindex="-1">'+title+'</h2>')+body;
+ frames.append(item);pages.push({item,ref,title});
+}
+function mount(selector,place){
+ const node=document.querySelector(selector),slot=document.createComment('apuntes');
+ node.before(slot);moves.push([node,slot,el(place)]);
+}
+const pair=(a,b,c='')=>`<div class="pair ${c}"><div class="stack">${a}</div><div class="stack">${b}</div></div>`;
+const art=(label,s,w=520,h=310)=>`<svg class="art" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="20" fill="#133852">${s}</svg>`;
+const math=v=>'<div class="math">'+v+'</div>',call=v=>'<div class="callout">'+v+'</div>',fine=v=>'<p class="fine">'+v+'</p>',panel=v=>'<div class="panel stack">'+v+'</div>';
+const graph=(id,label)=>`<canvas id="${id}" class="graph" role="img" aria-label="${label}"></canvas>`;
+function reveal(label,body){return `<div><button class="primary reveal" aria-expanded="false">${label}</button></div><div class="stack" hidden>${body}</div>`}
+function question(ref,title,question,choices,answer,hint,solution){
+ const i=checks.push({answer,hint,solution})-1;
+ card(ref,title,'Predicción '+num(i+1)+'  ·  Elige una respuesta',`<div class="stack challenge" data-quiz="${i}"><p class="questionText">${question}</p><div class="answers">${choices.map((s,j)=>`<button aria-pressed="false"><span>${'ABC'[j]}</span>${s}</button>`).join('')}</div><div class="feedback" aria-live="polite"></div><div><button class="again">Volver a intentar</button></div></div>`)
+}
+function lab(ref,id,title,note){
+ card(ref,title,'Laboratorio  ·  '+note,`<div id="slot-${id}" style="display:contents"></div>`);
+ mount('#'+id,'slot-'+id)
+}
+card('inicio','Difracción de la luz','',`<div class="stack"><div class="eyeline">Óptica ondulatoria &nbsp; / &nbsp; Cap. 36</div><h1>Difracción<br>de la luz</h1><p>¿Por qué se ensancha el haz cuando estrechamos la rendija?</p></div><div id="slot-wave" style="display:contents"></div>`,'cover');
+mount('.wave','slot-wave');
+const fronts=Array.from({length:9},(_,i)=>`<path d="M${30+i*29} 32V278" stroke="#48d4c1" stroke-width="2" opacity="${i<5?1:0}"/>`).join('');
+const ripples=Array.from({length:7},(_,i)=>{let r=19+i*34;return `<path d="M180 ${155-r}a${r} ${r} 0 0 1 0 ${2*r}" stroke="#67f5df" stroke-width="2.6" opacity="${1-i*.105}"/>`}).join('');
+card('concepto','¿Dónde termina la sombra?','36.1   ·   Principio de Huygens y Fresnel',pair(
+ '<div class="dark">'+art('Frentes planos incidentes y frentes curvos tras una abertura pequeña',`<g fill="none">${fronts}${ripples}<path d="M180 0V138M180 172V310" stroke="#b8cbd6" stroke-width="8"/><path d="M184 138H520M184 172H520" stroke="#ffba82" stroke-dasharray="6 5"/></g><text x="355" y="54" fill="#fff">Sombra</text><text x="355" y="80" fill="#fff">geométrica</text><text x="427" y="161" fill="#ffcd91">Eje</text>`)+'</div>'+fine('Esquema de una abertura pequeña. Las líneas punteadas delimitan el haz que predice la óptica geométrica.'),
+ '<p>Cada punto de la abertura contribuye con una onda secundaria.</p><p>En la pantalla se suman los <b>campos</b>. La intensidad depende de sus fases relativas.</p>'+call('La luz llega incluso a la región de sombra geométrica.')));
+
+card('regimen','¿Cuándo podemos tratar los rayos como paralelos?','36.1   ·   Campo cercano y campo lejano',pair(
+ '<p>En el régimen de <b>Fresnel</b> importa la curvatura del frente de onda. En <b>Fraunhofer</b> basta la dirección de observación.</p>'+math('F = a² / (λD)')+fine('Usamos el ancho completo a y una onda plana incidente. Si F ≪ 1, el campo lejano es una buena aproximación.'),
+ panel(`<label>Distancia a la pantalla &nbsp; D<output id="distVal"></output><input type="range" min="-2" max="1" value="0.3" step=".01" id="dist"></label><div class="math" id="fNum"></div><div class="callout" id="fHint"></div>${fine('a = 0.20 mm &nbsp; · &nbsp; λ = 600 nm. La transición es gradual. Una lente también permite observar el patrón lejano en su plano focal.')}`)));
+card('rendija','De la dirección al punto de observación','36.2   ·   Rendija de ancho a',pair(
+ '<div id="geom"></div>'+fine('En campo lejano, la diferencia de camino entre los extremos de la abertura es aproximadamente a sen θ.'),
+ '<p>Medimos <b>y</b> a partir de O, frente al centro de la rendija.</p>'+math('y = D tan θ')+'<p>Para ángulos pequeños, con θ en radianes,</p>'+math('sen θ ≈ θ ≈ y / D'),'wide'));
+el('geom').append(document.querySelector('#rendija figure').cloneNode(true));
+
+card('rendija','El primer mínimo, pareja por pareja','36.2   ·   Interferencia destructiva',pair(
+ '<div class="panel"><div id="pairs"></div><label>Elige un punto de la mitad superior<input type="range" id="pick" min="0" max="5" value="2"></label></div>',
+ '<p>Divide la abertura en dos mitades. Cada punto tiene una pareja a distancia <b>a/2</b>.</p>'+math('(a/2) sen θ = λ/2')+'<p>Las ondas de cada pareja llegan en oposición de fase y se cancelan.</p>'+reveal('Generalizar al orden m',math('a sen θ = mλ')+fine('Para m = ±1, ±2, …, divide la rendija en 2|m| franjas y empareja franjas contiguas. El orden cero es brillante.')),'wide'));
+
+question('rendija','El ancho del máximo central','Con λ = 600 nm, a = 0.20 mm y D = 2.0 m, ¿qué distancia separa los dos primeros mínimos a ambos lados del centro?',['3.0 mm','6.0 mm','12.0 mm'],2,'Calcula primero la distancia del centro a un mínimo. ¿Cuántas veces cabe en el ancho total?','El primer mínimo está a y₁ ≈ λD/a = 6.0 mm. De −6.0 a +6.0 mm hay 12.0 mm. En general, w ≈ 2λD/a.');
+lab('rendija','single','¿Qué cambia al cerrar la rendija?','Modifica a y conserva λ y D');
+card('intensidad','De la suma de campos a la intensidad','36.3   ·   Fasores',pair(
+ '<div id="slot-phase"></div>',
+ math('β = φ/2 = πa sen θ / λ')+math('I / I₀ = (sen β / β)²')+graph('phasePlot','Perfil de intensidad con un punto que marca la fase seleccionada')+fine('Toca la curva o mueve el control. La intensidad es el cuadrado de la amplitud relativa.')));
+mount('#intensidad figure','slot-phase');
+card('intensidad','¿Cuánto brillan las franjas laterales?','36.3   ·   Máximos secundarios',pair(
+ panel(graph('sidePlot','Primeros máximos laterales del patrón de una rendija')+'<label><input type="checkbox" id="zoom" style="width:auto" checked> Ampliar las franjas laterales</label>'),
+ '<p>Los máximos laterales satisfacen</p>'+math('tan β = β')+'<p>El primero ocurre en β ≈ 4.493, un poco antes de 3π/2.</p>'+reveal('Comparar con el centro',math('I₁ / I₀ ≈ 0.0472')+fine('El primer máximo lateral alcanza apenas el 4.72 % de la intensidad central.')),'wide'));
+question('intensidad','Media longitud de onda entre los bordes','Si a sen θ = λ/2, ¿qué fracción de la intensidad central llega a la pantalla?',['0 %','40.5 %','100 %'],1,'Los dos bordes se cancelan entre sí. Considera también la luz procedente del interior de la abertura.','Aquí β = π/2. Entonces I/I₀ = [sen(π/2)/(π/2)]² = 4/π² ≈ 0.4053.');
+card('multiple','Dos escalas en un solo patrón','36.4   ·   Doble rendija',pair(
+ '<div class="dark">'+art('Dos rendijas, cada una de ancho a y con centros separados una distancia d',`<path stroke="#c7dce6" stroke-width="9" d="M166 0V61M166 101V209M166 249V310"/><path stroke="#57e8d6" stroke-width="2.5" d="M178 81H490M178 229H490M90 81h64M90 229h64M100 81v148"/><path stroke="#ffb781" stroke-width="2.5" d="M205 61h30m-30 40h30m-15-40v40"/><text x="65" y="164" font-size="30" fill="#57e8d6">d</text><text x="247" y="75" font-size="30" fill="#ffb781">a</text>${[81,229].map(y=>[26,52,78,104,130,156,182,208,234,260,286].map(r=>`<path d="M170 ${y-r}a${r} ${r} 0 0 1 0 ${2*r}" stroke="#75cdc2" stroke-width="1.5" fill="none" opacity=".5"/>`).join('')).join('')}`)+'</div>',
+ '<p>El ancho <b>a</b> fija la envolvente de difracción. La separación <b>d</b> fija el espaciado de las franjas de interferencia.</p>'+math('I / I₀ = (sen β / β)² cos² α')+fine('β = πa sen θ / λ &nbsp; · &nbsp; α = πd sen θ / λ')+call('Un máximo del factor de interferencia desaparece si cae en un cero de la envolvente.')));
+lab('multiple','double','¿Dónde falta una franja?','Oculta y recupera la envolvente');
+question('multiple','Órdenes ausentes','Para a = 0.10 mm y d = 0.40 mm, ¿cuántos órdenes de interferencia quedan dentro del máximo central de difracción?',['4','7','9'],1,'Usa |m| < d/a e incluye el orden central. Los dos órdenes en los bordes desaparecen.','Como d/a = 4, se anulan los órdenes ±4, ±8, … Quedan −3, −2, −1, 0, 1, 2 y 3 en el máximo central.');
+lab('multiple','many','Más rendijas, picos más estrechos','Compara N = 2, 8 y 32 con d fijo');
+
+card('redes','¿Cuántos órdenes permite una red?','36.5   ·   Red de 600 líneas por milímetro',pair(
+ '<div class="dark"><div id="rays"></div></div><label>Longitud de onda <output id="nmVal" style="float:right"></output><input id="nm" type="range" min="400" max="700" step="5" value="500"></label>',
+ '<p>Con incidencia normal, los máximos principales satisfacen</p>'+math('d sen θ = mλ')+fine('El paso es d = 1 mm / 600 ≈ 1.667 μm. Como |sen θ| ≤ 1, el orden máximo es la parte entera de d/λ.')+'<div class="callout" id="orders"></div><div><button id="green">Volver a 500 nm</button></div>','wide'));
+card('redes','¿Una línea amarilla o dos?','36.5   ·   Doblete del sodio',pair(
+ panel(graph('spectrum','Dos líneas espectrales del sodio, separadas 0.6 nm, y su suma')+'<div class="row"><button id="limit">Ir al mínimo de líneas</button><label><input type="checkbox" id="parts" style="width:auto" checked> Ver componentes</label></div>'+fine('589.0 y 589.6 nm · Perfiles ideales de igual brillo. La escala de intensidad se refiere a una sola línea.')),
+ `${math('ℛ = λ / Δλ<sub>mín</sub> = |m| N')}<label>Orden m &nbsp; <select id="order"><option>1</option><option selected>2</option><option>3</option></select></label><label>Líneas iluminadas N <output id="nVal" style="float:right"></output><input type="range" min="120" max="1500" id="lines" step="1" value="300"></label><div id="lineResult" class="callout"></div>${fine('Se requiere ℛ ≥ 589.3 / 0.6 ≈ 982.17. El orden elegido debe ser físicamente accesible.')}`,'wide'));
+card('bragg','Los cristales también difractan','36.6   ·   Ley de Bragg',pair(
+ '<div class="panel stack"><div id="planes"></div><label>Ángulo con los planos <output id="angVal" style="float:right"></output><input type="range" id="ang" min="12" max="55" step=".5" value="22"></label></div>',
+ '<p>Los dos tramos rojos suman la diferencia de camino entre rayos dispersados por planos vecinos.</p>'+math('2d<sub>c</sub> sen θ = mλ')+'<p>Si λ = 0.154 nm y el pico observado es de primer orden, ¿qué distancia separa los planos?</p>'+reveal('Calcular la separación','<div class="math" id="spacing"></div>'),'wide'));
+card('telescopios','Una estrella no se ve como un punto','36.7   ·   Abertura circular',pair(
+ '<div class="dark"><canvas id="airyDisk" role="img" aria-label="Patrón de Airy y radio del primer mínimo" style="width:100%;height:42vh;display:block"></canvas></div>'+fine('Patrón de Airy ideal con brillo realzado para hacer visibles los anillos.'),
+ '<p>El primer anillo oscuro delimita el disco central. Su radio angular depende del diámetro <b>A</b> del telescopio.</p>'+math('θ<sub>R</sub> ≈ 1.22 λ / A')+call('Según Rayleigh, dos fuentes puntuales iguales están justo resueltas cuando el centro de una coincide con el primer mínimo de la otra.')));
+
+question('telescopios','Una estrella doble a 0.50″','A λ = 550 nm, ¿cuál de estos diámetros permite distinguir las dos estrellas según el criterio de Rayleigh?',['10 cm','20 cm','30 cm'],2,'Convierte la separación a radianes con 1 rad ≈ 206 265″ y despeja A.','A ≥ 1.22λ/θ ≈ 27.7 cm. Con 30 cm, el límite es 0.461″. Con 20 cm, llega a 0.692″.');
+lab('telescopios','telescope','¿Una estrella o dos?','Ajusta la separación y compara con Rayleigh');
+card('telescopios','¿Qué tamaño tiene ese detalle lunar?','36.7   ·   De ángulos a distancias',pair(
+ `<div class="dark"><canvas id="moon" style="width:100%;height:36vh;display:block" role="img" aria-label="Esquema a escala del detalle angular proyectado en la superficie lunar"></canvas></div><label>Diámetro del telescopio <output id="diamVal" style="float:right"></output><input type="range" id="diam" min="10" max="150" step="5" value="20"></label>`,
+ '<p>La Luna está a unos 384 000 km. Para λ = 550 nm, la escala lineal correspondiente al límite angular es</p>'+math('ℓ ≈ s θ<sub>R</sub> ≈ 1.22 sλ / A')+'<div class="callout" id="lunar"></div>'+fine('Es una escala ideal de separación de dos puntos. La atmósfera, el contraste y la forma del objeto también influyen en lo que observamos.')));
+card('holografia','¿Cómo se reconstruye una onda?','36.8   ·   Holografía',pair(
+ '<div class="dark" id="holoArt"></div><div class="row"><button id="record" aria-pressed="true">1 &nbsp; Registrar</button><button id="read" aria-pressed="false">2 &nbsp; Reconstruir</button></div>',
+ '<div id="holoCopy" class="stack"></div>'+call('El patrón de interferencia guarda información de la fase relativa que una fotografía de la intensidad del objeto por sí sola pierde.')));
+
+question('formulario','Una última predicción','Si duplicamos el ancho de una rendija y también el diámetro de un telescopio, ¿cómo cambian el ancho central y el límite angular a λ y D fijos?',['Ambos se reducen a la mitad','Ambos se duplican','El ancho crece y el límite disminuye'],0,'Busca la dimensión de la abertura en el denominador de cada expresión.','w ≈ 2λD/a y θᵣ ≈ 1.22λ/A. Al duplicar cada abertura se reduce a la mitad su escala de difracción. El telescopio distingue separaciones menores.');
+card('formulario','¿Qué ecuación describe cada observación?','Síntesis   ·   Óptica ondulatoria',`<div class="summary">${[
+ ['Mínimos de una rendija','a sen θ = mλ, &nbsp; m ≠ 0'],
+ ['Ancho central a ángulos pequeños','w ≈ 2λD / a'],
+ ['Intensidad de una rendija','I / I₀ = (sen β / β)²'],
+ ['Dos rendijas de ancho finito','I / I₀ = (sen β / β)² cos² α'],
+ ['Máximos principales de una red','d sen θ = mλ'],
+ ['Resolución espectral de la red','ℛ = λ / Δλ<sub>mín</sub> = |m|N'],
+ ['Planos cristalinos','2d<sub>c</sub> sen θ = mλ'],
+ ['Resolución de una abertura circular','θ<sub>R</sub> ≈ 1.22 λ / A']
+].map(([a,b])=>`<div>${a}<span class="math">${b}</span></div>`).join('')}</div>${fine('β = πa sen θ / λ &nbsp; · &nbsp; α = πd sen θ / λ &nbsp; · &nbsp; θ en radianes para las aproximaciones de ángulo pequeño.')}`);
+for(const b of all('.reveal',host)){
+ let label=b.textContent;
+ b.onclick=()=>{const box=b.parentElement.nextElementSibling;box.hidden=!box.hidden;b.textContent=box.hidden?label:'Ocultar';b.setAttribute('aria-expanded',!box.hidden);if(!box.hidden)box.scrollIntoView({block:'nearest',behavior:'instant'})}
+}
+for(const q of all('[data-quiz]',host)){
+ const {answer,hint,solution}=checks[q.dataset.quiz],buttons=all('.answers button',q),msg=q.querySelector('.feedback');
+ const clear=()=>{for(const b of buttons){b.className='';b.setAttribute('aria-pressed','false')}msg.textContent=''};
+ buttons.forEach((b,i)=>b.onclick=()=>{clear();const yes=i===answer;b.className=yes?'hit':'miss';b.setAttribute('aria-pressed','true');msg.innerHTML='<b>'+(yes?'Correcto. ':'Pista. ')+'</b>'+(yes?solution:hint)});
+ q.querySelector('.again').onclick=clear
+}
+function updateDistance(){
+ const d=10**+el('dist').value,f=.2**2*1000/(600*d);
+ el('distVal').textContent=d.toFixed(3)+' m';el('fNum').textContent='F ≈ '+f.toFixed(3);
+ el('fHint').textContent=f<.1?'Campo lejano. La variación cuadrática de fase es pequeña.':f<1?'Zona de transición. Conviene revisar la aproximación de campo lejano.':'Campo cercano. La curvatura influye en el patrón.'
+}
+function updatePairs(){
+ let n=+el('pick').value,y=26+16*n;
+ el('pairs').innerHTML=art('Pareja de puntos de la abertura y ondas sinusoidales en oposición de fase',`<path stroke="#163d52" stroke-width="7" d="M68 0V17M68 211V236"/><path d="M68 114H180" stroke="#94aeb7" stroke-dasharray="5 6"/><path d="M55 ${y}H38v96H55" fill="none" stroke="#132e48" stroke-width="2"/><text x="2" y="${y+53}" font-size="17">a/2</text>${Array.from({length:12},(_,i)=>`<circle cx="68" cy="${26+16*i}" r="5.8" fill="${i===n?'#007d75':i===n+6?'#bb3843':'#b1c6cb'}"/>`).join('')}${[0,1].map(i=>`<path d="M78 ${y+96*i} L205 112 ${Array.from({length:280},(_,k)=>'L'+(205+k)+' '+(112+(i?1:-1)*43*Math.sin(k*Math.PI/58))).join(' ')}" fill="none" stroke="${i?'#bb3843':'#007d75'}" stroke-width="3"/>`).join('')}<path d="M205 112H490" stroke="#193b58" stroke-width="2" stroke-dasharray="5 5"/><text x="220" y="40">Desfase de π rad</text><text x="220" y="201">Campo total = 0</text>`,520,238)
+}
+function phaseGraph(){
+ const c=el('phasePlot');if(!c.clientWidth)return;
+ const {g,w,h}=ctx(c),l=41,r=w-16,b=h-34,t=17,q=+el('phase').value;
+ const X=v=>l+v*(r-l)/4,Y=v=>b-v*(b-t),f=v=>sinc(Math.PI*v/2)**2;
+ g.font='15px Arial';g.fillStyle='#435e70';g.textAlign='center';
+ for(let i=0;i<=4;i++){g.fillText(i?i+'π':'0',X(i),b+21);g.beginPath();g.strokeStyle='#cedfe4';g.moveTo(X(i),t);g.lineTo(X(i),b);g.stroke()}
+ for(let v of [0,.5,1]){g.fillText(v,16,Y(v)+5);g.fillRect(l,Y(v),r-l,.65)}
+ g.beginPath();g.strokeStyle='#00756e';g.lineWidth=3;
+ for(let j=0;j<=400;j++)g.lineTo(X(j/100),Y(f(j/100)));g.stroke();
+ g.fillText('I / I₀',r-38,t+14);g.strokeStyle='#bf3448';g.beginPath();g.moveTo(X(q),b);g.lineTo(X(q),Y(f(q)));g.stroke();
+ g.fillStyle='#bf3448';g.beginPath();g.arc(X(q),Y(f(q)),6,0,2*Math.PI);g.fill();
+ c.classList.add('target');c.onpointerdown=e=>{el('phase').value=4*(e.offsetX-l)/(r-l);phasors();phaseGraph()}
+}
+el('phase').addEventListener('input',phaseGraph);
+for(let b of all('[data-phase]'))b.addEventListener('click',phaseGraph);
+function side(){
+ const c=el('sidePlot');if(!c.clientWidth)return;
+ const {g,w,h}=ctx(c),close=el('zoom').checked,lim=close?.052:1,lo=close?1:0;
+ const X=x=>50+(x-lo)/(4-lo)*(w-75),Y=y=>h-41-y/lim*(h-68);
+ g.font='15px Arial';g.fillStyle='#425c70';g.textAlign='center';
+ for(let i=lo;i<=4;i++){g.fillText(i===0?'0':i+'π',X(i),h-17);g.fillRect(X(i),26,.6,h-67)}
+ for(let v of (close?[0,.02,.04]:[0,.5,1])){g.fillText(Math.round(v*100)+'%',22,Y(v)+4);g.fillRect(X(lo),Y(v),w-75,.6)}
+ g.lineWidth=3;g.strokeStyle='#00756e';g.beginPath();
+ for(let i=0;i<=800;i++){let x=lo+i/800*(4-lo);g.lineTo(X(x),Y(sinc(x*Math.PI)**2))}g.stroke();
+ g.fillStyle='#ac3442';g.beginPath();g.arc(X(4.4934/Math.PI),Y(.04719),5,0,2*Math.PI);g.fill();g.fillText('β',w-14,h-17)
+}
+
+function rays(){
+ const v=+el('nm').value,d=1e6/600,k=Math.floor(d/v),c=v<450?'#bb98ff':v<485?'#66adff':v<510?'#3ef4df':v<570?'#9dff7f':v<590?'#ffe368':v<625?'#ffae67':'#ff7972';
+ let s='<path stroke="#c7dbe3" stroke-width="8" stroke-dasharray="9 4" d="M108 54V346"/><path stroke="'+c+'" stroke-width="4" d="M0 200H108"/><text fill="white" x="25" y="36">Red</text>';
+ for(let i=-k;i<=k;i++){
+ const a=Math.asin(i*v/d),x=Math.cos(a),y=-Math.sin(a),r=Math.min(326,156/Math.abs(y));
+ s+=`<path d="M108 200L${108+r*x} ${200+r*y}" stroke="${c}" stroke-width="3"/><text x="${120+r*x}" y="${206+r*y}" fill="white">${i===0?'m = 0':(i>0?'+':'')+i}</text>`
+ }
+ el('rays').innerHTML=art('Órdenes de la red a escala angular',s,530,400);
+ el('nmVal').textContent=v+' nm';el('orders').innerHTML='<b>m<sub>máx</sub> = '+k+'</b><br>'+Array.from({length:k},(_,i)=>'θ'+['₁','₂','₃','₄'][i]+' = '+(Math.asin((i+1)*v/d)*180/Math.PI).toFixed(2)+'°').join(' &nbsp; ')
+}
+el('green').onclick=()=>{el('nm').value=500;rays()};
+function spec(){
+ const m=+el('order').value,n=+el('lines').value,R=m*n,res=589.3/R,limit=Math.ceil(589.3/(.6*m));
+ el('nVal').textContent=n;el('lineResult').innerHTML='ℛ = '+R+' &nbsp; · &nbsp; Δλ<sub>mín</sub> = '+res.toFixed(4)+' nm<br><b>'+(n>=limit?'Se resuelve':'No se resuelve')+'</b> según Rayleigh.';
+ el('limit').onclick=()=>{el('lines').value=limit;spec()};
+ const c=el('spectrum');if(!c.clientWidth)return;
+ const {g,w,h}=ctx(c),extent=Math.max(1.2,1.25*res),half=extent+.3,l=39,b=h-42,t=25;
+ const X=x=>l+(w-2*l)*(.5+x/(2*half)),Y=v=>b-(b-t)*v/2,f=(x,sign)=>sinc(Math.PI*(x-sign*.3)/res)**2;
+ g.font='14px Arial';g.textAlign='center';g.fillStyle='#3e5d70';
+ for(const v of [0,1,2]){g.fillText(v,l-16,Y(v)+5);g.fillRect(l,Y(v),w-l*2,.6)}
+ for(const i of [-1,1]){
+ g.fillText((589.3+i*.3).toFixed(1),X(i*.3)+i*12,16);g.fillRect(X(i*.3),t,.75,b-t);g.fillText((589.3+i*half).toFixed(1),X(i*half),h-20)}
+ g.fillText('λ (nm)',X(0),h-19);
+ for(const i of (el('parts').checked?[-1,1,0]:[0])){
+ g.beginPath();g.strokeStyle=i<0?'#8664ac':i?'#c4721c':'#006e69';g.setLineDash(i?[6,4]:[]);g.lineWidth=i?2:3;
+ for(let j=0;j<=1200;j++){let x=half*(j/600-1);g.lineTo(X(x),Y(i?f(x,i):f(x,1)+f(x,-1)))}g.stroke()
+ }
+}
+function bragg(){
+ const deg=+el('ang').value,a=deg*Math.PI/180,dx=103*Math.sin(a)*Math.cos(a),dy=103*Math.sin(a)**2,k=Math.min(235,114/Math.tan(a)),j=k*Math.tan(a);
+ let lines='';
+ for(const y of [131,234]){lines+='<path d="M12 '+y+'H510" stroke="#94a9b9"/>';for(let x=20;x<=510;x+=30)lines+=`<circle cx="${x}" cy="${y}" r="4.5" fill="#708995"/>`}
+ for(const i of [-1,1]){lines+=`<path d="M${260+i*k} ${131-j}L260 131 M${260+i*k} ${234-j}L260 234" fill="none" stroke="#047972" stroke-width="3"/><path d="M260 131L${260+i*dx} ${234-dy}" stroke="#486077" stroke-dasharray="4 4"/><path d="M260 234L${260+i*dx} ${234-dy}" stroke="#c53548" stroke-width="5"/>`}
+ el('planes').innerHTML=art('Dos rayos dispersados por planos paralelos con los dos tramos adicionales en rojo',lines+`<path d="M260 131V234M470 131V234m-6 0h12m-12-103h12" stroke="#173a53" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M310 131A50 50 0 0 0 ${260+50*Math.cos(a)} ${131-50*Math.sin(a)}" fill="none" stroke="#b33946" stroke-width="2"/><text x="319" y="${130-25*Math.sin(a)}">θ</text><text x="477" y="190">d<tspan dy="4" font-size="15">c</tspan></text>`,520,264);
+ el('angVal').textContent=deg+'°';el('spacing').innerHTML='d<sub>c</sub> ≈ '+(.154/2/Math.sin(a)).toFixed(3)+' nm'
+}
+function disk(){
+ const c=el('airyDisk');if(!c.clientWidth)return;
+ const {g,w,h}=ctx(c),X=w*.46,Y=h/2,r=h*.19;
+ const tmp=document.createElement('canvas');tmp.width=Math.ceil(w);tmp.height=Math.ceil(h);
+ const tg=tmp.getContext('2d'),im=tg.createImageData(tmp.width,tmp.height);
+ for(let y=0;y<tmp.height;y++)for(let x=0;x<tmp.width;x++){
+ let k=(x+y*tmp.width)*4,u=airy(3.831706*Math.hypot(x-X,y-Y)/r)**.32;
+ im.data[k]=5+255*u;im.data[k+1]=20+240*u;im.data[k+2]=38+227*u;im.data[k+3]=255}
+ tg.putImageData(im,0,0);g.drawImage(tmp,0,0);
+ g.strokeStyle='#ffbb75';g.lineWidth=2;g.beginPath();g.moveTo(X,Y);g.lineTo(X+r,Y);g.lineTo(X+r*1.6,Y-r*1.6);g.stroke();
+ g.fillStyle='#ffd193';g.font='bold 22px Georgia';g.fillText('θᵣ',X+r*1.67,Y-r*1.55)
+}
+function moon(){
+ const d=+el('diam').value,a=1.22*550e-9/(d/100),v=384000*a;
+ el('diamVal').textContent=d+' cm';el('lunar').textContent='θᵣ ≈ '+(a*206264.806).toFixed(3)+'″    ·    ℓ ≈ '+(v>=1?v.toFixed(2)+' km':(v*1000).toFixed(0)+' m');
+ const c=el('moon');if(!c.clientWidth)return;
+ const {g,w,h}=ctx(c),s=w/4.4,x=w/2,y=h*.42;
+ g.strokeStyle='#39516a';g.lineWidth=1;
+ for(let i=-4;i<=4;i++){g.beginPath();g.moveTo(x+i*s/2,0);g.lineTo(x+i*s/2,h*.75);g.stroke()}
+ for(let i of [-1,1]){let a=x+i*s*v/2;g.fillStyle='#8af3df';g.beginPath();g.arc(a,y,4,0,2*Math.PI);g.fill();g.fillRect(a,y-11,1.5,22)}
+ g.fillRect(x-s*v/2,y,s*v,2);g.font='18px Arial';g.textAlign='center';g.fillText('ℓ',x,y-18);g.fillStyle='#cde4ee';g.fillRect(x-s/2,h*.8,s,2);g.fillText('1 km',x,h*.8+23)
+}
+function holo(reading){
+ el('record').setAttribute('aria-pressed',!reading);el('read').setAttribute('aria-pressed',reading);
+ el('holoCopy').innerHTML=reading?'<p><b>Reconstrucción.</b> Iluminamos el holograma con una onda similar a la de referencia.</p><p>Uno de los órdenes difractados reproduce el frente de onda del objeto. El ojo percibe una imagen virtual.</p>':'<p><b>Registro.</b> Una onda procedente del objeto se superpone con una onda de referencia coherente.</p><p>El material fotosensible registra la intensidad de las franjas resultantes.</p>';
+ const data=Array.from({length:35},(_,i)=>`<path d="M295 ${50+6*i}h19" stroke="#d8fff9" stroke-width="${2+1.7*Math.sin(i*.5+i*i*.004)}"/>`).join('');
+ el('holoArt').innerHTML=art('Esquema de las ondas de objeto y referencia durante el registro o la reconstrucción',`<g fill="none" stroke-width="2.4"><path d="M130 14L295 80 M90 30L295 112M50 46L295 144" stroke="#ffbd6e"/><path d="M80 216L295 90M80 216L295 162M80 216L295 240" stroke="#63e9dd" stroke-dasharray="${reading?'6 5':'none'}"/>${reading?'<path d="M314 79L500 -30M314 157L510 108M314 242L510 264" stroke="#63e9dd"/>':''}${data}<circle cx="80" cy="216" r="12" stroke="#63e9dd" stroke-dasharray="${reading?'3 3':'none'}"/></g><g fill="white"><text x="185" y="28">Referencia</text><text x="22" y="264">${reading?'Imagen virtual':'Objeto'}</text><text x="265" y="291">${reading?'Holograma':'Placa'}</text>${reading?'<text x="340" y="194">Onda</text><text x="340" y="219">reconstruida</text>':''}</g>`);
+}
+el('record').onclick=()=>holo(false);el('read').onclick=()=>holo(true);holo(false);
+const actions={dist:updateDistance,pick:updatePairs,zoom:side,nm:rays,order:spec,lines:spec,parts:spec,ang:bragg,diam:moon};
+for(const [key,fn] of Object.entries(actions))el(key).oninput=fn;
+function preset(id,label,func){
+ const o=labs.find(x=>x.id===id),b=document.createElement('button');b.textContent=label;
+ b.onclick=()=>{func(o.inputs);render(o)};el(id).querySelector('header').append(b)
+}
+for(const n of [2,8,32])preset('many','N = '+n,([i])=>i.value=n);
+for(const n of [2.5,4])preset('double','d/a = '+n,([i])=>i.value=n);
+preset('single','a = 0.10 mm',([,a])=>{a.value=.10});
+preset('telescope','Par a 0.50″',([,,s])=>s.value=.5);
+preset('telescope','Límite de Rayleigh',([a,l,s])=>{s.step='any';s.value=1.22*(+l.value)*1e-9/(+a.value)*206264.806});
+let current=0;
+const active=()=>document.body.classList.contains('showtime');
+const plate=el('jumpList');
+plate.innerHTML=pages.map(({title},i)=>`<button><b>${num(i+1)}</b> ${title}</button>`).join('');
+const jumps=all('button',plate);
+function drawSlide(){
+ if(!active())return;
+ const item=pages[current].item;
+ if(item.querySelector('.wave'))buildWave();
+ for(const o of labs)if(item.contains(o.canvas))render(o);
+ for(const [id,fn] of Object.entries(actions))if(item.contains(el(id))&&id!=='order'&&id!=='parts')fn();
+ phaseGraph();disk()
+}
+function show(index){
+ const n=Math.max(0,Math.min(index,pages.length-1));
+ pages[current].item.hidden=true;current=n;
+ const {ref,item,title}=pages[n];item.hidden=false;host.classList.toggle('start',n===0);
+ el('unit').textContent=n?sections.find(x=>x[0]===ref)[1]:'Licenciatura en Astronomía';
+ el('pageNo').textContent=num(n+1)+' / '+pages.length;
+ el('meta').textContent=n?'Young y Freedman  ·  Cap. 36':'Young y Freedman  ·  13.ª edición';
+ el('progress').style.width=100*(n+1)/pages.length+'%';
+ el('prev').disabled=n===0;el('next').textContent=n===pages.length-1?'Inicio ↺':'Siguiente →';
+ jumps.forEach((b,i)=>b.setAttribute('aria-current',i===n));
+ frames.scrollTop=0;document.title=title+' · Óptica';drawSlide()
+}
+function toggleNotes(notes){
+ document.body.classList.toggle('showtime',!notes);
+ for(const [node,slot,place] of moves)notes?slot.after(node):place.append(node);
+ if(notes){document.title='Apuntes de difracción · Óptica';layout();el(pages[current].ref).scrollIntoView({behavior:'instant'});track()}
+ else {window.scrollTo({top:0,behavior:'instant'});show(current)}
+}
+el('showNotes').onclick=()=>toggleNotes(true);el('backDeck').onclick=()=>toggleNotes(false);
+el('prev').onclick=()=>show(current-1);el('next').onclick=()=>show((current+1)%pages.length);
+el('openList').onclick=()=>{toc.showModal();jumps[current].focus();jumps[current].scrollIntoView({block:'nearest',behavior:'instant'})};
+jumps.forEach((b,i)=>b.onclick=()=>{toc.close();show(i)});
+el('closeList').onclick=()=>toc.close();
+toc.onclick=e=>{if(e.target===toc)toc.close()};
+el('full').hidden=!document.fullscreenEnabled;
+el('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{el('full').textContent='Usa F11'}};
+document.addEventListener('fullscreenchange',()=>{el('full').textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa'});
+addEventListener('resize',()=>requestAnimationFrame(drawSlide));
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||toc.open)return;
+ const t=e.target.tagName,k=e.key;
+ if(!active()){if(k==='Escape')toggleNotes(false);return}
+ if(t==='INPUT'||t==='SELECT'){if(k==='Escape')e.target.blur();return}
+ if(k===' '&&t==='BUTTON')return;
+ if(['ArrowRight','PageDown',' '].includes(k))show(current+1);
+ else if(['ArrowLeft','PageUp'].includes(k))show(current-1);
+ else if(k==='Home')show(0);else if(k==='End')show(pages.length-1);
+ else if(k.toLowerCase()==='i')el('openList').click();
+ else if(k.toLowerCase()==='f')el('full').click();
+ else if(k.toLowerCase()==='a')toggleNotes(true);
+ else return;
+ e.preventDefault()
+});
+toggleNotes(false)
+})();
+
+</script>
+</body></html>

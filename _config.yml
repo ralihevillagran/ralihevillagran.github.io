@@ -240,6 +240,10 @@ defaults:
       path: "Analisis_matematicoII.html"
     values:
       sitemap: false
+  - scope:
+      path: "Difraccion_slides.html"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
