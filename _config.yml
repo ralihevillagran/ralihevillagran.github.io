@@ -220,6 +220,10 @@ defaults:
       path: "difraccion.html"
     values:
       sitemap: false
+  - scope:
+      path: "Estatica.html"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
