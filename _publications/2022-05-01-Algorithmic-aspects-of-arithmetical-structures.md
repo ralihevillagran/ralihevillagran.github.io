@@ -8,6 +8,8 @@ venue: 'Linear Algebra and its Applications'
 paperurl: 'https://doi.org/10.1016/j.laa.2022.01.020'
 citation: 'Carlos E. Valencia and Ralihe R. Villagrán. &quot; Algorithmic aspects of arithmetical structures.&quot; <i>Linear Algebra and its Applications</i>. 640 <b>(2022)</b>, Pages 191-208.'
 type: Journal
+animation: arithmetical-structures
+animation_alt: "The 14 arithmetical structures (d, r) on the path with five vertices."
 ---
 
 Arithmetical structures on graphs were first mentioned by D. Lorenzini. Later they were further studied on square non-negative integer matrices. In both cases, necessary and sufficient conditions for the finiteness of the set of arithmetical structures were given. Therefore, it is natural to ask for an algorithm that compute them. 

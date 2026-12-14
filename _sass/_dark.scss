@@ -1,0 +1,206 @@
+/* ==========================================================================
+   DARK MODE
+   Active when <html> has the class "dark" (set in _includes/head.html and
+   switched by assets/js/theme.js)
+   ========================================================================== */
+
+$dark-bg      : #16191d;
+$dark-surface : #20252b;
+$dark-border  : #3a424b;
+$dark-text    : #d5dade;
+$dark-muted   : #a3adb6;
+$dark-link    : #6cc3dc;
+
+/* switch button */
+.theme-toggle {
+  position: absolute;
+  top: 14px; // in line with the menu
+  right: 0.5em;
+  width: 44px;
+  height: $masthead-height;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: $primary-color;
+  font-size: 1.1em;
+  cursor: pointer;
+
+  &:hover {
+    color: $masthead-link-color-hover;
+  }
+
+  .fa-sun {
+    display: none;
+  }
+}
+
+/* the switch needs JavaScript */
+.no-js .theme-toggle {
+  display: none;
+}
+
+/* the menu covers most of this line, leaving stray pieces at the sides */
+.masthead {
+  border-bottom-color: transparent;
+}
+
+/* leave room for the switch beside the menu */
+.masthead__menu {
+  margin-right: 40px;
+}
+
+html.dark {
+  color-scheme: dark;
+  background-color: $dark-bg;
+
+  body {
+    background-color: $dark-bg;
+    color: $dark-text;
+  }
+
+  a {
+    color: $dark-link;
+
+    &:visited {
+      color: mix(#fff, $dark-link, 15%);
+    }
+
+    &:hover {
+      color: mix(#fff, $dark-link, 40%);
+    }
+  }
+
+  .masthead,
+  .greedy-nav {
+    background: $dark-bg;
+  }
+
+  .greedy-nav a,
+  .greedy-nav a:visited {
+    color: $dark-muted;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  .greedy-nav .hidden-links,
+  .author__urls {
+    background: $dark-surface;
+    border-color: $dark-border;
+
+    &:before {
+      border-color: $dark-border transparent;
+    }
+
+    &:after {
+      border-color: $dark-surface transparent;
+    }
+
+    li {
+      border-color: $dark-border;
+    }
+
+    a:hover {
+      background: transparent;
+    }
+  }
+
+  .author__urls a,
+  .author__urls a:visited {
+    color: inherit;
+  }
+
+  // the "Follow" links have no panel on wide screens
+  @include breakpoint($large) {
+    .author__urls {
+      background: transparent;
+    }
+  }
+
+  .author__urls-wrapper button {
+    background-color: $dark-surface;
+    border-color: $dark-border !important; /* override */
+    color: $dark-text !important;
+  }
+
+  .theme-toggle {
+    color: $dark-muted;
+
+    &:hover {
+      color: #fff;
+    }
+
+    .fa-moon {
+      display: none;
+    }
+
+    .fa-sun {
+      display: inline-block;
+    }
+  }
+
+  .author__avatar img,
+  .page__content h2,
+  .archive__subtitle,
+  .page__footer,
+  .page__meta,
+  .page__share,
+  .pagination,
+  .page__comments,
+  hr {
+    border-color: $dark-border;
+  }
+
+  .archive__subtitle,
+  .page__meta,
+  .page__footer,
+  .page__footer a,
+  .page__footer a:visited,
+  figcaption {
+    color: $dark-muted;
+  }
+
+  .page__footer,
+  .page__footer footer {
+    background-color: $dark-surface;
+  }
+
+  .pagination--pager,
+  .pagination--pager:visited {
+    color: $dark-muted;
+    border-color: $dark-border;
+
+    &:hover {
+      color: #fff;
+    }
+
+    &.disabled {
+      color: $dark-border;
+    }
+  }
+
+  table,
+  th,
+  td,
+  thead {
+    border-color: $dark-border;
+  }
+
+  thead {
+    background-color: $dark-surface;
+  }
+
+  code,
+  pre,
+  div.highlighter-rouge,
+  figure.highlight {
+    background-color: $dark-surface;
+    border-color: $dark-border;
+    color: $dark-text;
+  }
+
+  .icon-pad-right.fa-building-columns {
+    color: inherit;
+  }
+}

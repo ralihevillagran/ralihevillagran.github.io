@@ -8,6 +8,8 @@ venue: 'Applied Mathematics and Computation'
 paperurl: 'https://doi.org/10.1016/j.amc.2025.129430'
 citation: 'Carlos A. Alfaro, Teresa I. Hoekstra-Mendoza, Juan Pablo Serrano and Ralihe R. Villagrán. &quot;Distance ideals of digraphs.&quot; <i>Applied Mathematics and Computation</i>. 500, <b>(2025)</b>, 129430.'
 type: Journal
+animation: distance-digraphs
+animation_alt: "Distances around the directed circuit with five vertices fill its distance matrix."
 ---
 
 

@@ -1,0 +1,13 @@
+{% comment %} Animation for one publication. Parameters: name, alt, caption {% endcomment %}
+{% capture anim_path %}{{ base_path }}/images/publications/{{ include.name }}{% endcapture %}
+<figure class="pub-animation">
+  <picture class="pub-animation__light">
+    <source media="(prefers-reduced-motion: reduce)" srcset="{{ anim_path }}-light.png">
+    <img src="{{ anim_path }}-light.gif" alt="{{ include.alt | escape }}" width="400" height="300" loading="lazy">
+  </picture>
+  <picture class="pub-animation__dark">
+    <source media="(prefers-reduced-motion: reduce)" srcset="{{ anim_path }}-dark.png">
+    <img src="{{ anim_path }}-dark.gif" alt="{{ include.alt | escape }}" width="400" height="300" loading="lazy">
+  </picture>
+  {% if include.caption %}<figcaption>{{ include.alt }}</figcaption>{% endif %}
+</figure>

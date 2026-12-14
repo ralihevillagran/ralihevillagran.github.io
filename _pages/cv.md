@@ -11,10 +11,10 @@ redirect_from:
 
 Education
 ======
-* Ph.D in Mathematics, Department of Mathematics, Center for Research and Advanced Studies of the National Polytechnic Intitute (CINVESTAV-IPN), 2021
+* Ph.D in Mathematics, Department of Mathematics, Center for Research and Advanced Studies of the National Polytechnic Institute (CINVESTAV-IPN), 2021
   * [Advisors and Thesis Title on the Mathematics Genealogy Project](https://www.mathgenealogy.org/id.php?id=278914)
     
-* M.S. in Mathematics, Department of Mathematics, Center for Research and Advanced Studies of the National Polytechnic Intitute (CINVESTAV-IPN), 2017.
+* M.S. in Mathematics, Department of Mathematics, Center for Research and Advanced Studies of the National Polytechnic Institute (CINVESTAV-IPN), 2017.
 * B.S. in Mathematics, Faculty of Physics and Mathematics, Autonomous University of Sinaloa, Mexico, 2014
 
 Publications
@@ -31,6 +31,13 @@ Publications
 <p style="font-size:20px;"><b>Refereed conference</b></p>
 <ul>{% for post in site.publications reversed %}
   {% if post.type == "Referred Conferences and Book Chapters" %}
+    {% include archive-single-cv.html %}
+  {% endif %}
+{% endfor %}</ul>
+
+<p style="font-size:20px;"><b>Accepted</b></p>
+<ul>{% for post in site.publications reversed %}
+  {% if post.type == "Accepted" %}
     {% include archive-single-cv.html %}
   {% endif %}
 {% endfor %}</ul>
@@ -61,7 +68,7 @@ Teaching
 
 Work experience
 ======
-* Postdoctotal Scholar, August 2023 - current position
+* Postdoctoral Scholar, August 2023 - current position
   * Mathematical Sciences Department, Worcester Polytechnic Institute (WPI)
 * Research Mentor: [Bill Martin](https://scholar.google.com/citations?hl=en&user=xd6XQEAAAAAJ)
 * Postdoctoral Researcher, June 2022 -May 2023

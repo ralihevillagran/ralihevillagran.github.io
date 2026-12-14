@@ -1,0 +1,85 @@
+/* ==========================================================================
+   PUBLICATION ANIMATIONS
+   Images are made by _animations/make_animations.py
+   ========================================================================== */
+
+.pub-animation {
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid $border-color;
+    border-radius: $border-radius;
+  }
+
+  &__dark {
+    display: none;
+  }
+
+  figcaption {
+    margin: 0.5em 0 0;
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+    line-height: 1.4;
+  }
+}
+
+html.dark .pub-animation {
+  img {
+    border-color: #3a424b;
+  }
+
+  &__light {
+    display: none;
+  }
+
+  &__dark {
+    display: inline;
+  }
+}
+
+/* in the list of publications */
+.archive__item--animated {
+  display: flex;
+  flex-direction: column;
+
+  .pub-animation {
+    order: 2;
+    width: 100%;
+    max-width: 300px;
+    margin: 0.5em 0 1.5em;
+  }
+
+  @include breakpoint($medium) {
+    flex-direction: row;
+    align-items: flex-start;
+
+    .pub-animation {
+      flex: 0 0 220px;
+      margin: 2.2em 0 0 1.5em;
+    }
+
+    .archive__item-text {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+}
+
+.archive__item-text {
+  overflow-wrap: break-word;
+}
+
+/* beside the abstract on each paper's page */
+.page__content .pub-animation {
+  max-width: 340px;
+  margin: 0 0 1.5em;
+
+  @include breakpoint($medium) {
+    float: right;
+    width: 45%;
+    margin: 0.3em 0 1em 1.5em;
+  }
+}

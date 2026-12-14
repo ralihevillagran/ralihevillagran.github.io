@@ -14,20 +14,27 @@ author_profile: true
 <p style="font-size:25px;"><b>Journal publications</b></p>
 {% for post in site.publications reversed %}
   {% if post.type == "Journal" %}
-    {% include archive-single.html %}
+    {% include archive-single.html animations=true %}
   {% endif %}
 {% endfor %}
 
 <p style="font-size:25px;"><b>Refereed conference and Book chapters</b></p>
 {% for post in site.publications reversed %}
   {% if post.type == "Referred Conferences and Book Chapters" %}
-    {% include archive-single.html %}
+    {% include archive-single.html animations=true %}
+  {% endif %}
+{% endfor %}
+
+<p style="font-size:25px;"><b>Accepted</b></p>
+{% for post in site.publications reversed %}
+  {% if post.type == "Accepted" %}
+    {% include archive-single.html animations=true %}
   {% endif %}
 {% endfor %}
 
 <p style="font-size:25px;"><b>Submitted</b></p>  
 {% for post in site.publications reversed %}
   {% if post.type == "Submitted" %}
-    {% include archive-single.html %}
+    {% include archive-single.html animations=true %}
   {% endif %}
 {% endfor %}

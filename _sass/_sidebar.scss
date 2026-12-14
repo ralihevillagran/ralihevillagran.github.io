@@ -16,6 +16,12 @@
   @media screen and (min-width: 1024px) {
     position: fixed;
     padding-top: $masthead-height;
+    // keep every link reachable when the window is shorter than the sidebar
+    box-sizing: border-box;
+    max-height: calc(100vh - 2em); // 2em = top margin of #main
+    margin-bottom: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   @include breakpoint($large) {
@@ -252,6 +258,37 @@
 
     &:hover {
       text-decoration: underline;
+    }
+  }
+}
+
+/*
+   Compact sidebar for short windows (e.g. laptops), so all links are visible
+   ========================================================================== */
+
+@media screen and (min-width: 1024px) and (max-height: 750px) {
+  .sidebar {
+    .author__avatar img {
+      max-width: 105px;
+    }
+
+    .author__name {
+      margin-top: 5px;
+      margin-bottom: 5px;
+    }
+
+    .author__bio {
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+
+    .author__urls li {
+      margin-bottom: 0;
+      line-height: 1.35;
+    }
+
+    .author__urls a {
+      margin-bottom: 2px;
     }
   }
 }
