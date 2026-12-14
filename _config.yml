@@ -215,6 +215,11 @@ collections:
 
 # Defaults
 defaults:
+  # reachable by its address only: not linked, and left out of sitemap.xml
+  - scope:
+      path: "difraccion.html"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
