@@ -1,0 +1,104 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>§14 · Funciones trigonométricas del ángulo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f49;background:#faf9f4;font:clamp(17px,1.63vw,34px)/1.36 'Segoe UI',Arial,sans-serif;--t:#00776e;--r:#b64423}body,dialog{color:#142f49}body{display:flex;flex-direction:column;min-height:100dvh}header,footer,nav,.bar{display:flex;align-items:center;gap:.6em}header,footer{padding:.75em 4vw;border-bottom:1px solid #ccd5d4;font-size:.84em}header strong{letter-spacing:.09em;font-size:.86em}button,select{font:inherit;color:inherit;background:transparent;border:1px solid #bdcbc9;border-radius:.5em;padding:.45em .8em;cursor:pointer}button:hover,button.active{background:#d9efea;border-color:var(--t)}button:disabled{opacity:.4;cursor:default}button.primary{background:#143653;color:white;border-color:#143653}button.primary:hover{background:var(--t)}.push{margin-left:auto}main{width:92%;margin:auto;padding:1.1em 0}small{color:var(--t);font-size:.74em;font-weight:700;letter-spacing:.09em;text-transform:uppercase}h1{font:normal 2.25em/1.12 Georgia,serif;margin:.18em 0 .55em;letter-spacing:-.028em}section{display:grid;grid-template-columns:1.08fr 1fr;gap:4vw;align-items:start}figure{margin:0;background:#edf3f1;border:1px solid #d2e0dc;border-radius:1em;overflow:hidden}svg{width:100%;display:block;max-height:43vh;min-height:230px;touch-action:none}svg text{font:italic 24px Georgia;fill:currentColor;paint-order:stroke;stroke:#edf3f1;stroke-width:5;stroke-linejoin:round}.bar{padding:.7em 1em;justify-content:center;flex-wrap:wrap;font-size:.83em;border-top:1px solid #ceded9}input{accent-color:var(--t);flex:1;min-width:90px;cursor:pointer}output{min-width:3em;font-weight:bold}.bar button{padding:.27em .52em}article{padding:.1em 0}p{margin:0 0 .62em}b{color:var(--t)}i{color:var(--r);font-style:normal;font-weight:bold}.math{font:1.18em/1.45 Georgia,serif;background:#e5f2ed;border-left:.16em solid var(--t);padding:.36em .55em;margin:.44em 0}.step{border-top:1px solid #d1dbd8;padding:.55em 0;animation:show .22s ease-out}.q{font-weight:600;margin:.6em 0;color:#963f26}footer{margin-top:auto;border-top:1px solid #ccd5d4;border-bottom:none}nav{gap:.28em}nav button{padding:0;width:1.55em;height:.43em;background:#d4ddda;border:none}nav button.on{background:var(--t)}dialog{border:0;border-radius:1em;padding:1em;background:#faf9f4;max-width:95vw}dialog::backdrop{background:#122d46aa}dialog button{display:block;text-align:left;width:100%;margin:.2em 0;font-size:.86em;padding:.3em .6em}table{border-collapse:collapse;text-align:center;width:100%;font:1.06em Georgia}td,th{padding:.26em;border-bottom:1px solid #ccd8d5}tr.sel{background:#d2eee4} @keyframes show{from{opacity:.1;transform:translateY(4px)}}@media(max-width:800px){section{grid-template-columns:1fr}nav,header strong,.hint{display:none}h1{font-size:1.75em}footer{position:sticky;bottom:0;background:#faf9f4}svg{max-height:36vh}}@media(min-width:801px) and (max-aspect-ratio:2/1){body{font-size:clamp(16px,min(1.68vw,2.93vh),34px)}} 
+</style>
+<header><strong>GEOMETRÍA EUCLIDIANA</strong><span> · §14</span><button class=push onclick="menu.showModal()">☰ Temario</button><button onclick="full()">⛶ Pantalla completa</button></header>
+<main><small id=tag></small><h1 id=title1></h1><section><figure><svg id=pic viewBox="0 0 540 330" aria-label="Construcción geométrica interactiva"></svg><div id=controls class=bar></div></figure><article id=notes aria-live=polite></article></section></main>
+<footer><span id=count></span><nav id=dots></nav><span class=push id=phase></span><button id=prev onclick="move(-1)">← Atrás</button><button id=next class=primary onclick="move(1)"></button></footer>
+<dialog id=menu></dialog>
+<script>
+const $=id=>document.getElementById(id),T='#00776e',R='#b64423',N='#163854',G='#869c9c',rad=Math.PI/180,cos=x=>Math.cos(x*rad),sin=x=>Math.sin(x*rad),fmt=n=>String(+n.toFixed(3)).replace('-','−'),F=x=>'<div class=math>'+x+'</div>',Q=x=>'<div class=q>'+x+'</div>';
+const pages=[
+['Definiciones','Funciones trigonométricas del ángulo',50,'El radio OP mide 1. Desde P trazamos la perpendicular al diámetro CB. Su pie es D.'+F('<b>sen α</b> = PD<br><i>cos α</i> = posición de D respecto de O')+Q('¿Qué cambia al pasar de 90°?'),
+'La altura se mantiene no negativa. A la derecha de O, cos α = OD. A la izquierda, cos α = −OD.',
+F('tg α = sen α / cos α')+'En 90° el divisor es cero y la tangente queda indefinida.'],
+['Teorema 14.1','Una identidad que viene de Pitágoras',128,F('sen² α + cos² α = 1')+Q('¿Qué longitud representa |cos α|?'),
+'OD = |cos α|, incluso cuando D está a la izquierda de O. Además, PD = sen α.',
+'Para un ángulo agudo u obtuso, aplicamos Pitágoras en ODP.'+F('PD² + OD² = OP² = 1'),
+'En 0°, 90° y 180° se comprueba directamente. Si sen α = 3/5, ¿queda determinado el coseno?',
+'Puede valer 4/5 o −4/5. El signo depende de si α es agudo u obtuso.'],
+['Teorema 14.2','Ángulos complementarios',30,'Sean α un ángulo agudo y β = 90° − α. Los radios OP y OQ miden 1.'+Q('¿Qué catetos se corresponden?'),
+'En ODP, el ángulo en O mide α. En QEO, el ángulo en Q también mide α. Ambos triángulos son rectángulos.',
+'Por semejanza, con razón 1, son congruentes. Así, OD = QE y PD = OE.'+F('sen β = cos α  ·  cos β = sen α'),
+'Al dividir, obtenemos'+F('tg β = cos α / sen α = 1 / tg α')],
+['Teorema 14.3','Ángulos suplementarios',35,'Reflejamos P respecto del diámetro vertical. El radio OQ forma un ángulo β = 180° − α con OB.'+Q('¿Qué conserva la reflexión?'),
+'P y Q están a la misma altura. Sus posiciones horizontales tienen la misma magnitud y signos opuestos, salvo que ambas sean cero.',
+F('sen(180° − α) = sen α<br>cos(180° − α) = −cos α'),
+'En particular, sen 150° = sen 30° y cos 150° = −cos 30°.'],
+['Teorema 14.4','Del radio unitario a cualquier tamaño',3,'En ABC, el ángulo C es recto. Tomamos AB₁ = 1 sobre la semirrecta AB y trazamos B₁C₁ perpendicular a AC.'+Q('¿Qué permanece fijo al cambiar AB?'),
+'Los triángulos AB₁C₁ y ABC tienen A en común y dos ángulos rectos correspondientes. Son semejantes por AA.',
+'Como B₁C₁ = sen A y AC₁ = cos A, la razón de semejanza AB/1 da'+F('BC = AB sen A<br>AC = AB cos A'),
+'Al dividir las dos igualdades resulta BC/AC = tg A. Por tanto, <b>BC = AC tg A</b>.'],
+['Teorema 14.5','Dos triángulos para recordar tres ángulos',45,'En un triángulo rectángulo de catetos iguales, los ángulos agudos miden 45°.'+Q('Si cada cateto mide 1, ¿cuánto mide la hipotenusa?'),
+'Por Pitágoras, mide √2.'+F('sen 45° = cos 45° = √2/2<br>tg 45° = 1'),
+'En un equilátero de lado 2, la mediana divide la figura en triángulos congruentes por LLL. Es altura y bisectriz. Mide √(4 − 1) = √3.',
+F('sen 30° = 1/2  ·  cos 30° = √3/2<br>tg 30° = 1/√3')+'Para 60° intercambiamos los catetos.'],
+['Ejercicio 6','¿Cómo se reconstruye la tabla?',120,'Usa los valores de 30° y 45°, y las relaciones entre complementarios y suplementarios.'+Q('Completa primero las filas de 60°, 120°, 135° y 150°.'),
+'@'],
+['Teorema 14.6','El teorema del coseno',60,'Usamos a = BC, b = CA y c = AB. Bajamos la altura AD a la recta CB.'+F('c² = a² + b² − 2ab cos C')+Q('¿Dónde cae D cuando C es obtuso?'),
+'Sea x la posición de D medida desde C hacia B. Si C es agudo, x = CD = b cos C. Si es obtuso, CD = b cos(180° − C) = −b cos C, de modo que x = −CD = b cos C.',
+'En ambos casos BD = |a − x|. Por Pitágoras, con h = AD,'+F('h² = b² − x²<br>c² = h² + (a − x)²'),
+F('c² = b² − x² + a² − 2ax + x²<br>= a² + b² − 2ab cos C')+'Si C = 90°, x = 0 y recuperamos Pitágoras.'],
+['Aplicación · Lado, ángulo, lado','¿Cuánto aumenta el lado opuesto?',60,'Fijamos a = 5 y b = 7. Compara los triángulos con C = 60° y C = 120°.'+Q('Antes de calcular, ¿en cuál se cumple c² > 74?'),
+F('c² = 5² + 7² − 2(5)(7) cos C<br>= 74 − 70 cos C'),
+'Para 60°, el coseno vale 1/2. Para 120°, vale −1/2.'+F('c(60°) = √39 ≈ 6.245<br>c(120°) = √109 ≈ 10.440'),
+'Con a y b fijos, al aumentar C de 0° a 180° el coseno disminuye. Por eso c aumenta.'],
+['Teorema 14.7','Una cuerda y dos ángulos inscritos',0,'Sea R el circunradio y a = BC. Trazamos el diámetro BB₁ y unimos B₁ con C. Llamemos β al ángulo BB₁C.'+Q('¿Por qué es recto el ángulo BCB₁?'),
+'Es un ángulo inscrito que abarca un diámetro. En el triángulo rectángulo BCB₁,'+F('BC = BB₁ sen β = 2R sen β'),
+'Si A y B₁ están del mismo lado de BC, interceptan el mismo arco y A = β. En lados opuestos, los arcos suman 360°, así que A + β = 180°. En ambos casos sen A = sen β.',
+F('a = 2R sen A')+'Si A es recto, BC es un diámetro y B₁ coincide con C. La igualdad se verifica directamente.'],
+['Teorema 14.7 · Aplicación','El teorema de los senos',0,'Al repetir el argumento para cada lado, obtenemos'+F('a / sen A = b / sen B = c / sen C = 2R')+Q('Si A = 30°, B = 45° y a = 6, ¿cuánto mide el radio?'),
+'El tercer ángulo es C = 180° − 30° − 45° = 105°.'+F('2R = 6 / sen 30° = 12<br>R = 6'),
+'Cada lado es el diámetro multiplicado por el seno de su ángulo opuesto.'+F('b = 12 sen 45° = 6√2<br>c = 12 sen 105° ≈ 11.59')],
+['Problema final','¿Los datos determinan un único triángulo?',0,'Con tres lados o dos lados y el ángulo comprendido usamos cosenos. Con dos ángulos y un lado usamos senos.'+Q('¿Qué ocurre si A = 30°, a = 5 y b = 8?'),
+'El ángulo dado queda frente a uno de los lados conocidos.'+F('sen B = (8/5) sen 30° = 0.8'),
+'Hay dos posibilidades para B, pues los ángulos suplementarios tienen igual seno.'+F('B₁ ≈ 53.13°  ·  C₁ ≈ 96.87°<br>B₂ ≈ 126.87°  ·  C₂ ≈ 23.13°'),
+'En ambos casos C es positivo. Los dos triángulos cumplen los datos y tienen bases diferentes.']
+];
+let k=0,s=0,v=50,z='';
+const pt=(o,l,a)=>[o[0]+l*cos(a),o[1]-l*sin(a)],line=([x,y],[a,b],c=N,w=3,d='')=>z+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" stroke-linecap="round"/>',txt=([x,y],t,c=N)=>z+='<text x="'+x+'" y="'+y+'" text-anchor="middle" style="color:'+c+'">'+t+'</text>',dot=([x,y],c=N,r=5)=>z+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',ring=([x,y],r)=>z+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+G+'" stroke-width="2"/>',tri=(a,b,c,col=N)=>{line(a,b,col);line(b,c,col);line(c,a,col)},arc=(o,r,a,b,c=N)=>{for(let i=a;i<b;i+=2)line(pt(o,r,i),pt(o,r,Math.min(i+2,b)),c,2)},mid=(a,b,dx,dy)=>[(a[0]+b[0])/2+dx,(a[1]+b[1])/2+dy],mark=(p,t,x,y,c=N)=>{dot(p,c);txt([p[0]+x,p[1]+y],t,c)};
+function draw(){
+z='';let caption='',btn=[],range='',a=v;
+function slider(label,start,end,step,values){range='<label for="slide">'+label+'</label><input id="slide" type="range" min="'+start+'" max="'+end+'" step="'+step+'" value="'+v+'" oninput="change(+this.value)"><output id="val"></output>';btn=values}
+if(k<4||k===6){
+let O=[270,235],P=pt(O,195,a),D=[P[0],235];arc(O,195,0,180);line([50,235],[490,235],G,2);line(O,[270,30],G,1,'5 6');
+if(k===2||k===3){let b=(k===2?90:180)-a,U=pt(O,195,b),E=[U[0],235];line(O,U,R);line(U,E,R,2,'6 5');if(Math.abs(a-b)>8){mark(U,'Q',-13,-10,R);if(Math.abs(E[0]-270)>22)txt([E[0],260],'E',R)}else txt([86,48],a===b?'P = Q':'β = '+b+'°',R);caption='α = '+a+'°     β = '+b+'°'}
+line(O,D,R,5);line(D,P,T,5);line(O,P);arc(O,36,0,a);if(a>18)txt(pt(O,56,a/2),'α');dot(P,T,8);txt([P[0]+(a<90?12:-12),P[1]-14],'P',T);
+txt([270,261],'O');txt([490,261],'B');txt([50,261],'C');if(Math.abs(D[0]-270)>22&&Math.abs(D[0]-490)>24&&Math.abs(D[0]-50)>24&&!(k===2&&Math.abs(a-45)<9))txt([D[0],261],'D');
+if(!caption)caption=k===6&&!s?'α = '+a+'°':'sen α ≈ '+fmt(sin(a))+'     cos α ≈ '+fmt(cos(a));txt([270,306],caption);
+if(k===6)btn=[30,45,60,120,135,150];else slider('α',k===2?1:0,k===2?89:180,1,k===2?[30,45,60]:[0,30,90,120,180])
+}else if(k===4){
+let A=[65,270],B=pt(A,116*a,30),C=[B[0],270],U=pt(A,116,30),E=[U[0],270];tri(A,B,C);tri(A,U,E,T);mark(A,'A',-15,14);mark(B,'B',10,-12);mark(C,'C',8,26);mark(U,'B₁',-10,-14,T);mark(E,'C₁',0,26,T);txt(mid(A,B,-18,-20),'AB = '+a);txt(mid(B,C,42,8),fmt(a/2),R);slider('AB',1.6,4,.1,[2,3,4])
+}else if(k===5){
+let A=[105,270],B=[305,70],C=[305,270];if(s<2){tri(A,B,C);txt([205,300],'1');txt([330,180],'1');txt([167,250],'45°');if(s)txt([180,150],'√2',T)}
+else{B=[270,30];C=[435,270];A=[270-240/Math.sqrt(3),270];C=[540-A[0],270];tri(A,B,C);line(B,[270,270],T);txt([239,124],'30°');txt([185,252],'60°');txt([205,296],'1');txt([337,296],'1');txt([175,145],'2');txt([295,189],'√3',T)}
+}else if(k===7||k===8){
+let C=[245,239],B=[385,239],A=pt(C,196,a),D=[A[0],239];line([30,239],[485,239],G,2,'6 5');tri(A,B,C);line(A,B,R,4);line(A,D,T,3,'5 5');arc(C,32,0,a);mark(A,'A',0,-12);mark(B,'B',6,26);mark(C,'C',-6,26);if(Math.abs(D[0]-245)>23&&Math.abs(D[0]-385)>23)txt([D[0],265],'D',T);txt(mid(A,C,-18,-7),'b');txt(mid(A,B,15,-6),'c',R);txt([315,225],'a');txt([270,310],k===7||s<1?(k===7?'x = b cos C':'a = 5      b = 7'):'c ≈ '+fmt(Math.sqrt(74-70*cos(a)))+'     x ≈ '+fmt(7*cos(a)));slider('C',30,150,1,[45,60,90,120])
+}else if(k===9){
+let O=[270,162],B=pt(O,127,a===2?180:210),C=pt(O,127,a===2?0:330),U=pt(O,127,30),A=pt(O,127,[115,270,90][a]);ring(O,127);tri(A,B,C);line(B,C,T,4);if(a!==2){line(B,U,R);line(U,C,R);mark(U,'B₁',17,-7,R);txt([364,133],'β',R)}mark(O,'O',-14,-8);mark(B,'B',-14,17);mark(C,a===2?'C = B₁':'C',a===2?39:17,15);mark(A,'A',0,a===1?27:-10);txt([55,48],['60°','120°','90°'][a]);btn=['Agudo','Obtuso','Recto']
+}else if(k===10){
+let A=[55,250],B=[475,250],C=[55+420/(1+Math.tan(30*rad)),250-420/(1+Math.tan(30*rad))*Math.tan(30*rad)];tri(A,B,C);mark(A,'A',-14,22);mark(B,'B',14,22);mark(C,'C',0,-14);txt([131,241],'30°');txt([422,241],'45°');txt(mid(C,B,37,-2),'a = 6',T);txt(mid(A,C,-18,-9),'b');txt([265,278],'c')
+}else{
+let A=[40,235],C=pt(A,316,30),B=[C[0]+118.5,235],U=[C[0]-118.5,235];line(A,[510,235]);line(A,C);mark(A,'A',0,27);mark(C,'C',0,-12);txt([110,224],'30°');txt(mid(A,C,-15,-10),'8');if(s>=1)arc(C,197.5,195,330);if(s>=2){line(C,B,T);mark(B,'B₁',0,30,T);txt(mid(B,C,20,0),'5',T);line(C,U,R);mark(U,'B₂',0,30,R);txt(mid(C,U,-20,0),'5',R)}}
+$('pic').innerHTML=z;let buttons=btn.map((x,i)=>'<button class="'+((typeof x==='string'?i:x)===v?'active':'')+'" onclick="change('+(typeof x==='string'?i:x)+')">'+x+(typeof x==='number'&&k!==4?'°':'')+'</button>').join('');
+if(!$('slide')||!range){$('controls').innerHTML=range+'<span id="choices"></span>'}
+$('choices').innerHTML=buttons;$('controls').style.display=buttons||range?'flex':'none';if(range){$('slide').value=v;$('val').textContent=v+(k===4?'':'°')}
+}
+
+function table(){return '<table><tr><th>α</th><th>sen α</th><th>cos α</th><th>tg α</th></tr>'+[[30,'1/2','√3/2','1/√3'],[45,'√2/2','√2/2','1'],[60,'√3/2','1/2','√3'],[120,'√3/2','−1/2','−√3'],[135,'√2/2','−√2/2','−1'],[150,'1/2','−√3/2','−1/√3']].map(([a,...r],i)=>'<tr class="'+(v===a?'sel':'')+'"><td>'+a+'°</td>'+r.map(x=>'<td>'+(s||i<2?x:'?')+'</td>').join('')+'</tr>').join('')+'</table>'}
+function change(n){v=n;draw();if(k===6)notes()}
+function notes(){let p=pages[k];$('notes').innerHTML=p[3]+(k===6?table():p.slice(4,4+s).map(x=>'<div class=step>'+x+'</div>').join(''))}
+function render(){let p=pages[k],m=p.length-4;$('title1').textContent=p[1];$('tag').textContent=p[0];$('count').textContent=(k+1)+' / '+pages.length;$('phase').textContent=s+' / '+m;$('next').textContent=s<m?(k===6?'Ver respuestas':'Revelar →'):k===pages.length-1?'Reiniciar':'Siguiente →';$('prev').disabled=!k&&!s;$('dots').innerHTML=pages.map((x,i)=>'<button aria-label="'+x[1]+'" title="'+x[1]+'" onclick="go('+i+')" class="'+(i<=k?'on':'')+'"></button>').join('');notes();draw();fit()}
+function fit(){
+document.body.style.fontSize='';
+if(innerWidth>800){let f=parseFloat(getComputedStyle(document.body).fontSize);while(document.body.scrollHeight>innerHeight+1&&f>14){document.body.style.fontSize=(f-=.5)+'px'}}
+}
+window.addEventListener('resize',fit);
+function go(i,end=false){k=i;s=end?pages[k].length-4:0;v=pages[k][2];$('controls').innerHTML='';$('menu').close();render();scrollTo(0,0)}
+function move(d){if(d===1&&s===pages[k].length-4)return go((k+1)%pages.length);if(d<0&&!s)return k&&go(k-1,true);s+=d;render()}
+$('menu').innerHTML='<small>Pogorélov · §14</small>'+pages.map((p,i)=>'<button onclick="go('+i+')">'+(i+1)+' · '+p[1]+'</button>').join('')+'<button onclick="menu.close()">Cerrar</button>';
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('Usa F11 para activar la pantalla completa.')}} 
+document.addEventListener('keydown',e=>{if($('menu').open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.tagName==='INPUT'&&e.key.includes('Arrow'))return;if(['ArrowRight','PageDown',' ','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();move(['ArrowLeft','PageUp'].includes(e.key)?-1:1)}if(e.key==='Home')go(0);if(e.key==='f')full();if(e.key==='m')$('menu').showModal()});
+function drag(e){if(k>3||!e.buttons)return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('pic').getScreenCTM().inverse());change(Math.max(k===2?1:0,Math.min(k===2?89:180,Math.round(Math.atan2(Math.max(0,235-p.y),p.x-270)/rad))))}
+$('pic').onpointerdown=e=>{$('pic').setPointerCapture(e.pointerId);drag(e)};$('pic').onpointermove=drag;go(0)
+</script></html>

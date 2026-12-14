@@ -224,6 +224,10 @@ defaults:
       path: "Estatica.html"
     values:
       sitemap: false
+  - scope:
+      path: "GeometriaEuclidiana14.html"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
