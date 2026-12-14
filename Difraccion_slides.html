@@ -158,11 +158,91 @@ main .lab header h3{margin-right:auto}
 #stage .page:has(#slot-phase) .stack{gap:1.9vh}
 #stage button:focus-visible, #toc button:focus-visible{outline:3px solid #cb7d30}
 
+#stage .cover p.coverNote{font-size:.75em;color:#b8e3e2;max-width:26em}
+#stage .phasePage .pair,#stage .regime .pair{gap:3vw;grid-template-columns:1fr 1.05fr}
+#stage .regime .stack,#stage .phasePage .stack,#stage .page:has(#slot-phase) .stack{gap:1.5vh}
+#stage .regime .pair p:not(.fine),#stage .phasePage .pair p:not(.fine){font-size:.91em;line-height:1.32}
+#stage .regime .math,#stage .phasePage .math{font-size:1.17em;line-height:1.17}
+#stage .regime .panel{gap:1.1vh;padding:1.6vh 1.6vw}
+#stage .regime .panel .fine{font-size:.66em}
+#stage .regime .panel output{float:right}
+#stage .regime label{font-size:.77em}
+#stage .regime input{display:block;height:1.1em;margin:.18em 0}
+#stage .legends{display:flex;justify-content:center;gap:1.6em;font-size:.7em;font-weight:bold}
+#stage .legends span:before{content:"";display:inline-block;vertical-align:middle;border-top:3px solid #006e69;width:1.6em;margin-right:.5em}
+#stage .legends span+span:before{border-top:3px dashed #a24819}
+#stage #fNum{margin-left:auto;color:#006e69;font-size:.85em}
+#stage #regPlot{height:18vh;min-height:105px}
+#stage #fHint,#stage #phaseStory{font-size:.78em;line-height:1.32}
+#stage .phasePage #phasors{height:19vh;min-height:115px}
+#stage .phasePage .diagram button{font-size:.57em;padding:.55em .65em}
+#stage .phasePage .diagram figcaption{line-height:1.26;font-size:.68em}
+#stage .phasePage .diagram label{font-size:.73em}
+#stage .phasePage #phasePlot{height:21vh;min-height:115px}
+#stage .page:has(#spectrum) .pair{grid-template-columns:1.1fr 1fr;gap:3vw}
+#stage .page:has(#spectrum) .stack,#stage .page:has(#planes) .stack,#stage .page:has(#holoCopy) .stack{gap:1.5vh}
+#stage .page:has(#spectrum) .math{font-size:1.2em}
+#stage .page:has(#spectrum) input[type=range]{margin:0;height:1.05em}
+#stage .page:has(#spectrum) .panel{padding:2vh 1.4vw}
+#stage .page:has(#spectrum) .fine,#stage .page:has(.lab) .caption{font-size:.71em}
+#stage .page:has(#spectrum) .callout{font-size:.82em}
+#stage .page:has(#pick) .pair,#stage .page:has(#rays) .pair{grid-template-columns:1.15fr 1fr;gap:3vw}
+#stage .page:has(#pick) .stack,#stage .page:has(#rays) .stack{gap:1.5vh}
+#stage .page:has(#pick) .math{font-size:1.18em}
+#stage .page:has(#pick) .pair p:not(.fine){font-size:.92em}
+#stage .page .questionText{font-size:1.32em}
+#stage #conceptKeys{background:#ddf4ef;color:#055f59;border-color:#9fcfc6}
+#stage.start #conceptKeys{background:#124053;color:#c8fff4}
+#explain{width:min(88vw,1040px);max-height:87vh;padding:clamp(18px,3vw,46px);color:#102a40;background:#fbfdfc;border:none;border-radius:18px;box-shadow:0 15px 70px #071d3244;font:clamp(17px,min(2vw,3.3vh),30px)/1.38 Arial,sans-serif}
+#explain::backdrop{background:#061d32b8}
+#explain .keyTop{display:flex;justify-content:space-between;align-items:center;gap:1em;font-size:.67em;letter-spacing:.14em;color:#006e69}
+#explain h2{margin:.28em 0 .5em;line-height:1.08;font:normal 1.65em Georgia,serif}
+#explain p{margin:0;border-top:1px solid #c7dcdf;padding:.64em 0;max-width:unset}
+#explain p:last-child{padding-bottom:0}
+#explain p b{color:#006e69;display:block}
+#explain button{font-size:1em;font-weight:bold;padding:.6em .9em}
+@media(max-aspect-ratio:11/10),(max-width:650px) and (min-height:490px){
+#stage .phasePage .pair,#stage .regime .pair{gap:2vh}
+#stage .phasePage .diagram button{font-size:.72em;margin:.25em 0}
+#stage .regime .panel{padding:14px}
+#stage .regime .panel .fine,#stage .phasePage .diagram figcaption,#stage .page:has(.lab) .caption{font-size:.81em}
+#stage .regime .pair p:not(.fine),#stage .phasePage .pair p:not(.fine){font-size:1em}
+#stage .regime .legends{font-size:.76em}
+#stage .tools{flex-wrap:wrap;justify-content:end}
+#stage .phasePage .pair>div:first-child{order:2}
+#stage .phasePage .math{font-size:1.06em}
+}
+@media(max-width:460px){
+#stage .brand svg{display:none}
+#stage .stripe button{padding:.52em .48em}
+#stage #full{max-width:7em}
+#stage .stripe{gap:.2em}
+#stage .tools{gap:.25em}
+}
+@media print{#explain{display:none!important}}
+
+
+@media(min-aspect-ratio:11/10) and (min-width:651px){
+#stage .page.regime,#stage .page.phasePage{padding-top:2.8vh;padding-bottom:2vh;gap:1.5vh}
+#stage .phasePage #phasors{height:17.5vh;min-height:80px}
+#stage .regime #regPlot{height:17vh;min-height:88px}
+#stage .phasePage #phasePlot{height:19vh;min-height:88px}
+#stage .phasePage .diagram label{max-width:none}
+#stage .phasePage .diagram #phaseVal{display:inline-block;margin-left:.6em}
+#stage .phasePage .diagram #phase{max-width:95%}
+#stage .page.regime .panel{gap:.9vh}
+#stage .page.regime .panel .callout{font-size:.75em}
+#stage .page.phasePage .diagram figcaption{margin-top:.35em}
+#stage .page.phasePage #phaseStory{font-size:.75em}
+#stage .page:has(#holoCopy) .pair,#stage .page:has(#pick) .pair,#stage .page:has(#zoom) .pair{font-size:.94em}
+}
+
+
 </style></head><body>
 <header><a href="#inicio"><svg width="38" height="32" viewBox="0 0 38 32" stroke="#00887f" stroke-width="2.2" fill="none"><path d="M1 6v20M7 6v20M13 3v9m0 8v9M17 11q6 5 0 10M21 7q11 9 0 18M25 3q16 13 0 26"/></svg>Óptica <small>Licenciatura en Astronomía</small></a><div><button aria-label="Imprimir o guardar como PDF" id="print" title="Imprimir o guardar como PDF"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6z"/></svg><span>Imprimir</span></button><button id="backDeck">Diapositivas</button><button id="mode"></button></div></header>
 <aside><b>En este capítulo</b><nav></nav><p>Young y Freedman<br>13.ª edición · pp. 1190–1214</p></aside>
 <main id="inicio"><div class="hero"><div class="lead"><div class="eyebrow">Capítulo 36 &nbsp; / &nbsp; Óptica ondulatoria</div><h1>Difracción <br>de la luz</h1><p>¿Por qué se ensancha el haz de luz cuando estrechamos la rendija?</p></div>
-<div class="wave"><canvas id="cover" aria-label="Frentes de onda planos que atraviesan una rendija"></canvas><button id="pause" aria-label="Pausar ondas">Ⅱ</button><label>Ancho de la rendija <output id="width"></output><input aria-label="Ancho de la rendija en longitudes de onda" id="slit" type="range" min="0.5" max="5" value="1.5" step=".1"></label></div></div>
+<div class="wave"><canvas id="cover" aria-label="Frentes de onda planos que atraviesan una rendija"></canvas><button id="pause" aria-label="Pausar ondas">Ⅱ</button><label>Ancho de la rendija a <output id="width"></output><input aria-label="Ancho de la rendija en longitudes de onda" id="slit" type="range" min="0.5" max="5" value="1.5" step=".1"></label></div></div>
 <div class="quick"><strong>Simuladores</strong><a href="#single">Una rendija</a><a href="#double">Dos rendijas</a><a href="#many">N rendijas</a><a href="#telescope">Telescopio</a></div>
 <div id="notes"></div><footer>Referencia principal · H. D. Young y R. A. Freedman, con A. L. Ford, <i>University Physics with Modern Physics</i>, 13.ª edición, cap. 36. Las simulaciones representan modelos ideales.</footer></main><script>const F=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`,E=(s,n='')=>`<div class="eq">${s}<small>${n}</small></div>`,X=(t,p)=>`<div class="example"><b>${t}</b><p>${p}</p></div>`,T=(h,r)=>`<div class="table-wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
 const sections=[
@@ -183,11 +263,11 @@ document.querySelector('#notes').innerHTML=sections.map(([id,t,ref,b])=>`<sectio
 const sinc=x=>Math.abs(x)<1e-9?1:Math.sin(x)/x;
 const lut=new Float64Array(3001);for(let k=0;k<=3000;k++){let x=k*.02;if(!k){lut[k]=1;continue}let s=0,n=120;for(let j=0;j<=n;j++){let t=j*Math.PI/n;s+=(j===0||j===n?1:j%2?4:2)*Math.cos(t-x*Math.sin(t))}lut[k]=(2*s/(3*n*x))**2}
 function airy(x){x=Math.abs(x);if(x>=60)return 0;let p=x/.02,i=Math.floor(p);return lut[i]*(1-p+i)+lut[i+1]*(p-i)}
-const specs={single:['Una rendija',[['λ · Longitud de onda',400,700,10,600,'nm'],['a · Ancho',.05,.6,.005,.2,'mm'],['D · Distancia',.5,4,.1,2,'m']],'Fraunhofer, ángulos pequeños e intensidad normalizada. Brillo de la banda realzado.'],double:['Dos rendijas',[['d/a · Separación relativa',1.5,10,.5,4,'']],'Azul: intensidad total. Naranja: envolvente. Eje u = a sen θ/λ; todo el intervalo es accesible si a/λ ≥ 3.'],many:['N rendijas',[['N · Rendijas iluminadas',2,32,1,4,'']],'I/I₀ = [sen(Nπu) / (N sen πu)]² para rendijas muy estrechas. Todo el intervalo es accesible si d/λ ≥ 2.5.'],telescope:['Resolver dos estrellas',[['A · Diámetro',.05,2,.05,.2,'m'],['λ · Longitud de onda',400,1000,10,550,'nm'],['Separación angular',.01,5.1,.01,1,'″']],'Fuentes puntuales incoherentes de igual brillo. Intensidades de Airy sumadas; sin atmósfera ni obstrucción. Imagen con brillo realzado.']};
+const specs={single:['Una rendija',[['λ · Longitud de onda',400,700,10,600,'nm'],['a · Ancho',.05,.6,.005,.2,'mm'],['D · Distancia',.5,4,.1,2,'m']],'I/I₀ compara el brillo con el del centro. En campo lejano y a ángulos pequeños, el ancho entre los primeros ceros es w ≈ 2λD/a. Banda con contraste realzado.'],double:['Dos rendijas',[['d/a · Separación relativa',1.5,10,.5,4,'']],'La curva continua indica la intensidad relativa y la punteada, la envolvente. u = a sen θ/λ es la diferencia de recorrido entre bordes medida en longitudes de onda.'],many:['N rendijas',[['N · Rendijas iluminadas',2,32,1,4,'']],'N cuenta las rendijas iluminadas. El eje u = d sen θ/λ mide la diferencia de recorrido entre centros vecinos en longitudes de onda. Cada entero es un orden principal.'],telescope:['Resolver dos estrellas',[['A · Diámetro del objetivo',.05,2,.05,.2,'m'],['λ · Longitud de onda',400,1000,10,550,'nm'],['Separación angular',.01,5.1,.01,1,'″']],'Las estrellas son incoherentes entre sí. Su fase relativa cambia y se suman sus intensidades. La imagen ideal realza el brillo y ajusta la escala automáticamente.']};
 function ctx(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);return {g,w:r.width,h:r.height}}
 function plot(c,curves,lim,label,band,ymax=1){let {g,w,h}=ctx(c),l=48,r=w-20,t=band?80:34,b=h-45;g.clearRect(0,0,w,h);if(band){for(let x=0;x<r-l;x++){let v=Math.max(0,Math.min(1,band((x/(r-l)*2-1)*lim)));g.fillStyle=`rgb(${30*Math.pow(v,.4)},${210*Math.pow(v,.4)},${240*Math.pow(v,.4)})`;g.fillRect(l+x,15,1,35)}}g.font=(w>530?'15':'12')+'px Arial';g.fillStyle='#526776';g.textAlign='right';for(let i=0;i<=4;i++){let y=b-(b-t)*i/4;g.strokeStyle='#e1e9ed';g.beginPath();g.moveTo(l,y);g.lineTo(r,y);g.stroke();g.fillText((ymax*i/4).toFixed(2),l-8,y+4)}g.textAlign='center';for(let i=0;i<=6;i++)g.fillText((-lim+i*2*lim/6).toFixed(lim<1?2:1),l+(r-l)*i/6,b+19);g.fillText(label,(r+l)/2,h-5);g.textAlign='left';g.fillText('I / I₀',l,t-10);for(const [f,color,dash] of curves){g.beginPath();g.strokeStyle=color;g.lineWidth=2;g.setLineDash(dash?[5,4]:[]);for(let i=0;i<=1800;i++){let x=l+i*(r-l)/1800,y=b-f(-lim+i*2*lim/1800)*(b-t)/ymax;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.setLineDash([])}
 function stars(c,sep,r){let {g,w,h}=ctx(c),nx=600,ny=135,im=g.createImageData(nx,ny),lim=Math.max(2.4,sep/r/2+1.7);for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){let xx=(x/(nx-1)*2-1)*lim,yy=(y/(ny-1)*2-1)*lim*h/w,half=sep/r/2,v=airy(3.831706*Math.hypot(xx-half,yy))+airy(3.831706*Math.hypot(xx+half,yy)),p=Math.sqrt(Math.min(1,v/1.7)),i=4*(y*nx+x);im.data[i]=220*p;im.data[i+1]=240*p;im.data[i+2]=255*p;im.data[i+3]=255}let tmp=document.createElement('canvas');tmp.width=nx;tmp.height=ny;tmp.getContext('2d').putImageData(im,0,0);g.drawImage(tmp,0,0,w,h)}
-let labs=[];function render(o){if(!o.canvas.clientWidth)return;let vals=o.inputs.map(x=>+x.value);o.outputs.forEach((el,i)=>el.textContent=vals[i].toFixed(o.id==='single'&&i===1||o.id==='telescope'&&i===2?3:specs[o.id][1][i][3]<1?2:0)+' '+specs[o.id][1][i][5]);let text='';if(o.id==='single'){let [lam,a,D]=vals,y=lam*1e-9*D/(a*1e-3)*1e3,f=x=>sinc(Math.PI*x/y)**2;plot(o.canvas,[[f,'#007e96']],Math.max(24,y*1.75),'y (mm)',f);text=`Primer mínimo: ±${y.toFixed(2)} mm · Ancho central: ${(2*y).toFixed(2)} mm`;if(a*a*1000/(lam*D)>.1)text+=' · El campo lejano puede ser una mala aproximación. La curva muestra el modelo de Fraunhofer.';}if(o.id==='double'){let [r]=vals,en=x=>sinc(Math.PI*x)**2,f=x=>en(x)*Math.cos(Math.PI*r*x)**2;plot(o.canvas,o.hideEnvelope?[[f,'#007e96']]:[[en,'#b96b35',true],[f,'#007e96']],3,'u = a sen θ / λ',f);text=`d/a = ${r.toFixed(1)} · Envolvente nula en u = ±1, ±2, …`;let k=Number.isInteger(r)?r:2*r;text+=` · Órdenes ausentes para ángulos accesibles: m = ±${k}, ±${2*k}, …`;}if(o.id==='many'){let [n]=vals,f=x=>Math.abs(Math.sin(Math.PI*x))<1e-8?1:(Math.sin(n*Math.PI*x)/(n*Math.sin(Math.PI*x)))**2;plot(o.canvas,[[f,'#007e96']],2.5,'u = d sen θ / λ',f);text=`${n-1} mínimos entre órdenes · Intensidad en fase: ${n*n} veces la de una rendija con igual contribución individual.`;}if(o.id==='telescope'){let [A,lam,sep]=vals,r=1.22*lam*1e-9/A*206264.806,f=x=>airy(3.831706*(x-sep/2)/r),q=x=>airy(3.831706*(x+sep/2)/r);plot(o.canvas,[[f,'#b96b35',true],[q,'#83a5b2',true],[x=>f(x)+q(x),'#007e96']],Math.max(2.5*r,sep/2+1.7*r),'Ángulo (segundos de arco)',null,2);stars(o.stars,sep,r);text=`Rayleigh: ${r.toFixed(3)}″ · Separación: ${sep.toFixed(3)}″ · ${Math.abs(sep-r)<1e-8?'Justo en el límite. Cumplen':sep>=r?'Cumplen':'No cumplen'} el criterio. Azul: suma; punteadas: cada estrella. I₀ es el máximo de una estrella.`;}o.result.textContent=text}
+let labs=[];function render(o){if(!o.canvas.clientWidth)return;let vals=o.inputs.map(x=>+x.value);o.outputs.forEach((el,i)=>el.textContent=vals[i].toFixed(o.id==='single'&&i===1||o.id==='telescope'&&i===2?3:specs[o.id][1][i][3]<1?2:0)+' '+specs[o.id][1][i][5]);let text='';if(o.id==='single'){let [lam,a,D]=vals,y=lam*1e-9*D/(a*1e-3)*1e3,f=x=>sinc(Math.PI*x/y)**2;plot(o.canvas,[[f,'#007e96']],Math.max(24,y*1.75),'y (mm)',f);text=`Primer mínimo: ±${y.toFixed(2)} mm · Ancho central: ${(2*y).toFixed(2)} mm`;if(a*a*1000/(lam*D)>.1)text+=' · El campo lejano puede ser una mala aproximación. La curva muestra el modelo de Fraunhofer.';}if(o.id==='double'){let [r]=vals,en=x=>sinc(Math.PI*x)**2,f=x=>en(x)*Math.cos(Math.PI*r*x)**2;plot(o.canvas,o.hideEnvelope?[[f,'#007e96']]:[[en,'#b96b35',true],[f,'#007e96']],3,'u = a sen θ / λ',f);text=`d/a = ${r.toFixed(1)} · Envolvente nula en u = ±1, ±2, …`;let k=Number.isInteger(r)?r:2*r;text+=` · Órdenes ausentes para ángulos accesibles: m = ±${k}, ±${2*k}, …`;}if(o.id==='many'){let [n]=vals,f=x=>Math.abs(Math.sin(Math.PI*x))<1e-8?1:(Math.sin(n*Math.PI*x)/(n*Math.sin(Math.PI*x)))**2;plot(o.canvas,[[f,'#007e96']],2.5,'u = d sen θ / λ',f);text=`${n-1} mínimos entre órdenes · Intensidad en fase: ${n*n} veces la de una rendija con igual contribución individual.`;}if(o.id==='telescope'){let [A,lam,sep]=vals,r=1.22*lam*1e-9/A*206264.806,f=x=>airy(3.831706*(x-sep/2)/r),q=x=>airy(3.831706*(x+sep/2)/r);plot(o.canvas,[[f,'#b96b35',true],[q,'#83a5b2',true],[x=>f(x)+q(x),'#007e96']],Math.max(2.5*r,sep/2+1.7*r),'Ángulo (segundos de arco)',null,2);stars(o.stars,sep,r);text=`Rayleigh: ${r.toFixed(3)}″ · Separación: ${sep.toFixed(3)}″ · ${Math.abs(sep-r)<1e-8?'Justo en el límite. Cumplen':sep>=r?'Cumplen':'No cumplen'} el criterio. Curva continua de la suma y punteadas de cada estrella. I₀ es el máximo individual.`;}o.result.textContent=text}
 for(let [id,[title,ranges,note]] of Object.entries(specs)){let root=document.getElementById(id);root.className='lab';root.innerHTML=`<header><h3>Laboratorio · ${title}</h3><button>Restablecer</button></header>${id==='telescope'?'<canvas class="stars" style="height:140px" role="img" aria-label="Imagen de dos estrellas con patrón de Airy"></canvas>':''}<canvas class="plot" role="img" aria-label="Gráfico interactivo de intensidad"></canvas><div class="controls">${ranges.map(([name,min,max,step,value,unit],i)=>`<label for="${id}-${i}">${name}<output for="${id}-${i}"></output><input type="range" id="${id}-${i}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`).join('')}</div><div class="result" aria-live="polite"></div><p class="caption">${note}</p>`;let o={id,inputs:[...root.querySelectorAll('input')],outputs:[...root.querySelectorAll('output')],canvas:root.querySelector('.plot'),stars:root.querySelector('.stars'),result:root.querySelector('.result')};labs.push(o);o.inputs.forEach(i=>i.oninput=()=>render(o));root.querySelector('button').onclick=()=>{o.inputs.forEach((i,n)=>i.value=ranges[n][4]);if(o.toggle){o.toggle.checked=true;o.hideEnvelope=false}render(o)};render(o)}
 </script><script>const $=s=>document.querySelector(s);
 const mode=$('#mode'),jump=document.createElement('select');
@@ -253,11 +333,22 @@ let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(layout,120)}
 layout();play();
 $('#concepto p').insertAdjacentHTML('afterend','<p class="notice">En la animación de arriba, cambia el ancho de la rendija y observa en qué direcciones se propagan las ondas. La animación ilustra las crestas de la onda con el contraste realzado. Las gráficas de los laboratorios muestran la intensidad media.</p>');
 $('#rendija p').insertAdjacentHTML('afterend',`<figure class="diagram"><svg viewBox="0 0 460 177" role="img" aria-label="Geometría de la rendija. El centro se proyecta en O y la distancia a P es y."><g fill="none" stroke="#183854"><path d="M75 10V58M75 112V145M388 9V146" stroke-width="5"/><path d="M75 85H388" stroke-dasharray="5 4"/><path d="M75 58L388 23 75 112M75 85L388 23" stroke="#007e78" stroke-width="1.6"/><path d="M55 58v54m-5 0h10m-10-54h10M75 149v10m0-5H388m0-5v10M407 23v62m-4 0h8m-8-62h8M139 85A64 64 0 0 0 137.78 72.56" stroke="#a13f46"/></g><g fill="#183854" font-size="14"><text x="35" y="90">a</text><text x="226" y="171">D</text><text x="416" y="59">y</text><text x="145" y="80">θ</text><text x="395" y="101">O</text><text x="395" y="18">P</text><text x="84" y="22">Rendija</text><text x="323" y="138">Pantalla</text></g><circle cx="388" cy="23" r="4" fill="#ab3545"/><circle cx="388" cy="85" r="3"/></svg><figcaption>La altura de P se mide desde O, a la altura del centro de la abertura. Esquema fuera de escala.</figcaption></figure>`);
-$('#intensidad h3').nextElementSibling.insertAdjacentHTML('afterend',`<figure class="diagram"><svg id="phasors" viewBox="0 0 420 192" role="img" aria-label="Suma geométrica de fasores a lo largo de la abertura"></svg><label>Desfase entre los extremos de la rendija<output id="phaseVal"></output><input type="range" min="0" max="4" step=".01" value="1" id="phase"></label><div><button data-phase="0">Centro</button> <button data-phase="2">Primer mínimo</button> <button data-phase="4">Segundo mínimo</button></div><figcaption>El arco turquesa suma las contribuciones. La cuerda roja representa la amplitud resultante.</figcaption></figure>`);
+$('#intensidad h3').nextElementSibling.insertAdjacentHTML('afterend',`<figure class="diagram"><svg id="phasors" viewBox="0 0 420 160" role="img" aria-label="Suma geométrica de fasores a lo largo de la abertura"></svg><label>Desfase entre bordes<output id="phaseVal"></output><input type="range" min="0" max="4" step=".01" value="1" id="phase"></label><div><button data-phase="0">Centro</button> <button data-phase="2">Primer mínimo</button> <button data-phase="4">2.º mínimo</button> <button data-phase="1">Medio ciclo</button></div><figcaption>Un <b>fasor</b> es una flecha cuya longitud indica amplitud y cuya dirección indica fase. El segmento rojo une los extremos de la suma.</figcaption></figure>`);
 function phasors(){
- let q=+$('#phase').value,p=q*Math.PI,d=sinc(p/2),pt=t=>{let a=p*(t-.5);return p?[210+150*Math.sin(a)/p,95+150*(1-Math.cos(a))/p-75*(1-Math.cos(p/2))/p]:[135+150*t,95]};
- let paths='';for(let i=0;i<32;i++){const a=pt(i/32),b=pt((i+1)/32);paths+='<path d="M'+a+' L'+b+'" stroke="'+(i%2?'#009789':'#006965')+'" stroke-width="3" />'}
- $('#phasors').innerHTML=paths+'<path d="M'+pt(0)+'L'+pt(1)+'" stroke="#bf3448" stroke-width="2" stroke-dasharray="5 2"/>'+[0,1].map(t=>'<circle cx="'+pt(t)[0]+'" cy="'+pt(t)[1]+'" r="3" fill="#bf3448"/>').join('');
+ const q=+$('#phase').value,p=q*Math.PI,d=sinc(p/2),n=20;
+ const pts=Array.from({length:n+1},(_,j)=>{
+  const z=p*(j/n-.5);
+  return p?[210+317*Math.sin(z)/p,317*(1-Math.cos(z))/p]:[210+317*(j/n-.5),0]
+ });
+ const mid=(Math.max(...pts.map(a=>a[1]))+Math.min(...pts.map(a=>a[1])))/2;
+ pts.forEach(a=>a[1]+=80-mid);
+ let paths='';
+ for(let i=0;i<n;i++){
+  const a=pts[i],b=pts[i+1],angle=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
+  paths+=' <path d="M'+a+' L'+b+'" stroke="#007970" stroke-width="2.4"/><path d="M-6 -3.3L1 0L-6 3.3Z" fill="#007970" transform="translate('+b.join(' ')+') rotate('+angle+')"/>';
+ }
+ const first=pts[0],last=pts[n];
+ $('#phasors').innerHTML=paths+'<path d="M'+first+'L'+last+'" stroke="#bc364c" stroke-width="3.2" stroke-dasharray="6 4"/>'+[first,last].map(a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="4.6" fill="#bc364c"/>').join('');
  $('#phaseVal').textContent='φ = '+q.toFixed(2)+'π   ·   I / I₀ = '+(d*d).toFixed(4)
 }
 $('#phase').oninput=phasors;document.querySelectorAll('[data-phase]').forEach(b=>b.onclick=()=>{$('#phase').value=b.dataset.phase;phasors()});phasors();
@@ -270,10 +361,10 @@ document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const [q,c,k,h]=
 sections.splice(-1,0,['practica','Autoevaluación']);$('nav a:last-child').insertAdjacentHTML('beforebegin','<a href="#practica">Autoevaluación</a>');jump.lastElementChild.insertAdjacentHTML('beforebegin','<option value="practica">Autoevaluación</option>');
 </script><div id="stage" aria-label="Presentación de óptica">
 <div class="stripe"><div class="brand"><svg viewBox="0 0 38 32" stroke="currentColor" stroke-width="2.2" fill="none" aria-hidden="true"><path d="M1 6v20M7 6v20M13 3v9m0 8v9M17 11q6 5 0 10M21 7q11 9 0 18M25 3q16 13 0 26"/></svg>Óptica</div>
-<span id="unit" class="unit"></span><div class="tools"><button id="showNotes" title="Abrir los apuntes (A)">Apuntes</button><button id="full" title="Alternar pantalla completa (F)">Pantalla completa</button></div></div>
+<span id="unit" class="unit"></span><div class="tools"><button id="conceptKeys" title="Conceptos de esta diapositiva (C)" aria-haspopup="dialog">Conceptos</button><button id="showNotes" title="Abrir los apuntes (A)">Apuntes</button><button id="full" title="Alternar pantalla completa (F)">Pantalla completa</button></div></div>
 <div id="frames"></div>
 <div class="bar"><div id="progress"></div><button id="openList" title="Índice (I)">☰ &nbsp; Índice</button><span id="pageNo" aria-live="polite"></span><span id="meta"></span><button id="prev">← Anterior</button><button class="primary" id="next">Siguiente →</button></div></div>
-<dialog id="toc" aria-label="Índice de la presentación"><div>Difracción de la luz<button id="closeList">Cerrar ×</button></div><div id="jumpList"></div><p>← → &nbsp; Navegar &nbsp; · &nbsp; I &nbsp; Índice &nbsp; · &nbsp; A &nbsp; Apuntes &nbsp; · &nbsp; F &nbsp; Pantalla completa &nbsp; · &nbsp; Esc &nbsp; Volver</p></dialog>
+<dialog id="explain" aria-labelledby="keyTitle"><div class="keyTop"><b id="keyNum"></b><button id="closeKeys" autofocus>Cerrar ×</button></div><h2 id="keyTitle"></h2><div id="keyContent"></div></dialog><dialog id="toc" aria-label="Índice de la presentación"><div>Difracción de la luz<button id="closeList">Cerrar ×</button></div><div id="jumpList"></div><p>← → &nbsp; Navegar &nbsp; · &nbsp; I &nbsp; Índice &nbsp; · &nbsp; C &nbsp; Conceptos &nbsp; · &nbsp; A &nbsp; Apuntes &nbsp; · &nbsp; F &nbsp; Pantalla completa &nbsp; · &nbsp; Esc &nbsp; Volver</p></dialog>
 <script>
 (()=>{
 'use strict';
@@ -303,66 +394,66 @@ function lab(ref,id,title,note){
  card(ref,title,'Laboratorio  ·  '+note,`<div id="slot-${id}" style="display:contents"></div>`);
  mount('#'+id,'slot-'+id)
 }
-card('inicio','Difracción de la luz','',`<div class="stack"><div class="eyeline">Óptica ondulatoria &nbsp; / &nbsp; Cap. 36</div><h1>Difracción<br>de la luz</h1><p>¿Por qué se ensancha el haz cuando estrechamos la rendija?</p></div><div id="slot-wave" style="display:contents"></div>`,'cover');
+card('inicio','Difracción de la luz','',`<div class="stack"><div class="eyeline">Óptica ondulatoria &nbsp; / &nbsp; Cap. 36</div><h1>Difracción<br>de la luz</h1><p>¿Por qué se ensancha el haz cuando estrechamos la rendija?</p><p class="coverNote">Una rendija es una abertura estrecha. Compara su ancho con λ, la distancia entre dos crestas consecutivas.</p></div><div id="slot-wave" style="display:contents"></div>`,'cover');
 mount('.wave','slot-wave');
 const fronts=Array.from({length:9},(_,i)=>`<path d="M${30+i*29} 32V278" stroke="#48d4c1" stroke-width="2" opacity="${i<5?1:0}"/>`).join('');
 const ripples=Array.from({length:7},(_,i)=>{let r=19+i*34;return `<path d="M180 ${155-r}a${r} ${r} 0 0 1 0 ${2*r}" stroke="#67f5df" stroke-width="2.6" opacity="${1-i*.105}"/>`}).join('');
 card('concepto','¿Dónde termina la sombra?','36.1   ·   Principio de Huygens y Fresnel',pair(
  '<div class="dark">'+art('Frentes planos incidentes y frentes curvos tras una abertura pequeña',`<g fill="none">${fronts}${ripples}<path d="M180 0V138M180 172V310" stroke="#b8cbd6" stroke-width="8"/><path d="M184 138H520M184 172H520" stroke="#ffba82" stroke-dasharray="6 5"/></g><text x="355" y="54" fill="#fff">Sombra</text><text x="355" y="80" fill="#fff">geométrica</text><text x="427" y="161" fill="#ffcd91">Eje</text>`)+'</div>'+fine('Esquema de una abertura pequeña. Las líneas punteadas delimitan el haz que predice la óptica geométrica.'),
- '<p>Cada punto de la abertura contribuye con una onda secundaria.</p><p>En la pantalla se suman los <b>campos</b>. La intensidad depende de sus fases relativas.</p>'+call('La luz llega incluso a la región de sombra geométrica.')));
+ '<p>La <b>difracción</b> es la redistribución de la luz al pasar por una abertura o junto a un borde.</p><p>Cada punto de la abertura aporta una onda. Al coincidir dos crestas, sus campos se refuerzan. Una cresta y un valle iguales se cancelan.</p>'+call('La <b>fase</b> indica en qué parte de su ciclo está la onda. Una vuelta completa equivale a 2π radianes.')));
 
-card('regimen','¿Cuándo podemos tratar los rayos como paralelos?','36.1   ·   Campo cercano y campo lejano',pair(
- '<p>En el régimen de <b>Fresnel</b> importa la curvatura del frente de onda. En <b>Fraunhofer</b> basta la dirección de observación.</p>'+math('F = a² / (λD)')+fine('Usamos el ancho completo a y una onda plana incidente. Si F ≪ 1, el campo lejano es una buena aproximación.'),
- panel(`<label>Distancia a la pantalla &nbsp; D<output id="distVal"></output><input type="range" min="-2" max="1" value="0.3" step=".01" id="dist"></label><div class="math" id="fNum"></div><div class="callout" id="fHint"></div>${fine('a = 0.20 mm &nbsp; · &nbsp; λ = 600 nm. La transición es gradual. Una lente también permite observar el patrón lejano en su plano focal.')}`)));
+card('regimen','Fresnel y Fraunhofer, ¿qué cambia?','36.1   ·   Campo cercano y campo lejano',pair(
+ '<p><b>Fresnel · campo cercano.</b> La pantalla está tan cerca que la curvatura de las ondas afecta el patrón. Al moverla, cambia la forma de las franjas.</p><p><b>Fraunhofer · campo lejano.</b> Los rayos que llegan a un mismo punto son casi paralelos. El perfil angular se conserva al alejar la pantalla.</p>'+math('F = a² / (λD)')+fine('El <b>número de Fresnel</b> compara el ancho a de la rendija, la longitud de onda λ y la distancia D. Si F ≪ 1, basta el modelo lejano.'),
+ panel(`<div class="legends"><span>Fresnel</span><span>Fraunhofer</span></div>${graph('regPlot','Perfiles de intensidad de Fresnel y Fraunhofer frente a la posición en milímetros')}<label>Distancia a la pantalla D <output id="distVal"></output><input type="range" min="-2" max="1" value="-2" step=".01" id="dist"></label><div class="row"><button id="nearD">Acercar</button><button id="farD">Alejar</button><strong id="fNum"></strong></div><div class="callout" id="fHint" aria-live="polite"></div>${fine('a = 0.20 mm · λ = 600 nm · Cada curva se ajusta a un máximo de 1. La escala horizontal cambia con D.')}`)),'regime');
 card('rendija','De la dirección al punto de observación','36.2   ·   Rendija de ancho a',pair(
- '<div id="geom"></div>'+fine('En campo lejano, la diferencia de camino entre los extremos de la abertura es aproximadamente a sen θ.'),
- '<p>Medimos <b>y</b> a partir de O, frente al centro de la rendija.</p>'+math('y = D tan θ')+'<p>Para ángulos pequeños, con θ en radianes,</p>'+math('sen θ ≈ θ ≈ y / D'),'wide'));
+ '<div id="geom"></div>'+fine('En campo lejano, la diferencia de recorrido desde los dos bordes hasta P es Δr ≈ a sen θ. El signo depende del orden en que restemos los recorridos.'),
+ '<p><b>D</b> es la distancia a la pantalla. Medimos el ángulo <b>θ</b> desde la normal a la rendija y la altura <b>y</b> desde O hasta P.</p>'+math('y = D tan θ')+'<p>Para ángulos pequeños, con θ en radianes,</p>'+math('sen θ ≈ θ ≈ y / D'),'wide'));
 el('geom').append(document.querySelector('#rendija figure').cloneNode(true));
 
 card('rendija','El primer mínimo, pareja por pareja','36.2   ·   Interferencia destructiva',pair(
  '<div class="panel"><div id="pairs"></div><label>Elige un punto de la mitad superior<input type="range" id="pick" min="0" max="5" value="2"></label></div>',
- '<p>Divide la abertura en dos mitades. Cada punto tiene una pareja a distancia <b>a/2</b>.</p>'+math('(a/2) sen θ = λ/2')+'<p>Las ondas de cada pareja llegan en oposición de fase y se cancelan.</p>'+reveal('Generalizar al orden m',math('a sen θ = mλ')+fine('Para m = ±1, ±2, …, divide la rendija en 2|m| franjas y empareja franjas contiguas. El orden cero es brillante.')),'wide'));
+ '<p>Divide la abertura en dos mitades. Cada punto tiene una pareja a distancia <b>a/2</b>.</p>'+math('(a/2) sen θ = λ/2')+'<p>Una diferencia de recorrido de λ/2 equivale a <b>medio ciclo</b> (π rad). Las ondas de cada pareja se cancelan y aparece una franja oscura.</p>'+reveal('Generalizar al orden m',math('a sen θ = mλ')+fine('El entero m cuenta los mínimos desde el centro, con signo según el lado. Para m = ±1, ±2, …, empareja 2|m| franjas contiguas. En el centro (m = 0) la luz se refuerza.')),'wide'));
 
-question('rendija','El ancho del máximo central','Con λ = 600 nm, a = 0.20 mm y D = 2.0 m, ¿qué distancia separa los dos primeros mínimos a ambos lados del centro?',['3.0 mm','6.0 mm','12.0 mm'],2,'Calcula primero la distancia del centro a un mínimo. ¿Cuántas veces cabe en el ancho total?','El primer mínimo está a y₁ ≈ λD/a = 6.0 mm. De −6.0 a +6.0 mm hay 12.0 mm. En general, w ≈ 2λD/a.');
+question('rendija','El ancho del máximo central','Una rendija de ancho a = 0.20 mm recibe luz de λ = 600 nm. En una pantalla a D = 2.0 m, ¿cuánto mide la franja central entre los dos primeros mínimos?',['3.0 mm','6.0 mm','12.0 mm'],2,'Calcula primero la distancia del centro a un mínimo. ¿Cuántas veces cabe en el ancho total?','El primer mínimo está a y₁ ≈ λD/a = 6.0 mm. De −6.0 a +6.0 mm hay 12.0 mm. En general, w ≈ 2λD/a.');
 lab('rendija','single','¿Qué cambia al cerrar la rendija?','Modifica a y conserva λ y D');
-card('intensidad','De la suma de campos a la intensidad','36.3   ·   Fasores',pair(
- '<div id="slot-phase"></div>',
- math('β = φ/2 = πa sen θ / λ')+math('I / I₀ = (sen β / β)²')+graph('phasePlot','Perfil de intensidad con un punto que marca la fase seleccionada')+fine('Toca la curva o mueve el control. La intensidad es el cuadrado de la amplitud relativa.')));
+card('intensidad','¿Qué representa el desfase φ?','36.3   ·   Fasores e intensidad',pair(
+ '<div id="slot-phase"></div><div id="phaseStory" class="callout"></div>',
+ '<p><b>φ es la diferencia de fase</b> entre las ondas que llegan al mismo punto desde los dos bordes. Si sus recorridos difieren en Δr, cada λ de diferencia añade 2π rad.</p>'+math('φ = 2π Δr / λ ≈ 2πa sen θ / λ')+fine('<b>β = φ/2</b> es la mitad de ese desfase. Comparamos la intensidad I con la del centro I₀.')+math('I / I₀ = (sen β / β)²')+graph('phasePlot','Intensidad relativa frente al desfase entre bordes. Toca la curva para elegir un desfase.')),'phasePage');
 mount('#intensidad figure','slot-phase');
 card('intensidad','¿Cuánto brillan las franjas laterales?','36.3   ·   Máximos secundarios',pair(
  panel(graph('sidePlot','Primeros máximos laterales del patrón de una rendija')+'<label><input type="checkbox" id="zoom" style="width:auto" checked> Ampliar las franjas laterales</label>'),
- '<p>Los máximos laterales satisfacen</p>'+math('tan β = β')+'<p>El primero ocurre en β ≈ 4.493, un poco antes de 3π/2.</p>'+reveal('Comparar con el centro',math('I₁ / I₀ ≈ 0.0472')+fine('El primer máximo lateral alcanza apenas el 4.72 % de la intensidad central.')),'wide'));
+ '<p>Cada máximo lateral es el pico entre dos mínimos. Si <b>β = φ/2</b>, los picos fuera del centro cumplen</p>'+math('tan β = β')+'<p>El primer pico aparece en β ≈ 4.493 rad, entre π y 2π. El eje vertical indica el porcentaje de la intensidad central.</p>'+reveal('Comparar con el centro',math('I₁ / I₀ ≈ 0.0472')+fine('El primer máximo lateral alcanza apenas el 4.72 % de la intensidad central.')),'wide'));
 question('intensidad','Media longitud de onda entre los bordes','Si a sen θ = λ/2, ¿qué fracción de la intensidad central llega a la pantalla?',['0 %','40.5 %','100 %'],1,'Los dos bordes se cancelan entre sí. Considera también la luz procedente del interior de la abertura.','Aquí β = π/2. Entonces I/I₀ = [sen(π/2)/(π/2)]² = 4/π² ≈ 0.4053.');
 card('multiple','Dos escalas en un solo patrón','36.4   ·   Doble rendija',pair(
  '<div class="dark">'+art('Dos rendijas, cada una de ancho a y con centros separados una distancia d',`<path stroke="#c7dce6" stroke-width="9" d="M166 0V61M166 101V209M166 249V310"/><path stroke="#57e8d6" stroke-width="2.5" d="M178 81H490M178 229H490M90 81h64M90 229h64M100 81v148"/><path stroke="#ffb781" stroke-width="2.5" d="M205 61h30m-30 40h30m-15-40v40"/><text x="65" y="164" font-size="30" fill="#57e8d6">d</text><text x="247" y="75" font-size="30" fill="#ffb781">a</text>${[81,229].map(y=>[26,52,78,104,130,156,182,208,234,260,286].map(r=>`<path d="M170 ${y-r}a${r} ${r} 0 0 1 0 ${2*r}" stroke="#75cdc2" stroke-width="1.5" fill="none" opacity=".5"/>`).join('')).join('')}`)+'</div>',
- '<p>El ancho <b>a</b> fija la envolvente de difracción. La separación <b>d</b> fija el espaciado de las franjas de interferencia.</p>'+math('I / I₀ = (sen β / β)² cos² α')+fine('β = πa sen θ / λ &nbsp; · &nbsp; α = πd sen θ / λ')+call('Un máximo del factor de interferencia desaparece si cae en un cero de la envolvente.')));
+ '<p>La <b>envolvente</b> es el perfil de una rendija de ancho <b>a</b> que limita el brillo de las franjas. La distancia <b>d</b> entre centros fija su separación angular.</p>'+math('I / I₀ = (sen β / β)² cos² α')+fine('β = πa sen θ / λ mide la mitad del desfase entre bordes. α = πd sen θ / λ mide la mitad del desfase entre centros.')+call('En el <b>orden m</b> los recorridos desde los centros difieren en m longitudes de onda. Si d sen θ = mλ coincide con un cero de la envolvente, falta ese orden.')));
 lab('multiple','double','¿Dónde falta una franja?','Oculta y recupera la envolvente');
 question('multiple','Órdenes ausentes','Para a = 0.10 mm y d = 0.40 mm, ¿cuántos órdenes de interferencia quedan dentro del máximo central de difracción?',['4','7','9'],1,'Usa |m| < d/a e incluye el orden central. Los dos órdenes en los bordes desaparecen.','Como d/a = 4, se anulan los órdenes ±4, ±8, … Quedan −3, −2, −1, 0, 1, 2 y 3 en el máximo central.');
 lab('multiple','many','Más rendijas, picos más estrechos','Compara N = 2, 8 y 32 con d fijo');
 
 card('redes','¿Cuántos órdenes permite una red?','36.5   ·   Red de 600 líneas por milímetro',pair(
  '<div class="dark"><div id="rays"></div></div><label>Longitud de onda <output id="nmVal" style="float:right"></output><input id="nm" type="range" min="400" max="700" step="5" value="500"></label>',
- '<p>Con incidencia normal, los máximos principales satisfacen</p>'+math('d sen θ = mλ')+fine('El paso es d = 1 mm / 600 ≈ 1.667 μm. Como |sen θ| ≤ 1, el orden máximo es la parte entera de d/λ.')+'<div class="callout" id="orders"></div><div><button id="green">Volver a 500 nm</button></div>','wide'));
+ '<p>Una <b>red</b> tiene muchas líneas paralelas separadas por un paso d. Con luz perpendicular a la red, cada dirección brillante tiene un orden entero m.</p>'+math('d sen θ = mλ')+fine('El paso es d = 1 mm / 600 ≈ 1.667 μm. Como |sen θ| ≤ 1, el orden máximo es la parte entera de d/λ.')+'<div class="callout" id="orders"></div><div><button id="green">Volver a 500 nm</button></div>','wide'));
 card('redes','¿Una línea amarilla o dos?','36.5   ·   Doblete del sodio',pair(
- panel(graph('spectrum','Dos líneas espectrales del sodio, separadas 0.6 nm, y su suma')+'<div class="row"><button id="limit">Ir al mínimo de líneas</button><label><input type="checkbox" id="parts" style="width:auto" checked> Ver componentes</label></div>'+fine('589.0 y 589.6 nm · Perfiles ideales de igual brillo. La escala de intensidad se refiere a una sola línea.')),
- `${math('ℛ = λ / Δλ<sub>mín</sub> = |m| N')}<label>Orden m &nbsp; <select id="order"><option>1</option><option selected>2</option><option>3</option></select></label><label>Líneas iluminadas N <output id="nVal" style="float:right"></output><input type="range" min="120" max="1500" id="lines" step="1" value="300"></label><div id="lineResult" class="callout"></div>${fine('Se requiere ℛ ≥ 589.3 / 0.6 ≈ 982.17. El orden elegido debe ser físicamente accesible.')}`,'wide'));
+ panel(graph('spectrum','Dos líneas espectrales del sodio, separadas 0.6 nm, y su suma')+'<div class="row"><button id="limit">Ir al mínimo de líneas</button><label><input type="checkbox" id="parts" style="width:auto" checked> Ver componentes</label></div>'+fine('Un <b>doblete</b> es un par de líneas cercanas. Las de 589.0 y 589.6 nm están separadas por 0.6 nm. La curva sólida suma ambas intensidades.')),
+ `${fine('El <b>poder de resolución ℛ</b> indica qué tan próximas pueden estar dos líneas y aún distinguirse. Δλ<sub>mín</sub> es la menor separación resoluble.')}${math('ℛ = λ / Δλ<sub>mín</sub> = |m| N')}<label>Orden m &nbsp; <select id="order"><option>1</option><option selected>2</option><option>3</option></select></label><label>Líneas iluminadas N <output id="nVal" style="float:right"></output><input type="range" min="120" max="1500" id="lines" step="1" value="300"></label><div id="lineResult" class="callout"></div>${fine('Con λ media de 589.3 nm, se requiere ℛ ≥ 589.3 / 0.6 ≈ 982.17. Suponemos una red que permite el orden elegido.')}`,'wide'));
 card('bragg','Los cristales también difractan','36.6   ·   Ley de Bragg',pair(
  '<div class="panel stack"><div id="planes"></div><label>Ángulo con los planos <output id="angVal" style="float:right"></output><input type="range" id="ang" min="12" max="55" step=".5" value="22"></label></div>',
- '<p>Los dos tramos rojos suman la diferencia de camino entre rayos dispersados por planos vecinos.</p>'+math('2d<sub>c</sub> sen θ = mλ')+'<p>Si λ = 0.154 nm y el pico observado es de primer orden, ¿qué distancia separa los planos?</p>'+reveal('Calcular la separación','<div class="math" id="spacing"></div>'),'wide'));
+ '<p>Los planos de átomos distan <b>d<sub>c</sub></b> entre sí. Medimos <b>θ desde el plano</b>. Hay un pico cuando los tramos rojos suman un número entero m de longitudes de onda.</p>'+math('2d<sub>c</sub> sen θ = mλ')+'<p>Si λ = 0.154 nm y m = 1, ¿cuánto vale d<sub>c</sub>?</p>'+reveal('Calcular la separación','<div class="math" id="spacing"></div>'),'wide'));
 card('telescopios','Una estrella no se ve como un punto','36.7   ·   Abertura circular',pair(
- '<div class="dark"><canvas id="airyDisk" role="img" aria-label="Patrón de Airy y radio del primer mínimo" style="width:100%;height:42vh;display:block"></canvas></div>'+fine('Patrón de Airy ideal con brillo realzado para hacer visibles los anillos.'),
- '<p>El primer anillo oscuro delimita el disco central. Su radio angular depende del diámetro <b>A</b> del telescopio.</p>'+math('θ<sub>R</sub> ≈ 1.22 λ / A')+call('Según Rayleigh, dos fuentes puntuales iguales están justo resueltas cuando el centro de una coincide con el primer mínimo de la otra.')));
+ '<div class="dark"><canvas id="airyDisk" role="img" aria-label="Patrón de Airy y radio del primer mínimo" style="width:100%;height:42vh;display:block"></canvas></div>'+fine('θ<sub>R</sub> se expresa en radianes. Un segundo de arco (1″) es 1/3600 de grado. Un radián equivale a unos 206 265″.'),
+ '<p>La difracción en una abertura circular forma un punto luminoso rodeado de anillos. El <b>disco de Airy</b> llega hasta el primer mínimo. Su radio angular θ<sub>R</sub> depende del diámetro A del objetivo.</p>'+math('θ<sub>R</sub> ≈ 1.22 λ / A')+call('Según Rayleigh, dos fuentes puntuales iguales están justo resueltas cuando el centro de una coincide con el primer mínimo de la otra.')));
 
 question('telescopios','Una estrella doble a 0.50″','A λ = 550 nm, ¿cuál de estos diámetros permite distinguir las dos estrellas según el criterio de Rayleigh?',['10 cm','20 cm','30 cm'],2,'Convierte la separación a radianes con 1 rad ≈ 206 265″ y despeja A.','A ≥ 1.22λ/θ ≈ 27.7 cm. Con 30 cm, el límite es 0.461″. Con 20 cm, llega a 0.692″.');
 lab('telescopios','telescope','¿Una estrella o dos?','Ajusta la separación y compara con Rayleigh');
 card('telescopios','¿Qué tamaño tiene ese detalle lunar?','36.7   ·   De ángulos a distancias',pair(
  `<div class="dark"><canvas id="moon" style="width:100%;height:36vh;display:block" role="img" aria-label="Esquema a escala del detalle angular proyectado en la superficie lunar"></canvas></div><label>Diámetro del telescopio <output id="diamVal" style="float:right"></output><input type="range" id="diam" min="10" max="150" step="5" value="20"></label>`,
- '<p>La Luna está a unos 384 000 km. Para λ = 550 nm, la escala lineal correspondiente al límite angular es</p>'+math('ℓ ≈ s θ<sub>R</sub> ≈ 1.22 sλ / A')+'<div class="callout" id="lunar"></div>'+fine('Es una escala ideal de separación de dos puntos. La atmósfera, el contraste y la forma del objeto también influyen en lo que observamos.')));
+ '<p>La Luna está a una distancia <b>s ≈ 384 000 km</b>. Para λ = 550 nm, el ángulo límite θ<sub>R</sub> en radianes corresponde a una separación lineal ℓ de</p>'+math('ℓ ≈ s θ<sub>R</sub> ≈ 1.22 sλ / A')+'<div class="callout" id="lunar"></div>'+fine('Es una escala ideal de separación de dos puntos. La atmósfera, el contraste y la forma del objeto también influyen en lo que observamos.')));
 card('holografia','¿Cómo se reconstruye una onda?','36.8   ·   Holografía',pair(
  '<div class="dark" id="holoArt"></div><div class="row"><button id="record" aria-pressed="true">1 &nbsp; Registrar</button><button id="read" aria-pressed="false">2 &nbsp; Reconstruir</button></div>',
- '<div id="holoCopy" class="stack"></div>'+call('El patrón de interferencia guarda información de la fase relativa que una fotografía de la intensidad del objeto por sí sola pierde.')));
+ '<div id="holoCopy" class="stack"></div>'+call('Un <b>frente de onda</b> une puntos con la misma fase. Las franjas registradas permiten recuperar su forma y percibir profundidad.')));
 
-question('formulario','Una última predicción','Si duplicamos el ancho de una rendija y también el diámetro de un telescopio, ¿cómo cambian el ancho central y el límite angular a λ y D fijos?',['Ambos se reducen a la mitad','Ambos se duplican','El ancho crece y el límite disminuye'],0,'Busca la dimensión de la abertura en el denominador de cada expresión.','w ≈ 2λD/a y θᵣ ≈ 1.22λ/A. Al duplicar cada abertura se reduce a la mitad su escala de difracción. El telescopio distingue separaciones menores.');
+question('formulario','Una última predicción','Si duplicamos el ancho de una rendija y también el diámetro de un telescopio, ¿cómo cambian el ancho central y el límite angular a λ y D fijos?',['Ambos se reducen a la mitad','Ambos se duplican','El ancho crece y el límite disminuye'],0,'Busca la dimensión de la abertura en el denominador de cada expresión.','w ≈ 2λD/a y θᴿ ≈ 1.22λ/A. Al duplicar cada abertura se reduce a la mitad su escala de difracción. El telescopio distingue separaciones menores.');
 card('formulario','¿Qué ecuación describe cada observación?','Síntesis   ·   Óptica ondulatoria',`<div class="summary">${[
  ['Mínimos de una rendija','a sen θ = mλ, &nbsp; m ≠ 0'],
  ['Ancho central a ángulos pequeños','w ≈ 2λD / a'],
@@ -372,7 +463,7 @@ card('formulario','¿Qué ecuación describe cada observación?','Síntesis   ·
  ['Resolución espectral de la red','ℛ = λ / Δλ<sub>mín</sub> = |m|N'],
  ['Planos cristalinos','2d<sub>c</sub> sen θ = mλ'],
  ['Resolución de una abertura circular','θ<sub>R</sub> ≈ 1.22 λ / A']
-].map(([a,b])=>`<div>${a}<span class="math">${b}</span></div>`).join('')}</div>${fine('β = πa sen θ / λ &nbsp; · &nbsp; α = πd sen θ / λ &nbsp; · &nbsp; θ en radianes para las aproximaciones de ángulo pequeño.')}`);
+].map(([a,b])=>`<div>${a}<span class="math">${b}</span></div>`).join('')}</div>${fine('φ = 2π Δr / λ &nbsp; · &nbsp; β = πa sen θ / λ &nbsp; · &nbsp; α = πd sen θ / λ &nbsp; · &nbsp; Ángulos pequeños en radianes.')}`);
 for(const b of all('.reveal',host)){
  let label=b.textContent;
  b.onclick=()=>{const box=b.parentElement.nextElementSibling;box.hidden=!box.hidden;b.textContent=box.hidden?label:'Ocultar';b.setAttribute('aria-expanded',!box.hidden);if(!box.hidden)box.scrollIntoView({block:'nearest',behavior:'instant'})}
@@ -383,11 +474,44 @@ for(const q of all('[data-quiz]',host)){
  buttons.forEach((b,i)=>b.onclick=()=>{clear();const yes=i===answer;b.className=yes?'hit':'miss';b.setAttribute('aria-pressed','true');msg.innerHTML='<b>'+(yes?'Correcto. ':'Pista. ')+'</b>'+(yes?solution:hint)});
  q.querySelector('.again').onclick=clear
 }
+// Coordenada de abertura t = x/a. El perfil de Fresnel conserva la fase cuadrática πFt².
+function nearIntensity(u,F){
+ let re=0,im=0;
+ const n=144;
+ for(let j=0;j<n;j++){
+  const t=(j+.5)/n-.5,angle=Math.PI*(F*t*t-2*u*t);
+  re+=Math.cos(angle);im+=Math.sin(angle)
+ }
+ return (re*re+im*im)/(n*n)
+}
 function updateDistance(){
  const d=10**+el('dist').value,f=.2**2*1000/(600*d);
  el('distVal').textContent=d.toFixed(3)+' m';el('fNum').textContent='F ≈ '+f.toFixed(3);
- el('fHint').textContent=f<.1?'Campo lejano. La variación cuadrática de fase es pequeña.':f<1?'Zona de transición. Conviene revisar la aproximación de campo lejano.':'Campo cercano. La curvatura influye en el patrón.'
+ el('fHint').textContent=f<.1?'Campo lejano. Las dos curvas prácticamente coinciden.':f<1?'Transición gradual. Observa cómo se llenan los mínimos al acercar la pantalla.':'Campo cercano. La curva de campo lejano ya no predice bien los mínimos.';
+ const c=el('regPlot');if(!c.clientWidth)return;
+ const {g,w,h}=ctx(c),left=32,right=w-16,top=14,base=h-31,lim=3+f*.43,n=440;
+ const coord=i=>lim*(2*i/n-1),xs=i=>left+(right-left)*i/n;
+ const a=Array.from({length:n+1},(_,i)=>nearIntensity(coord(i),f)),peak=Math.max(...a);
+ const mm=lim*d*3;
+ g.font='14px Arial';g.fillStyle='#435b6a';g.textAlign='center';
+ for(const j of [0,.5,1]){
+  const y=base-j*(base-top);g.fillText(j,13,y+4);g.fillStyle='#d8e5e4';g.fillRect(left,y,right-left,1);g.fillStyle='#435b6a'
+ }
+ g.fillText('0 mm',(right+left)/2,base+21);
+ const name=mm.toFixed(mm<1?2:1);
+ g.fillText('−'+name,left+8,base+21);g.fillText('+'+name,right-11,base+21);
+ for(const far of [false,true]){
+  g.beginPath();g.strokeStyle=far?'#a24819':'#006e69';g.lineWidth=far?2.3:3.5;
+  g.setLineDash(far?[7,5]:[]);
+  for(let j=0;j<=n;j++){
+   const y=base-(base-top)*(far?sinc(Math.PI*coord(j))**2:a[j]/peak);
+   j?g.lineTo(xs(j),y):g.moveTo(xs(j),y)
+  }
+  g.stroke()
+ }
 }
+el('nearD').onclick=()=>{el('dist').value=-2;updateDistance()};
+el('farD').onclick=()=>{el('dist').value=.3;updateDistance()};
 function updatePairs(){
  let n=+el('pick').value,y=26+16*n;
  el('pairs').innerHTML=art('Pareja de puntos de la abertura y ondas sinusoidales en oposición de fase',`<path stroke="#163d52" stroke-width="7" d="M68 0V17M68 211V236"/><path d="M68 114H180" stroke="#94aeb7" stroke-dasharray="5 6"/><path d="M55 ${y}H38v96H55" fill="none" stroke="#132e48" stroke-width="2"/><text x="2" y="${y+53}" font-size="17">a/2</text>${Array.from({length:12},(_,i)=>`<circle cx="68" cy="${26+16*i}" r="5.8" fill="${i===n?'#007d75':i===n+6?'#bb3843':'#b1c6cb'}"/>`).join('')}${[0,1].map(i=>`<path d="M78 ${y+96*i} L205 112 ${Array.from({length:280},(_,k)=>'L'+(205+k)+' '+(112+(i?1:-1)*43*Math.sin(k*Math.PI/58))).join(' ')}" fill="none" stroke="${i?'#bb3843':'#007d75'}" stroke-width="3"/>`).join('')}<path d="M205 112H490" stroke="#193b58" stroke-width="2" stroke-dasharray="5 5"/><text x="220" y="40">Desfase de π rad</text><text x="220" y="201">Campo total = 0</text>`,520,238)
@@ -395,13 +519,16 @@ function updatePairs(){
 function phaseGraph(){
  const c=el('phasePlot');if(!c.clientWidth)return;
  const {g,w,h}=ctx(c),l=41,r=w-16,b=h-34,t=17,q=+el('phase').value;
+ const q100=Math.round(q*100);
+ const explanation={0:'Todas las flechas apuntan en la misma dirección. La intensidad es máxima.',100:'Los bordes están en oposición, pero el interior también aporta luz. Queda el 40.5 % del máximo.',200:'Los bordes vuelven a estar en fase. Las zonas separadas por a/2 se cancelan por parejas y el arco se cierra.',400:'El arco da dos vueltas. Las zonas contiguas de ancho a/4 se cancelan por parejas.'};
+ el('phaseStory').innerHTML='<b>Δr = '+(q/2).toFixed(3)+' λ &nbsp; · &nbsp; β = '+(q/2).toFixed(3)+'π</b><br>'+(explanation[q100]||'La amplitud es la distancia entre los extremos del arco. Al cerrarse el arco, la suma vale cero.');
  const X=v=>l+v*(r-l)/4,Y=v=>b-v*(b-t),f=v=>sinc(Math.PI*v/2)**2;
  g.font='15px Arial';g.fillStyle='#435e70';g.textAlign='center';
  for(let i=0;i<=4;i++){g.fillText(i?i+'π':'0',X(i),b+21);g.beginPath();g.strokeStyle='#cedfe4';g.moveTo(X(i),t);g.lineTo(X(i),b);g.stroke()}
  for(let v of [0,.5,1]){g.fillText(v,16,Y(v)+5);g.fillRect(l,Y(v),r-l,.65)}
  g.beginPath();g.strokeStyle='#00756e';g.lineWidth=3;
  for(let j=0;j<=400;j++)g.lineTo(X(j/100),Y(f(j/100)));g.stroke();
- g.fillText('I / I₀',r-38,t+14);g.strokeStyle='#bf3448';g.beginPath();g.moveTo(X(q),b);g.lineTo(X(q),Y(f(q)));g.stroke();
+ g.fillText('I / I₀',r-38,t+14);g.fillText('φ (rad)',l+(r-l)*.65,b-20);g.strokeStyle='#bf3448';g.beginPath();g.moveTo(X(q),b);g.lineTo(X(q),Y(f(q)));g.stroke();
  g.fillStyle='#bf3448';g.beginPath();g.arc(X(q),Y(f(q)),6,0,2*Math.PI);g.fill();
  c.classList.add('target');c.onpointerdown=e=>{el('phase').value=4*(e.offsetX-l)/(r-l);phasors();phaseGraph()}
 }
@@ -465,11 +592,11 @@ function disk(){
  im.data[k]=5+255*u;im.data[k+1]=20+240*u;im.data[k+2]=38+227*u;im.data[k+3]=255}
  tg.putImageData(im,0,0);g.drawImage(tmp,0,0);
  g.strokeStyle='#ffbb75';g.lineWidth=2;g.beginPath();g.moveTo(X,Y);g.lineTo(X+r,Y);g.lineTo(X+r*1.6,Y-r*1.6);g.stroke();
- g.fillStyle='#ffd193';g.font='bold 22px Georgia';g.fillText('θᵣ',X+r*1.67,Y-r*1.55)
+ g.fillStyle='#ffd193';g.font='bold 22px Georgia';g.fillText('θᴿ',X+r*1.67,Y-r*1.55)
 }
 function moon(){
  const d=+el('diam').value,a=1.22*550e-9/(d/100),v=384000*a;
- el('diamVal').textContent=d+' cm';el('lunar').textContent='θᵣ ≈ '+(a*206264.806).toFixed(3)+'″    ·    ℓ ≈ '+(v>=1?v.toFixed(2)+' km':(v*1000).toFixed(0)+' m');
+ el('diamVal').textContent=d+' cm';el('lunar').textContent='θᴿ ≈ '+(a*206264.806).toFixed(3)+'″    ·    ℓ ≈ '+(v>=1?v.toFixed(2)+' km':(v*1000).toFixed(0)+' m');
  const c=el('moon');if(!c.clientWidth)return;
  const {g,w,h}=ctx(c),s=w/4.4,x=w/2,y=h*.42;
  g.strokeStyle='#39516a';g.lineWidth=1;
@@ -479,7 +606,7 @@ function moon(){
 }
 function holo(reading){
  el('record').setAttribute('aria-pressed',!reading);el('read').setAttribute('aria-pressed',reading);
- el('holoCopy').innerHTML=reading?'<p><b>Reconstrucción.</b> Iluminamos el holograma con una onda similar a la de referencia.</p><p>Uno de los órdenes difractados reproduce el frente de onda del objeto. El ojo percibe una imagen virtual.</p>':'<p><b>Registro.</b> Una onda procedente del objeto se superpone con una onda de referencia coherente.</p><p>El material fotosensible registra la intensidad de las franjas resultantes.</p>';
+ el('holoCopy').innerHTML=reading?'<p><b>Reconstrucción.</b> Iluminamos el holograma con una onda similar a la de referencia.</p><p>Uno de los órdenes difractados reproduce el frente de onda del objeto. El ojo percibe una imagen virtual.</p>':'<p><b>Registro.</b> La onda del objeto se combina con una onda de referencia <b>coherente</b>. Su diferencia de fase en cada punto permanece estable durante la exposición.</p><p>El material fotosensible registra la intensidad de las franjas resultantes.</p>';
  const data=Array.from({length:35},(_,i)=>`<path d="M295 ${50+6*i}h19" stroke="#d8fff9" stroke-width="${2+1.7*Math.sin(i*.5+i*i*.004)}"/>`).join('');
  el('holoArt').innerHTML=art('Esquema de las ondas de objeto y referencia durante el registro o la reconstrucción',`<g fill="none" stroke-width="2.4"><path d="M130 14L295 80 M90 30L295 112M50 46L295 144" stroke="#ffbd6e"/><path d="M80 216L295 90M80 216L295 162M80 216L295 240" stroke="#63e9dd" stroke-dasharray="${reading?'6 5':'none'}"/>${reading?'<path d="M314 79L500 -30M314 157L510 108M314 242L510 264" stroke="#63e9dd"/>':''}${data}<circle cx="80" cy="216" r="12" stroke="#63e9dd" stroke-dasharray="${reading?'3 3':'none'}"/></g><g fill="white"><text x="185" y="28">Referencia</text><text x="22" y="264">${reading?'Imagen virtual':'Objeto'}</text><text x="265" y="291">${reading?'Holograma':'Placa'}</text>${reading?'<text x="340" y="194">Onda</text><text x="340" y="219">reconstruida</text>':''}</g>`);
 }
@@ -496,17 +623,141 @@ preset('single','a = 0.10 mm',([,a])=>{a.value=.10});
 preset('telescope','Par a 0.50″',([,,s])=>s.value=.5);
 preset('telescope','Límite de Rayleigh',([a,l,s])=>{s.step='any';s.value=1.22*(+l.value)*1e-9/(+a.value)*206264.806});
 let current=0;
+// Apoyo para la proyección. Una ficha por diapositiva.
+const keys=[
+['Cómo leer la animación',
+ 'Longitud de onda λ|Es la distancia, en la dirección de propagación, entre dos crestas consecutivas. La letra griega λ se lee «lambda».',
+ 'Ancho a|Es la distancia entre los bordes de la rendija. Si el control indica 1.5 λ, caben una longitud de onda y media en esa abertura.',
+ 'Qué observar|Compara las direcciones en que avanzan las crestas al pasar de 5 λ a 1 λ. La animación resalta las crestas. Los simuladores posteriores representan la intensidad media.'],
+['¿Cómo pueden dos ondas producir oscuridad?',
+ 'Fase|Imagina un punto que sube y baja con la onda. El ángulo de fase indica en qué parte del ciclo se encuentra. De una cresta a un valle transcurre medio ciclo.',
+ 'Superposición|Los campos eléctricos se suman con su signo. Dos campos iguales en fase producen el doble de amplitud. Si llegan en oposición, su suma es cero.',
+ 'Intensidad|Es la potencia media que atraviesa una unidad de área perpendicular al haz. En el mismo medio es proporcional al cuadrado de la amplitud del campo.'],
+['Por qué importa la distancia',
+ 'Una misma dirección|Compara el camino desde el centro y desde un borde hasta el punto frente al centro. El borde queda un poco más lejos, incluso sobre el eje.',
+ 'De distancia a fase|Para D mucho mayor que a, ese camino extra es aproximadamente a²/(8D). En ciclos son F/8 y en radianes πF/4. Si F ≪ 1, la corrección es pequeña.',
+ 'La comparación|La curva continua conserva la curvatura de los recorridos. La punteada usa la aproximación de campo lejano. Ambas suponen una onda plana y ángulos pequeños. Aquí F usa el ancho completo a.'],
+['De dónde sale el seno',
+ 'La normal|Es la recta perpendicular al plano de la rendija que pasa por su centro. La dirección que va del centro a P forma el ángulo θ con esa recta.',
+ 'Dos triángulos|En la pantalla, el triángulo de catetos y y D da tan θ = y/D. Para rayos casi paralelos, proyectar el ancho a en la dirección del rayo da la diferencia de recorrido a sen θ.',
+ 'Aproximación|Si |y| es mucho menor que D, sen θ y tan θ casi coinciden. Para reemplazarlos por θ, expresa el ángulo en radianes.'],
+['Por qué se apaga toda la rendija en esa dirección',
+ 'Primer mínimo|Es la primera dirección oscura a un lado del máximo central. La luz de la abertura sigue llegando a otros puntos de la pantalla.',
+ 'Parejas|Cada punto de la mitad superior tiene un compañero exactamente a medio ancho. La diferencia de recorrido de cada pareja es (a/2) sen θ.',
+ 'Cancelación|Si la diferencia de camino vale λ/2, la diferencia de fase es π. Iluminadas por igual, todas las parejas se cancelan a la vez.'],
+['Qué distancia se pide',
+ 'Centro de la pantalla|Es el punto y = 0. La parte más brillante del patrón se extiende a ambos lados de este punto.',
+ 'Primeros mínimos|Son las primeras franjas oscuras que encuentras al alejarte del centro hacia la derecha y hacia la izquierda. Primero ubica ambas coordenadas.',
+ 'Unidades|Convierte todas las longitudes a metros antes de sustituir. Un nanómetro equivale a 10⁻⁹ m y un milímetro, a 10⁻³ m.'],
+['Cómo interpretar la curva',
+ 'Eje horizontal|La posición y, en milímetros, se mide desde el centro de la pantalla. El patrón es simétrico con iluminación normal y uniforme.',
+ 'Eje vertical|La intensidad I se divide entre la central I₀ de cada configuración. Un valor de 0.25 significa la cuarta parte del brillo central.',
+ 'Prueba|Mantén λ y D fijas y reduce a de 0.20 a 0.10 mm. Compara las posiciones de los mínimos usando los números del eje. El gráfico puede cambiar de escala.'],
+['Del recorrido a los fasores',
+ '1 · Contar ciclos|Δr es la diferencia entre los caminos desde los dos bordes hasta el mismo punto. Dividirla entre λ da el número de ciclos de diferencia. Por eso φ = 2π Δr/λ.',
+ '2 · Sumar flechas|Cada zona de la rendija aporta un fasor. Al ponerlos punta con cola se forma un arco. La distancia entre sus extremos es la magnitud de la amplitud resultante.',
+ '3 · Pasar al brillo|El cociente entre la cuerda y la longitud del arco es |sen β/β|, con β = φ/2. Al cuadrarlo se obtiene I/I₀. Cuando φ = 0, el límite es 1.'],
+['Cómo encontrar el pico lateral',
+ 'Mínimos|En β = π, 2π, 3π, … la suma de los campos se anula. El primer pico lateral se encuentra entre los dos primeros ceros.',
+ 'Máximos|Al derivar (sen β/β)² e igualar a cero, fuera de los mínimos se obtiene β cos β = sen β. Para β distinto de cero, las soluciones dan los picos secundarios.',
+ 'Escala|Ampliar la gráfica cambia los límites de los ejes. La intensidad sigue expresada como fracción del máximo central.'],
+['Qué se suma en la rendija',
+ 'Desfase total|Calcula cuántos ciclos representa el recorrido adicional entre bordes y multiplica por 2π. Luego usa β = φ/2.',
+ 'Todas las contribuciones|Los dos extremos son solo dos puntos de una abertura continua. Debes incluir las zonas interiores al calcular la amplitud total.',
+ 'Amplitud e intensidad|La relación de amplitudes es sen β/β. Para obtener la fracción de intensidad, eleva esa relación al cuadrado.'],
+['Por qué hay dos ángulos de fase',
+ 'Dentro de cada rendija|El desfase entre sus bordes es 2β = 2πa sen θ/λ. Al sumar las zonas de una abertura se obtiene el factor (sen β/β)² de intensidad.',
+ 'Entre las dos rendijas|El desfase entre sus centros es 2α = 2πd sen θ/λ. La interferencia de ambas contribuciones produce el factor cos² α.',
+ 'Producto|Como cos² α varía entre cero y uno, el perfil de una sola rendija limita la altura de las franjas. Ese límite es la envolvente.'],
+['Cómo localizar un orden ausente',
+ 'Orden m|El factor de interferencia tiene un máximo cuando los centros aportan ondas en fase. En el eje u de la gráfica, esto ocurre en u = m/(d/a).',
+ 'Cero de difracción|La envolvente se anula en u = ±1, ±2, … Si un orden cae allí, su intensidad también vale cero.',
+ 'Ejemplo|Para d/a = 2.5, el primer cero positivo es u = 1. Allí m = 2.5 no es entero. En u = 2 sí coincide con un orden entero, m = 5.'],
+['Cómo contar órdenes',
+ 'Orden central|El índice m toma valores enteros con signo. Los órdenes a izquierda y derecha son distintos, pero comparten un único centro.',
+ 'Límites|Los primeros ceros de la envolvente están en a sen θ = ±λ. Los órdenes del factor de interferencia cumplen d sen θ = mλ.',
+ 'Criterio de conteo|Busca los enteros estrictamente dentro del intervalo delimitado por esos ceros. Una coincidencia con un extremo no produce una franja brillante.'],
+['Por qué se estrechan los picos',
+ 'N y d|N es el número de rendijas iluminadas y d es la distancia entre centros. Cambiar N dejando d fija conserva las direcciones de los máximos principales.',
+ 'Suma de campos|Para rendijas muy estrechas, I/I₀ = [sen(Nπu)/(N sen πu)]². Si u es entero, las N ondas llegan en fase y el cociente al cuadrado vale 1 por continuidad.',
+ 'Ancho|Los ceros vecinos de un orden m se encuentran en u = m ± 1/N. La distancia entre esos ceros es 2/N.'],
+['Qué significa el orden de la red',
+ 'Paso d|Es la separación entre líneas vecinas. Si hay 600 líneas por milímetro, d = 1 mm / 600. Usa las mismas unidades para d y λ.',
+ 'Orden m|En m = 0, la luz sigue recta. Los órdenes ±1, ±2, … corresponden a diferencias de recorrido de una, dos o más longitudes de onda hacia cada lado.',
+ 'Límite|Solo existen direcciones con |mλ/d| ≤ 1. La igualdad corresponde a un rayo paralelo al plano de la red, que no llega a una pantalla frontal finita.'],
+['Separar colores y distinguir líneas',
+ 'Dispersión|Describe cuánto cambia la dirección del máximo al variar λ. Para un orden fijo, dθ/dλ = m/(d cos θ).',
+ 'Resolución|También importa el ancho de los picos. Según Rayleigh, el máximo de una línea coincide con el primer mínimo de la otra en el límite de resolución.',
+ 'Cómo probarlo|La red ideal tiene ℛ = |m|N. Si Δλmín = λ media / ℛ es menor o igual que 0.6 nm, el doblete cumple el criterio. El control usa órdenes accesibles de una red ideal.'],
+['El ángulo en la ley de Bragg',
+ 'Planos cristalinos|Un cristal tiene familias de planos paralelos de átomos. d꜀ representa la distancia perpendicular entre dos planos vecinos.',
+ 'Dos recorridos extra|Al penetrar hasta el plano siguiente, la onda recorre un tramo extra d꜀ sen θ al entrar y otro igual al salir.',
+ 'Ángulo registrado|Aquí θ se mide con respecto al plano. Si el instrumento indica el ángulo entre el haz incidente y el dispersado, el valor reportado es 2θ.'],
+['De una estrella al disco de Airy',
+ 'Fuente puntual|Una estrella muy lejana puede tener un tamaño angular despreciable. Su imagen se extiende por la difracción que produce la abertura del telescopio.',
+ 'Radio y diámetro|Desde el centro hasta el primer mínimo hay θᴿ ≈ 1.22 λ/A radianes. De un extremo del disco al opuesto hay aproximadamente 2.44 λ/A.',
+ 'Origen del 1.22|La abertura es circular. Al sumar las contribuciones de todo el círculo, el primer cero aparece a un ángulo ligeramente mayor que en una rendija del mismo ancho.'],
+['Cómo comparar una separación angular',
+ 'Segundo de arco|El símbolo ″ mide ángulo. Un grado contiene 60 minutos de arco y cada minuto contiene 60 segundos de arco.',
+ 'Conversión|Para pasar de segundos de arco a radianes, divide el valor entre 206 265. Expresa el diámetro y la longitud de onda en la misma unidad.',
+ 'Criterio|Compara el ángulo entre las estrellas con el radio angular del disco de Airy de cada candidato.'],
+['Qué muestra el telescopio',
+ 'Imagen superior|Dos estrellas de igual brillo producen dos patrones de Airy. Para ayudar a verlos, se ajustan el brillo y el campo mostrado.',
+ 'Perfil inferior|Las curvas punteadas son los perfiles individuales. La continua muestra la suma. Al ser independientes las fuentes, se promedia la interferencia entre ellas.',
+ 'Prueba|Pulsa «Límite de Rayleigh» y después aumenta el diámetro A sin cambiar la separación. Observa el valle que se forma entre ambos picos.'],
+['De radianes a kilómetros',
+ 'Ángulo pequeño|Dos puntos separados por una distancia transversal ℓ, a distancia s del observador, forman un ángulo θ ≈ ℓ/s medido en radianes.',
+ 'Escala de la figura|Los puntos representan una separación igual al límite ideal de resolución. La barra de 1 km permite compararla al variar A.',
+ 'Alcance del modelo|Un detalle extenso y de poco contraste puede resultar difícil de reconocer aun si supera esta escala. El cálculo es para dos puntos ideales.'],
+['Cómo se conserva información de fase',
+ 'Onda de referencia|Una parte del mismo haz ilumina directamente la placa. La otra llega a la placa tras interactuar con el objeto.',
+ 'Registro|Si las ondas son coherentes y de la misma polarización, I = I₁ + I₂ + 2√(I₁I₂) cos φ. El desfase local φ determina la posición de las franjas.',
+ 'Reconstrucción|Una onda de lectura se difracta en las franjas registradas. Una parte de la luz se propaga como si procediera del objeto original.'],
+['Qué magnitudes se comparan',
+ 'Rendija|El ancho w es una distancia sobre la pantalla. Se mide entre los primeros mínimos, uno a cada lado del eje.',
+ 'Telescopio|El límite angular es la separación entre dos puntos que cumplen justo el criterio de Rayleigh.',
+ 'Cómo razonar|Identifica qué cantidad se duplica en cada fórmula y qué parámetros permanecen fijos.'],
+['Diccionario de símbolos',
+ 'Geometría|λ es la longitud de onda, a el ancho de una rendija, d la distancia entre centros, D la distancia a la pantalla y A el diámetro del objetivo. En Bragg, d꜀ es la separación entre planos.',
+ 'Fases|φ es la diferencia de fase entre bordes de una rendija. β = φ/2. En dos rendijas, α es la mitad del desfase entre centros. I₀ es la intensidad central de la configuración.',
+ 'Órdenes y resolución|m es un índice entero, N el número de líneas iluminadas, ℛ el poder de resolución espectral y θᴿ el límite angular de Rayleigh. Usa radianes para las aproximaciones de ángulo pequeño.']
+];
+const help=el('explain');
+el('conceptKeys').onclick=()=>{
+ const [title,...lines]=keys[current];
+ el('keyTitle').textContent=title;el('keyNum').textContent='CONCEPTOS  /  '+num(current+1);
+ el('keyContent').innerHTML=lines.map(v=>{
+  const term=v.slice(0,v.indexOf('|'));
+  const detail=v.slice(term.length+1).replaceAll('d꜀','d<sub>c</sub>').replaceAll('θᴿ','θ<sub>R</sub>').replaceAll('Δλmín','Δλ<sub>mín</sub>');
+  return '<p><b>'+term+'</b> '+detail+'</p>'
+ }).join('');
+ help.showModal();help.scrollTop=0
+};
+el('closeKeys').onclick=()=>help.close();
+help.onclick=e=>{if(e.target===help)help.close()};
+
+
 const active=()=>document.body.classList.contains('showtime');
 const plate=el('jumpList');
 plate.innerHTML=pages.map(({title},i)=>`<button><b>${num(i+1)}</b> ${title}</button>`).join('');
 const jumps=all('button',plate);
+function fitText(){
+ if(!active()||!frames.clientHeight)return;
+ const page=pages[current].item;
+ page.style.fontSize='';
+ if(innerWidth<651||innerWidth/innerHeight<1.1||current===0)return;
+ for(const scale of [0.96,0.92,0.88,0.84]){
+  if(frames.scrollHeight<=frames.clientHeight+2)break;
+  page.style.fontSize=scale+'em'
+ }
+}
 function drawSlide(){
  if(!active())return;
  const item=pages[current].item;
  if(item.querySelector('.wave'))buildWave();
  for(const o of labs)if(item.contains(o.canvas))render(o);
  for(const [id,fn] of Object.entries(actions))if(item.contains(el(id))&&id!=='order'&&id!=='parts')fn();
- phaseGraph();disk()
+ phaseGraph();disk();fitText()
 }
 function show(index){
  const n=Math.max(0,Math.min(index,pages.length-1));
@@ -537,6 +788,10 @@ el('full').onclick=async()=>{try{if(document.fullscreenElement)await document.ex
 document.addEventListener('fullscreenchange',()=>{el('full').textContent=document.fullscreenElement?'Salir de pantalla completa':'Pantalla completa'});
 addEventListener('resize',()=>requestAnimationFrame(drawSlide));
 addEventListener('keydown',e=>{
+ if(el('explain').open){
+  if(e.key.toLowerCase()==='c'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();el('explain').close()}
+  return
+ }
  if(e.ctrlKey||e.altKey||e.metaKey||toc.open)return;
  const t=e.target.tagName,k=e.key;
  if(!active()){if(k==='Escape')toggleNotes(false);return}
@@ -545,12 +800,15 @@ addEventListener('keydown',e=>{
  if(['ArrowRight','PageDown',' '].includes(k))show(current+1);
  else if(['ArrowLeft','PageUp'].includes(k))show(current-1);
  else if(k==='Home')show(0);else if(k==='End')show(pages.length-1);
+ else if(k.toLowerCase()==='c')el('conceptKeys').click();
  else if(k.toLowerCase()==='i')el('openList').click();
  else if(k.toLowerCase()==='f')el('full').click();
  else if(k.toLowerCase()==='a')toggleNotes(true);
  else return;
  e.preventDefault()
 });
+host.addEventListener('click',()=>requestAnimationFrame(fitText));
+host.addEventListener('input',()=>requestAnimationFrame(fitText));
 toggleNotes(false)
 })();
 
