@@ -232,6 +232,14 @@ defaults:
       path: "clases.html"
     values:
       sitemap: false
+  - scope:
+      path: "AnalisisMatematicoI.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "Analisis_matematicoII.html"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""
