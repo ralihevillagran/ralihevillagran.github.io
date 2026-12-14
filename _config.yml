@@ -228,6 +228,10 @@ defaults:
       path: "GeometriaEuclidiana14.html"
     values:
       sitemap: false
+  - scope:
+      path: "clases.html"
+    values:
+      sitemap: false
   # _posts
   - scope:
       path: ""

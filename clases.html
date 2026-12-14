@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Clases · Ralihe R. Villagrán</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf6;--card:#fff;--ink:#152f4b;--muted:#50667a;--line:#d3dedd;--accent:#00736c;--soft:#e8f3f0;--mark:#b64423}
+@media(prefers-color-scheme:dark){:root{--bg:#16191d;--card:#20252b;--ink:#e2e7eb;--muted:#a3adb6;--line:#3a424b;--accent:#62cdbf;--soft:#1d3033;--mark:#f0946f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 'Segoe UI',Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:clamp(32px,8vw,80px) 20px}
+h1{font:normal clamp(38px,8vw,54px)/1.1 Georgia,serif;letter-spacing:-.02em;margin:0}
+header p{margin:.5em 0 2em;color:var(--muted)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+a.clase{display:flex;align-items:center;gap:20px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.clase:hover{border-color:var(--accent)}
+a.clase:hover h2{text-decoration:underline}
+a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+svg{flex:0 0 84px;width:84px;height:84px;padding:10px;border-radius:10px;background:var(--soft);fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.m{stroke:var(--mark)}
+h2{font:normal 25px/1.2 Georgia,serif;margin:0 0 4px}
+.clase p{margin:0;color:var(--muted);font-size:16px}
+@media(max-width:480px){a.clase{gap:14px;padding:14px}svg{flex-basis:64px;width:64px;height:64px;padding:8px}h2{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Clases</h1>
+<p>Ralihe R. Villagrán</p>
+</header>
+<ul>
+<!-- Para añadir una clase, copia un bloque <li>…</li> completo y cambia el enlace, el dibujo y los textos. -->
+<li><a class="clase" href="/difraccion">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 12v40M14 12v40"/><path class="m" d="M24 6v20M24 38v20"/><path d="M31 24q8 8 0 16M39 17q15 15 0 30M47 10q22 22 0 44"/></svg>
+<div><h2>Óptica</h2><p>Difracción de la luz</p></div></a></li>
+<li><a class="clase" href="/Estatica">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M5 34h54"/><path class="m" d="M22 34l-9 16h18z"/><path d="M7 18h16v16H7zM49 26h8v8h-8z"/></svg>
+<div><h2>Estática</h2><p>Centro de masa y equilibrio</p></div></a></li>
+<li><a class="clase" href="/GeometriaEuclidiana14">
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 46a26 26 0 0 1 52 0zM32 46L48 25.5"/><path class="m" d="M48 25.5V46"/></svg>
+<div><h2>Geometría Euclidiana · §14</h2><p>Funciones trigonométricas del ángulo</p></div></a></li>
+</ul>
+</main>
+</body>
+</html>
