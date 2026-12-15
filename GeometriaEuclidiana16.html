@@ -1,0 +1,179 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>§16 · Áreas de figuras</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f49;background:#faf9f4;font:clamp(17px,1.63vw,34px)/1.36 'Segoe UI',Arial,sans-serif;--t:#00776e;--r:#b64423}body,dialog{color:#142f49}body{display:flex;flex-direction:column;min-height:100dvh}header,footer,nav,.bar{display:flex;align-items:center;gap:.6em}header,footer{padding:.75em 4vw;border-bottom:1px solid #ccd5d4;font-size:.84em}header strong{letter-spacing:.09em;font-size:.86em}button,select{font:inherit;color:inherit;background:transparent;border:1px solid #bdcbc9;border-radius:.5em;padding:.45em .8em;cursor:pointer}button:hover,button.active{background:#d9efea;border-color:var(--t)}button:disabled{opacity:.4;cursor:default}button.primary{background:#143653;color:white;border-color:#143653}button.primary:hover{background:var(--t)}.push{margin-left:auto}main{width:92%;margin:auto;padding:1.1em 0}small{color:var(--t);font-size:.74em;font-weight:700;letter-spacing:.09em;text-transform:uppercase}h1{font:normal 2.25em/1.12 Georgia,serif;margin:.18em 0 .55em;letter-spacing:-.028em}section{display:grid;grid-template-columns:1.08fr 1fr;gap:4vw;align-items:start}figure{margin:0;background:#edf3f1;border:1px solid #d2e0dc;border-radius:1em;overflow:hidden}svg{width:100%;display:block;max-height:43vh;min-height:230px;touch-action:none}svg text{font:italic 24px Georgia;fill:currentColor;paint-order:stroke;stroke:#edf3f1;stroke-width:5;stroke-linejoin:round}.bar{padding:.7em 1em;justify-content:center;flex-wrap:wrap;font-size:.83em;border-top:1px solid #ceded9}input{accent-color:var(--t);flex:1;min-width:90px;cursor:pointer}output{min-width:3em;font-weight:bold}.bar button{padding:.27em .52em}article{padding:.1em 0}p{margin:0 0 .62em}b{color:var(--t)}i{color:var(--r);font-style:normal;font-weight:bold}.math{font:1.18em/1.45 Georgia,serif;background:#e5f2ed;border-left:.16em solid var(--t);padding:.36em .55em;margin:.44em 0}.step{border-top:1px solid #d1dbd8;padding:.55em 0;animation:show .22s ease-out}.q{font-weight:600;margin:.6em 0;color:#963f26}footer{margin-top:auto;border-top:1px solid #ccd5d4;border-bottom:none}nav{gap:.28em}nav button{padding:0;width:1.55em;height:.43em;background:#d4ddda;border:none}nav button.on{background:var(--t)}dialog{border:0;border-radius:1em;padding:1em;background:#faf9f4;max-width:95vw}dialog::backdrop{background:#122d46aa}dialog button{display:block;text-align:left;width:100%;margin:.2em 0;font-size:.86em;padding:.3em .6em}table{border-collapse:collapse;text-align:center;width:100%;font:1.06em Georgia}td,th{padding:.26em;border-bottom:1px solid #ccd8d5}tr.sel{background:#d2eee4} @keyframes show{from{opacity:.1;transform:translateY(4px)}}@media(max-width:800px){section{grid-template-columns:1fr}nav,header strong,.hint{display:none}h1{font-size:1.75em}footer{position:sticky;bottom:0;background:#faf9f4}svg{max-height:36vh}}@media(min-width:801px) and (max-aspect-ratio:2/1){body{font-size:clamp(16px,min(1.68vw,2.93vh),34px)}} 
+nav button{width:1em;height:.53em}.step{animation:none;padding:.44em 0}.last{animation:show .26s ease-out}#caption{font-weight:600;color:#165458;font-size:.84em;text-align:center;padding:.42em .5em .7em}dialog{max-height:88vh;overflow:auto}svg{cursor:default;max-height:41vh}input{width:5em}body{min-height:100vh}.bar{gap:.45em; padding:.65em}output{min-width:1.6em}h1{font-size:2.08em}main{padding:.8em 0}.math{margin:.29em 0}.q{margin:.45em 0}@media(max-width:800px){svg{min-height:0}header,footer{font-size:.77em}h1{font-size:1.65em}footer{padding:.7em 2vw}}@media(prefers-reduced-motion:reduce){.last{animation:none}}#caption{min-height:2.15em;font-variant-numeric:tabular-nums}svg text{stroke-width:4px}.step{padding:.38em 0}button:focus-visible,input:focus-visible{outline:3px solid #d88230}button.active{font-weight:600}.bar{min-height:3.5em}nav button{height:.75em} .math{font-family:Georgia,'Times New Roman',serif;line-height:1.3}.math sub,.math sup{font-size:.7em}figure{align-self:center}dialog button{font-size:.9em} @media(max-width:800px){footer{z-index:2}button{padding:.5em}.bar{font-size:.92em}} </style>
+<header><strong>GEOMETRÍA EUCLIDIANA</strong><span> · §16</span><button class=push title="Reiniciar esta diapositiva (R)" onclick="go(k)">↺</button><button onclick="document.getElementById('menu').showModal()">☰ Temario</button><button onclick="full()">⛶ Pantalla completa</button></header>
+<main><small id=tag></small><h1 id=title1></h1><section><figure><svg id=pic viewBox="0 0 540 330" role="img" aria-label="Construcción geométrica interactiva"></svg><div id=caption></div><div id=controls class=bar></div></figure><article id=notes aria-live=polite></article></section></main>
+<footer><span id=count></span><nav id=dots></nav><span class=push id=phase></span><button id=prev onclick="move(-1)">← Atrás</button><button id=next class=primary onclick="move(1)"></button></footer>
+<dialog id=menu></dialog>
+<script>
+const $=id=>document.getElementById(id),T='#00776e',R='#b64423',N='#163854',G='#869c9c',rad=Math.PI/180,cos=x=>Math.cos(x*rad),sin=x=>Math.sin(x*rad),fmt=n=>String(+n.toFixed(3)).replace('-','−'),F=x=>'<div class=math>'+x+'</div>',Q=x=>'<div class=q>'+x+'</div>';
+let k=0,s=0,v=0,z='',timer=null,dragId=null;
+const O=[270,164],pt=([x,y],r,a)=>[x+r*cos(a),y-r*sin(a)],mix=(p,q,t=.5)=>p.map((x,i)=>x+(q[i]-x)*t),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]),reg=(n,r=130,start=90,o=O)=>Array.from({length:n},(_,i)=>pt(o,r,start-i*360/n)),len=(P,closed=true)=>P.reduce((t,p,i)=>t+(i||closed?dist(p,P[(i+P.length-1)%P.length]):0),0);
+function shape(P,c=N,fill='none',w=3,closed=true,d=''){z+='<'+(closed?'polygon':'polyline')+' points="'+P.join(' ')+'" stroke="'+c+'" fill="'+fill+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+d+'"/>'}
+function line(a,b,c=N,w=3,d=''){shape([a,b],c,'none',w,false,d)}
+function extend(a,b,c=R){line(mix(a,b,-8),mix(a,b,9),c,2,'7 6')}
+function ring([x,y],r,c=G,w=2,fill='none'){z+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(p,c=N,r=4){ring(p,r,c,0,c)}
+function tx([x,y],t,c=N,size=22,math=true){z+='<text x="'+x+'" y="'+(y+size*.34)+'" text-anchor="middle" style="color:'+c+';font:'+(math?'italic ':'600 ')+size+'px '+(math?'Georgia,serif':'Arial,sans-serif')+'">'+t+'</text>'}
+function label(p,t,dx=0,dy=-19,c=N){dot(p,c);tx([p[0]+dx,p[1]+dy],t,c)}
+function verts(P,names='',o=O){P.forEach((p,i)=>{dot(p);if(names[i])tx(mix(o,p,1+18/dist(o,p)),names[i])})}
+function arc(o,r,a,b,c=R,w=4){shape(Array.from({length:41},(_,i)=>pt(o,r,a+(b-a)*i/40)),c,'none',w,false)}
+
+const green='#c4e6dd',orange='#f6d6bf',blue='#d4e4f1',gold='#eab659',PI=Math.PI,dec=(x,d=3)=>String(+x.toFixed(d)),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),curve=(o,r,a,b,n=96)=>seq(n+1,i=>pt(o,r,a+(b-a)*i/n)),box=(x,y,w,h,c=N,f='none',l=2)=>shape([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],c,f,l),dash=(a,b,c=G)=>line(a,b,c,2,'6 5'),note=(x,y,t,c=N,f=19)=>tx([x,y],t,c,f,false),mark=(p,c=T)=>ring(p,8,c,3,'white'),plus=(p,x,y)=>[p[0]+x,p[1]+y];
+function grid(x,y,m,n,d,c='white'){for(let i=1;i<m;i++)line([x+i*d,y],[x+i*d,y+n*d],c,1);for(let i=1;i<n;i++)line([x,y+i*d],[x+m*d,y+i*d],c,1)}
+function fan(p,o,c=G){p.forEach(a=>line(a,o,c,1.6))}
+function entry(tag,title,initial,opts,...content){return [tag,title,initial,...content,opts]}
+const E=entry,sw=(...names)=>['',0,names.length-1,1,names.map((x,i)=>[i,x])],mesh=['Divisiones N',1,20,1,[[1,'1'],[5,'5'],[20,'20']],350];
+const pages=[
+E('§16 · Áreas de figuras','¿Cómo se mide una superficie?',0,sw('Unidad','Dividir','Reordenar'),
+'Dos parcelas reciben la misma cantidad de semilla por metro cuadrado. La primera necesita 3 kg y la segunda 12 kg.'+Q('Si la primera parcela es la unidad, ¿qué área tiene la segunda?'),
+'La razón es 12/3 = 4. Tomaremos como unidad el área de un cuadrado de lado 1.',
+'El área S asigna un valor positivo a cada figura simple no degenerada. Figuras congruentes tienen áreas iguales.',
+'Si las piezas no se superponen en su interior, sus áreas se suman. Esto permite cortar y reordenar sin cambiar el área.'),
+E('Definición · Figuras simples','Medir a partir de triángulos',0,sw('Contorno','Partición I','Partición II'),
+'Una figura es <b>simple</b> en el sentido de Pogorélov si puede descomponerse en un número finito de triángulos con interiores disjuntos.',
+'En esta región en forma de L, podemos dividir a lo largo de una horizontal o de una vertical y triangular cada rectángulo.',
+'La aditividad exige que ambas sumas coincidan.'+Q('Si empezamos por una fórmula para el triángulo, ¿cómo probamos que la suma es independiente de los cortes?'),
+'Primero deduciremos qué valores debe tener el área. Después comprobaremos que el cálculo por triángulos es consistente.'),
+E('Rectángulo · Unidad de medida','¿Cuánto vale una casilla?',5,['Divisiones N',1,12,1,[[2,'2'],[5,'5'],[10,'10']],420],
+'Dividimos cada lado del cuadrado unidad en N partes iguales. Cada casilla tiene lado q = 1/N.'+Q('¿Podemos calcular su área sin usar aún la fórmula del rectángulo?'),
+'Hay N filas de N casillas congruentes. Si cada casilla tiene área u, la aditividad da N²u = 1.',
+F('u = 1/N² = q²')+'Un rectángulo formado por m columnas y n filas de casillas tiene área mnq².',
+'Esto resuelve el caso de lados múltiplos de q. ¿Qué hacemos si una longitud es irracional?'),
+E('Rectángulo · Aproximación','Dos rectángulos encierran el área',2,mesh,
+'Sean a y b los lados. Para q = 1/N, tomamos m = ⌊a/q⌋ y n = ⌊b/q⌋. El símbolo ⌊x⌋ indica el mayor entero que no excede a x.',
+'El rectángulo verde está contenido en el original. Añadiendo una fila y una columna obtenemos el rectángulo exterior.'+F('mnq² ≤ S ≤ (m + 1)(n + 1)q²'),
+'Además, mq ≤ a < (m + 1)q y nq ≤ b < (n + 1)q. Al multiplicar, el producto ab queda entre las mismas cotas.',
+Q('¿Por qué es importante que S y ab queden en el mismo intervalo para todo N?')),
+E('Rectángulo · Demostración','De una estimación a una igualdad',3,mesh,
+'El área S y el producto ab están en el mismo intervalo. Su diferencia absoluta no supera la distancia entre los extremos.',
+F('|S − ab| ≤ (m + n + 1)q²')+'Como mq ≤ a y nq ≤ b, podemos eliminar los enteros m y n.',
+F('|S − ab| ≤ (a + b)/N + 1/N²')+'El lado derecho se hace arbitrariamente pequeño al aumentar N.',
+'Si la diferencia fija fuera positiva, podríamos elegir una cota todavía menor. Eso es imposible.'+F('S = ab')),
+E('Paralelogramo · Traslación','¿Importa la inclinación?',0,['Desplazamiento',0,100,1,[[0,'Inicio'],[100,'Encajar']],23],
+'ABCD tiene base AB = b y altura h. E y F son las proyecciones de A y B sobre la recta DC.'+Q('¿Qué pieza falta para formar el rectángulo ABFE?'),
+'El triángulo BCF se traslada una distancia b hacia la izquierda y coincide con ADE. Los dos tienen la misma área.',
+'En general, el trapecio ABCE se obtiene sumando ADE al paralelogramo o BCF al rectángulo. Restar áreas iguales da el mismo resultado.',
+F('S = bh')+'La altura es la distancia perpendicular entre las rectas paralelas que contienen las bases.'),
+E('Triángulo · Una segunda copia','¿De dónde sale el factor ½?',296,['Posición de C',230,505,1,[[455,'Exterior'],[260,'Centro']],20],
+'Fijamos la base AB y movemos C sobre una paralela. La altura h llega a la recta AB, aunque su pie quede fuera del segmento.',
+'Una media vuelta alrededor del punto medio de AC lleva B a D. Los triángulos ABC y CDA son congruentes.',
+'Juntos forman un paralelogramo de base b y altura h.'+F('2S(ABC) = bh   ⟹   S(ABC) = bh/2'),
+'Si C se desliza, la base y la altura permanecen fijas. Todos estos triángulos tienen la misma área.'),
+E('Trapecio · Bases paralelas','Dos bases y una misma altura',5,['Base superior',2,9,1,[[3,'3'],[7,'7']],500],
+'En el trapecio ABCD, las bases AB y DC miden a y b. La distancia entre sus rectas es h.'+Q('¿Qué ocurre si trazamos AC?'),
+'El triángulo ABC tiene base a y altura h. Para ACD usamos la base b y la altura desde A, que también mide h.',
+F('S = ah/2 + bh/2 = (a + b)h/2'),
+'En el dibujo, a = 10 y h = 4. Si b = 5, se obtiene S = 30. ¿Cuánto aumenta S al añadir una unidad a b?','Aumenta h/2 = 2 unidades cuadradas.'),
+E('Ejercicio 5 · Conexión con §14','¿Qué pasa si el ángulo es obtuso?',55,['Ángulo A',25,155,1,[[45,'45°'],[90,'90°'],[135,'135°']],35],
+'Fijamos AB = 5 y AC = 3. Sea H la proyección de C sobre la recta AB. Buscamos la altura CH.',
+'Si A es agudo, CH = AC sen A. Si A es obtuso, usamos el ángulo suplementario.'+F('sen(180° − A) = sen A'),
+'Para A = 90°, CH = AC. En los tres casos obtenemos'+F('S = ½ AB · AC · sen A'),
+'Como sen A ≤ 1, el máximo es 15/2 y se alcanza en 90°. Dos ángulos suplementarios dan áreas iguales.'),
+E('Consistencia · Elección de la base','Tres productos, un mismo resultado',0,sw('Base AB','Base AC','Base BC'),
+'En un mismo triángulo, las tres alturas pueden ser distintas. ¿Por qué las tres elecciones de base producen el mismo número?',
+'Las alturas desde C y B son AC sen A y AB sen A, respectivamente. Esta identidad también vale para un ángulo obtuso.',
+F('AB · h<sub>C</sub> = AB · AC · sen A = AC · h<sub>B</sub>'),
+'Repitiendo el argumento en otro vértice incluimos la base restante. Por tanto, la fórmula base por altura entre dos es intrínseca al triángulo.'),
+E('Particiones · Primer caso','Una altura para muchas bases',3,['Partes',2,9,1,[[2,'2'],[5,'5']],470],
+'Dividimos AB en segmentos de longitudes b₁, …, bₙ. Unimos los puntos de división con C.'+Q('¿Hace falta que los segmentos sean iguales?'),
+'Cada pieza tiene la misma altura h. Sumamos las áreas calculadas por separado.',
+F('Σ Sᵢ = (h/2) Σ bᵢ = (h/2) AB'),
+'Así podemos dividir un triángulo mediante una recta que pasa por un vértice sin alterar el resultado.'),
+E('Particiones · Áreas con signo','Un punto de referencia fuera del triángulo',0,sw('Exterior','Interior','Sobre PQ'),
+'Para un lado dirigido XY, escribimos [AXY] para el área con signo. Es positiva si A queda a la izquierda de XY, negativa a la derecha y cero si hay alineación.',
+'Recorremos P, Q, R en sentido antihorario. Si A está dentro, los tres triángulos llenan PQR. Si A cruza PQ, el triángulo APQ se resta.',
+F('S(PQR) = [APQ] + [AQR] + [ARP]'),
+'En la vista exterior, AR corta PQ en U. Divide APR y AQR por U. Al quitar APU y AUQ queda PQR.', 'En general, el área orientada [AXY] es la mitad del determinante de X − A e Y − A. Al sumar los tres determinantes se cancelan los términos con A, lo que prueba la identidad para cualquier posición.'),
+E('Particiones · Demostración','Los lados interiores se cancelan',0,sw('Triangulación','Lado XY','Frontera'),
+'Dividimos ABC en triángulos y orientamos cada pieza en sentido antihorario. Si hace falta, subdividimos los lados en los vértices intermedios.',
+'Usamos A como referencia común. Un lado interior XY se recorre una vez en cada sentido.'+F('[AXY] + [AYX] = 0'),
+'Sobre AB y AC, el triángulo con vértice A tiene área cero. Solo quedan las contribuciones sobre BC, todas positivas.',
+'Esas piezas tienen altura común desde A y sus bases suman BC. Por tanto, la suma de todas las áreas es S(ABC).'),
+E('Figuras simples · Demostración','Dos triangulaciones, una suma',0,sw('Primera','Segunda','Superponer'),
+'Comparamos dos triangulaciones de una figura simple. ¿Cómo podemos confrontar sus sumas si sus triángulos son distintos?',
+'Superponemos ambas. Cada región común con interior es la intersección de dos triángulos y, por tanto, un polígono convexo.',
+'Marcamos todos los cruces y dividimos esas regiones en triángulos. Resulta una partición más fina que las dos iniciales.',
+'Por el resultado anterior, cada triángulo original vale la suma de sus piezas pequeñas. Ambas sumas son la suma de la misma partición fina.'),
+E('Semejanza · Razón de áreas','Si duplicamos el lado, ¿qué se duplica?',2,['Razón k',0.5,2.5,0.25,[[0.5,'½'],[1,'1'],[2,'2']],400],
+'Una semejanza de razón k > 0 transforma una triangulación de F en una triangulación de F′. ¿Qué sucede con la base y la altura de cada triángulo?',
+'Las dos longitudes se multiplican por k. La perpendicularidad se conserva.'+F('S′ᵢ = (kbᵢ)(khᵢ)/2 = k² Sᵢ'),
+'Al sumar todas las piezas resulta'+F('S(F′)/S(F) = k²'),
+'Si k = 2, el perímetro se duplica y el área se cuadruplica. Si la razón de áreas es 9/4, la razón de longitudes es 3/2.'),
+E('Ejercicio 7 · Hacia el círculo','Un polígono tangente a una circunferencia',5,['Lados',3,14,1,[[4,'4'],[6,'6'],[12,'12']],340],
+'Un polígono convexo circunscribe una circunferencia de centro O y radio r. Su perímetro es L. ¿Hace falta que sea regular?',
+'Unimos O con cada vértice. El radio al punto de tangencia es perpendicular al lado, así que todas las alturas miden r.',
+'Si los lados miden bᵢ, sumamos los triángulos.'+F('S = Σ bᵢr/2 = Lr/2 = pr'),
+'Aquí p = L/2 es el semiperímetro. La prueba solo exige tangencia. ¿Qué fórmula sugiere si los polígonos se acercan a un círculo?')
+];
+const canDrag=()=>[5,6,8].includes(k),pointer=p=>k===5?(409-p.x)/2.7:k===6?p.x:Math.atan2(240-p.y,p.x-204)/rad,display=x=>k===6?dec((x-160)/40,2)+' u':x+(k===8?'°':k===5?'%':'');
+function draw(){
+$('pic').style.cursor=canDrag()?'grab':'default';let cap='',a,b,c,d,e,f,g,h,i,m,n,r,t,u,q,p,w,H,A,B,C,D;z='';
+switch(k){
+case 0:{
+box(46,111,81,81,T,green);note(87,220,'1 u²',T);if(v===0)box(263,70,162,162,N,blue);else{let cells=v===1?[[263,70],[344,70],[263,151],[344,151]]:[[188,151],[269,151],[350,151],[350,70]];cells.forEach(([x,y],i)=>{box(x,y,81,81,N,[blue,green,orange,'#f6e5a0'][i]);tx([x+40,y+40],String(i+1))})}
+note(343,259,s?'4 u²':'¿Cuántas unidades?');cap='Misma densidad de siembra en ambas parcelas';break}
+case 1:{
+p=[[80,52],[230,52],[230,157],[450,157],[450,272],[80,272]];shape(p,N,green);if(v===1){line([80,157],p[2],R);line(p[0],p[2],T);line([80,157],p[4],T)}if(v===2){line(p[2],[230,272],R);line(p[0],[230,272],T);line(p[2],p[4],T)}verts(p);cap=v?'Cuatro triángulos con interiores disjuntos':'Una figura simple puede ser cóncava';break}
+case 2:{
+d=236/v;box(152,40,236,236,T,green);grid(152,40,v,v,d);box(152,40,d,d,R,orange);tx([152+d/2,21],'q',R);tx([270,298],'1');cap=v+' × '+v+' = '+v*v+' casillas'+(s>1?'   ·   Área de cada una = 1/'+v*v:'');break}
+case 3:case 4:{
+a=Math.sqrt(7);b=Math.sqrt(2);m=Math.floor(a*v);n=Math.floor(b*v);q=110/v;let x=92,y=263;
+box(x,y-(n+1)*q,(m+1)*q,(n+1)*q,R,orange);box(x,y-n*q,m*q,n*q,T,green);grid(x,y-(n+1)*q,m+1,n+1,q);box(x,y-110*b,110*a,110*b,N,'none',3.5);tx([x+55*a,y+23],'a = √7');tx([48,y-55*b],'b = √2');let low=m*n/v**2,high=(m+1)*(n+1)/v**2;
+note(270,311,'m = '+m+'     n = '+n+'     q = 1/'+v,T,17);cap=k===3?'Cotas aproximadas    ·    '+dec(low,4)+'    y    '+dec(high,4):'Ancho del intervalo ≈ '+dec(high-low,5)+'    ·    ab ≈ '+dec(a*b,5);break}
+case 5:{
+A=[85,253];B=[355,253];C=[463,72];D=[193,72];e=[85,72];f=[355,72];
+shape([A,B,C,D],G,'none',2,true,'6 4');shape([A,B,f,D],T,green);dash(A,e);dash(e,D);dash(f,B);
+let off=-2.7*v;shape([B,C,f].map(x=>plus(x,off,0)),R,orange);[A,B,C,D,e,f].forEach((x,i)=>label(x,'ABCDEF'[i],0,i<2?21:-20));tx([58,160],'h',T);tx([220,277],'b');mark([409+off,132],R);cap=v===100?'Rectángulo de base b y altura h':'Traslada la pieza naranja hacia la izquierda';break}
+case 6:{
+A=[160,254];B=[360,254];C=[v,70];D=[v-200,70];dash([25,70],[519,70]);dash([25,254],[519,254]);if(s)shape([A,C,D],R,orange);shape([A,B,C],T,green);dash(C,[v,254],N);tx([v+14,157],'h');label(A,'A',0,21);label(B,'B',0,21);if(s)label(D,'D');mark(C);tx(plus(C,0,-23),'C');tx([260,279],'b');cap='b = 5    ·    h = 4.6'+(s>=2?'    ·    S = 11.5':'');break}
+case 7:{
+A=[70,245];B=[470,245];C=[270+20*v,85];D=[270-20*v,85];shape([A,B,C,D],N,green);if(s){shape([A,D,C],R,orange);line(A,C,N)}verts([A,B,C,D],'ABCD');dash(C,[C[0],245]);tx([C[0]-16,170],'h');tx([270,269],'a = 10');tx([270,63],'b = '+v);cap='Altura 4'+(s>=2?'   ·   Área = '+2*(v+10):'');break}
+case 8:{
+A=[204,240];B=[474,240];C=pt(A,162,v);H=[C[0],240];dash([32,240],B);shape([A,B,C],N,green);dash(C,H,R);arc(A,33,0,v,R);label(A,'A',-10,23);label(B,'B',0,23);mark(C);tx(plus(C,0,-22),'C');if(Math.abs(v-90)>10)tx(plus(H,0,22),'H',R);else if(v===90)tx([228,263],'= H',R);tx(plus(mix(C,H),15,0),'h',R);cap='h ≈ '+dec(3*sin(v))+(s>=2?'    ·    S ≈ '+dec(7.5*sin(v)):'');break}
+case 9:{
+p=[[68,260],[468,260],[210,46]];shape(p,N,green);verts(p,'ABC');a=p[[0,0,1][v]];b=p[[1,2,2][v]];c=p[[2,1,0][v]];t=((c[0]-a[0])*(b[0]-a[0])+(c[1]-a[1])*(b[1]-a[1]))/dist(a,b)**2;h=mix(a,b,t);line(a,b,T,5);line(c,h,R,3,'6 5');dot(h,R);cap='Base ≈ '+dec(dist(a,b)/40)+'    ·    Altura ≈ '+dec(dist(c,h)/40)+'    ·    Área = 26.75';break}
+case 10:{
+a=[62,254];b=[478,254];c=[225,48];p=seq(v+1,i=>mix(a,b,(i/v)**1.32));for(i=0;i<v;i++)shape([p[i],p[i+1],c],N,[green,orange,blue][i%3],2);
+dash(c,[225,254],R);label(a,'A',0,21);label(b,'B',0,21);label(c,'C');tx([240,140],'h',R);cap=v+' triángulos con bases desiguales';break}
+case 11:{
+p=[123,211];q=[409,211];r=[265,38];A=[[254,291],[254,153],[254,211]][v];shape([p,q,r],N,green);
+if(s){shape([A,q,r],T,green,2);shape([A,r,p],T,blue,2);shape([A,p,q],v===0?R:T,v===0?orange:green);if(v!==2)tx([261,v?190:242],v?'+':'−',v?T:R,29);tx([206,156],'+',T,28);tx([322,156],'+',T,28)}
+if(s>=3&&v===0){let U=mix(A,r,(A[1]-211)/(A[1]-38));line(p,q,R,2);label(U,'U',-14,-15)}label(p,'P',-18,5);label(q,'Q',18,5);label(r,'R');label(A,'A',0,v===0?21:-17);cap=['A y R en lados opuestos de PQ','Los tres sumandos son positivos','A, P y Q están alineados'][v];break}
+case 12:{
+A=[214,40];B=[46,267];C=[485,267];let X=[237,180],Y=[325,267];p=[A,B,[157,267],Y,C];p.forEach((a,i)=>shape([a,p[(i+1)%5],X],N,[green,blue,orange,green,blue][i],2));if(v===1){shape([A,X,Y],R,'none',3,true,'6 4');line(X,Y,R,5);label(X,'X',-14,-16);label(Y,'Y',0,20)}
+if(v===2){line(B,C,T,6);line(A,Y,T,2);line(A,p[2],T,2)}verts([A,B,C],'ABC');cap=['Cinco triángulos','XY se recorre en sentidos opuestos','Solo contribuyen los segmentos de BC'][v];break}
+case 13:{
+p=[[70,258],[440,258],[395,59],[163,92]];shape(p,N,blue);verts(p,'ABCD');if(v!==1)line(p[0],p[2],T,4);if(v!==0)line(p[1],p[3],R,4);cap=['Diagonal AC','Diagonal BD','Cuatro piezas comunes a las dos particiones'][v];break}
+case 14:{
+for(let [x,y,t,col,fill] of [[109,165,1,N,blue],[351,165,v,T,green]]){p=[[-57,40],[45,40],[57,-13],[0,-48],[-49,-21]].map(([a,b])=>[x+t*a,y+t*b]);shape(p,col,fill);line(p[0],p[2],col,1.5);line(p[0],p[3],col,1.5)}tx([109,252],'F');tx([351,294],'F′',T);cap='Razón de longitudes = '+v+(s>=2?'    ·    Razón de áreas = '+v*v:'');break}
+case 15:{
+p=reg(v,138,90+180/v);r=138*cos(180/v);shape(p,N,green);ring(O,r,T,3,'#edf3f1');if(s)fan(p,O,N);line(O,[270,164-r],R,3);dot([270,164-r],R);tx([284,164-r/2],'r',R);label(O,'O',-16,13);cap='Ejemplo regular    ·    '+v+' lados tangentes';break}
+}
+$('pic').innerHTML=z;$('caption').textContent=cap}
+
+function sync(){const states={0:[0,0,1,2],1:[0,1,2,2],5:[0,40,100,100],9:[0,1,1,2],11:[0,1,0,0,0],12:[0,1,2,2],13:[0,2,2,2]};if(states[k])v=states[k][s]}
+const configs=pages.map(p=>p.pop())
+function haltMotion(){clearInterval(timer);timer=null;if($('play'))$('play').textContent='▶ Animar'}
+function playAnim(){if(timer){haltMotion();return}let [name,l,u,step,keys,speed]=configs[k];if(v>=u)v=l;let delta=(u-l)>60?Math.ceil((u-l)/120)*step:step;update();$('play').textContent='Ⅱ Pausa';timer=setInterval(()=>{v=Math.min(u,v+delta);update();if(v>=u)haltMotion()},speed)}
+function change(x){haltMotion();v=x;update()}
+function controls(){let o=configs[k],html='';if(o){let [name,l,u,step,keys,speed]=o;if(name)html='<label for="range">'+name+'</label><input type="range" min="'+l+'" max="'+u+'" step="'+step+'" id="range" oninput="change(+this.value)"><output for="range" id="value"></output>';html+=keys.map(x=>'<button data-v="'+x[0]+'" onclick="change('+x[0]+')">'+x[1]+'</button>').join('');if(speed)html+='<button id=play onclick="playAnim()">▶ Animar</button>'}
+$('controls').innerHTML=html;$('controls').style.display=html?'flex':'none'}
+function update(){draw();if($('range')){$('range').value=v;$('value').textContent=display(v)}document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('active',+b.dataset.v===v))}
+function fit(){document.body.style.fontSize='';if(innerWidth>800){let f=parseFloat(getComputedStyle(document.body).fontSize);while(document.body.scrollHeight>innerHeight+1&&f>15){document.body.style.fontSize=(f-=.5)+'px'}}}
+window.addEventListener('resize',fit)
+function render(){
+let p=pages[k],m=p.length-4;
+$('notes').innerHTML=p[3]+p.slice(4,4+s).map((t,i)=>'<div class="step '+(i===s-1?'last':'')+'">'+t+'</div>').join('');
+$('title1').textContent=p[1];$('tag').textContent=p[0];$('count').textContent=(k+1)+' / '+pages.length;$('phase').textContent='Paso '+(s+1)+' / '+(m+1);$('next').textContent=s<m?'Revelar →':k===pages.length-1?'Reiniciar':'Siguiente →';$('prev').disabled=!k&&!s;$('dots').innerHTML=pages.map((x,i)=>'<button aria-label="'+x[1]+'" title="'+x[1]+'" onclick="go('+i+')" class="'+(i<=k?'on':'')+'"></button>').join('');controls();update();fit()
+}
+function go(i,end=false){haltMotion();k=i;s=end?pages[k].length-4:0;v=pages[k][2];sync();$('menu').close();render();scrollTo(0,0)}
+function move(d){haltMotion();if(d===1&&s===pages[k].length-4)return go((k+1)%pages.length);if(d<0&&!s)return k&&go(k-1,true);s+=d;sync();render()}
+$('menu').innerHTML='<small>Pogorélov · §16 · Áreas de figuras</small>'+pages.map((p,i)=>'<button onclick="go('+i+')">'+(i+1)+' · '+p[1]+'</button>').join('')+'<button onclick="document.getElementById(\'menu\').close()">Cerrar</button>';
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('Usa F11 para activar la pantalla completa.')}}
+document.addEventListener('keydown',e=>{if($('menu').open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.tagName==='INPUT'&&e.key.includes('Arrow'))return;if(['ArrowRight','PageDown',' ','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();move(['ArrowLeft','PageUp'].includes(e.key)?-1:1)}if(e.key.toLowerCase()==='r')go(k);if(e.key==='Home')go(0);if(e.key==='End')go(pages.length-1,true);if(e.key.toLowerCase()==='f')full();if(e.key.toLowerCase()==='m')$('menu').showModal()});
+
+function drag(e){if(dragId!==e.pointerId||!canDrag())return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('pic').getScreenCTM().inverse());let o=configs[k];change(Math.min(o[2],Math.max(o[1],Math.round(pointer(p)))))}
+$('pic').onpointerdown=e=>{if(canDrag()){dragId=e.pointerId;$('pic').setPointerCapture(e.pointerId);drag(e)}};$('pic').onpointermove=drag;$('pic').onlostpointercapture=()=>dragId=null;go(0)
+</script></html>
