@@ -1,14 +1,54 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estática · Centro de masa y equilibrio</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Estática · Centro de masa y equilibrio</title>
 <style>
-*{box-sizing:border-box}body{margin:0;--ink:#152f4b;--t:#006e6b;--p:#693dad;--r:#b53838;color:var(--ink);background:#fdfcf8;font:clamp(18px,min(1.85vw,3.2vh),38px)/1.38 Arial,sans-serif}
-header,footer,nav,.row{display:flex;align-items:center;gap:.7em}header,footer{padding:0 4vw;height:10vh;min-height:58px;font-size:.75em;justify-content:space-between}header{border-bottom:1px solid #cad7d8}strong{font-size:1.25em;display:flex;align-items:center;gap:.45em}button{color:inherit;font:inherit;font-weight:600;background:none;border:1px solid transparent;padding:.58em .84em;border-radius:.55em;cursor:pointer;white-space:nowrap}button:hover,.tab{background:#d9efeb;color:var(--t)}button:disabled{opacity:.35;cursor:default}button:focus-visible{outline:3px solid #9867d4}#next{background:var(--t);color:white;min-width:9em}#next:hover{background:#004c4b}.outline{border-color:#becfd1}main{display:grid;grid-template-columns:43% 54%;gap:3%;padding:2vh 4vw;min-height:79vh;align-items:center}
-h1,h2{font-family:Georgia,serif;letter-spacing:-.04em;line-height:1.04;font-size:2.32em;margin:.35em 0}h2{font-size:1.6em}.tag{font:bold .64em Arial;letter-spacing:.14em;text-transform:uppercase;color:var(--t)}p{margin:.65em 0}article{align-self:center}.step{border-left:3px solid #8abeb9;padding-left:.65em;margin:.6em 0;font-size:.94em}.step:last-child{border-color:var(--p)}.eq{font:1.15em Georgia;color:#204e88}.step:last-child .eq,b{color:var(--p)}sub,sup{font-size:.67em}.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.15}.frac span:first-child{border-bottom:1.5px solid;padding:0 .2em .09em}.frac span+span{padding-top:.08em}figure{margin:0;background:radial-gradient(#cddfdf .8px,transparent 1px) 0 0/19px 19px,#f1f7f6;border:1px solid #d2e2df;border-radius:1em;overflow:hidden}svg{display:block;width:100%}figure svg{max-height:56vh}text{font:23px Arial;fill:var(--ink)}.controls{background:#fff;padding:.75em 1em;font-size:.85em;border-top:1px solid #d2e2df}input{accent-color:var(--t);width:100%;cursor:pointer;height:1.4em;margin:.4em 0 0}.row{justify-content:space-between}output{color:var(--t);font-weight:bold}.controls button{font-size:.9em;padding:.22em .5em;color:var(--t);border-color:#c0d6d4}footer{height:11vh;border-top:1px solid #cad7d8}#dots{display:flex;flex:1;gap:5px;max-width:34vw}#dots button{padding:.6em 0;flex:1}#dots span{display:block;background:#d5dfdf;height:6px;border-radius:8px}.done span{background:var(--t)!important}.now span{background:var(--p)!important}dialog{color:inherit;width:min(920px,95vw);padding:1.2em;border:0;border-radius:1em}dialog::backdrop{background:#102c43aa}#list{display:grid;grid-template-columns:1fr 1fr;gap:1em}#list button{display:block;white-space:normal;text-align:left;font-size:.76em;width:100%}small{font-size:.78em;color:#486273}#count{min-width:4em}#full{font-size:1.45em;padding:.23em .4em}#note{color:var(--r);font-size:.78em}
-@media(max-aspect-ratio:11/10),(max-width:760px){main{display:block;padding:1em 5vw}header,footer{height:auto;padding:10px 3vw;font-size:14px;gap:3px}nav{gap:2px}strong{font-size:0}strong svg{width:32px}button{padding:.5em}h1{font-size:1.85em}figure{margin-top:1em}#dots,#hint{display:none}#list{grid-template-columns:1fr}footer{position:sticky;bottom:0;background:#fdfcf8}#next{min-width:0}#count{min-width:0}.controls{font-size:.93em}}
-</style>
-<header><strong><svg viewBox="0 0 40 36" style="width:36px"><path d="M20 15L31 33H9Z" fill="#008680"/><path d="M2 15L38 8" stroke="#173756" stroke-width="4"/><circle cx="9" cy="7" r="6" fill="#7146ab"/></svg>Estática</strong><nav><button id="one">Sesión 1</button><button id="two">Sesión 2</button></nav><nav><button id="menu" class="outline">☰  Índice</button><button id="full" title="Pantalla completa (F)" aria-label="Pantalla completa">⛶</button></nav></header>
-<main><article id="copy" aria-live="polite"></article><figure><div id="draw"></div><div id="control"></div></figure></main>
-<footer><nav><span id="count"></span><div id="dots"></div></nav><small id="hint">←  →  Pasos　 F  Pantalla completa</small><nav><button id="back" class="outline">← Atrás</button><button id="next"></button></nav></footer>
-<dialog id="index"><div class="row"><h2>Índice de clase</h2><button onclick="this.closest('dialog').close()">Cerrar ×</button></div><div id="list"></div></dialog>
+*{box-sizing:border-box}
+:root{--ink:#112f49;--teal:#006d68;--blue:#155583;--purple:#6938a5;--red:#ad3239;--line:#c7d9da;--tint:#e5f4f0}
+body{margin:0;color:var(--ink);background:#fcfcf9;font:clamp(16px,min(1.75vw,3.05vh),42px)/1.36 "Segoe UI",Arial,sans-serif}
+header,footer,nav,.row,.cap,.actions,.steps{display:flex;align-items:center;gap:.6em}header,footer,.row,.cap{justify-content:space-between}
+header,footer{padding:0 3.7vw;font-size:.79em;min-height:54px;height:9vh;background:white}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line)}
+.logo{display:flex;align-items:center;font:bold 1.35em Georgia;gap:.43em}.logo svg{width:1.55em}
+button,select{font:inherit;font-weight:600;color:inherit;background:transparent;border:1px solid transparent;padding:.47em .75em;border-radius:.48em;cursor:pointer}
+button:hover,.active{background:var(--tint);color:var(--teal)}button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #aa77cc}
+.out,select{border-color:var(--line);background:white}#next{background:var(--teal);color:white;min-width:9.4em}#next:hover{background:#004c48}
+#screen{font-size:1.4em;padding:.15em .4em}
+main{min-height:82vh;padding:1.8vh 3.7vw;display:grid;grid-template-columns:45% 52%;gap:3%;align-items:center}
+article,figure{min-width:0}
+h1,h2{font:700 2.12em/1.04 Georgia,serif;letter-spacing:-.037em;margin:.29em 0 .37em}
+h2{font-size:1.5em} .tag{color:var(--teal);font-weight:700;font-size:.68em;letter-spacing:.12em;text-transform:uppercase}
+b{color:var(--purple)}p{margin:.48em 0}
+.math,.eq{font:1.17em/1.28 "Cambria Math",Georgia,serif;color:var(--blue);font-variant-numeric:tabular-nums}
+.math{border-left:.15em solid var(--teal);padding:.43em .58em;background:#edf5f6;margin:.5em 0}
+.eq{margin:.2em 0;color:var(--purple)}
+sub,sup{font-size:.68em}.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.12;margin:0 .07em}.frac span:first-child{border-bottom:1.5px solid;padding:0 .17em .09em}.frac span+span{padding-top:.07em}
+.ask{font-weight:600;color:var(--teal);margin:.55em 0}
+.solution{border-top:1px solid var(--line);padding-top:.35em;font-size:.95em;margin-top:.35em}
+figure{margin:0;border:1px solid var(--line);border-radius:.9em;overflow:hidden;background:white}
+.cap{padding:.65em 1em;font-weight:650;font-size:.77em;min-height:3.1em;border-bottom:1px solid var(--line);color:var(--blue)}.cap button{font-size:.92em;padding:.26em .45em}
+#art{background:radial-gradient(#d6e4e5 .8px,transparent 1px) 0 0/17px 17px,#f3f8f7;user-select:none;-webkit-user-select:none}
+#art.drag{touch-action:none;cursor:crosshair}#art [data-handle]{cursor:grab}
+#art svg{display:block;width:100%;height:auto;max-height:48vh}
+text{font-family:Arial,sans-serif}
+#art.drag svg{touch-action:none}#read{background:#e6f1f1;padding:.58em .8em;text-align:center;font-weight:600;color:#164a60;font-size:.85em}
+#ctrl{font-size:.81em}#ctrl:not(:empty){padding:.54em .9em .68em;border-top:1px solid var(--line)}
+#ctrl button{padding:.35em .53em}#ctrl .actions{flex-wrap:wrap;gap:.38em;justify-content:center;margin:.15em 0 .35em}
+.range{display:grid;grid-template-columns:auto 1fr 5.1em;align-items:center;gap:.62em;padding:.16em 0}input[type=range]{width:100%;accent-color:var(--teal);min-width:35px;height:1.42em;cursor:pointer;margin:0}
+output{color:var(--teal);font-weight:bold;text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:.91em;text-align:center;font-variant-numeric:tabular-nums}td,th{padding:.14em .15em;border-bottom:1px solid var(--line)}th{color:var(--teal)}
+.steps{gap:.33em;color:var(--blue)}.steps span{width:.6em;height:.6em;border-radius:50%;background:#d6e2e6}.steps .lit{background:var(--purple)}
+#track{height:4px;background:#e3edec;position:fixed;bottom:0;width:100%}#progress{height:100%;background:var(--teal)}
+dialog{color:inherit;border:0;border-radius:1em;padding:1em 1.3em;max-height:92vh;width:min(94vw,1100px)}
+dialog::backdrop{background:#092739aa}#list{display:grid;grid-template-columns:1fr 1fr;gap:1em}#list button{display:block;width:100%;text-align:left;font-size:.77em;padding:.36em}small{color:#476174}
+@media(max-aspect-ratio:11/10),(max-width:780px){main{display:block;min-height:0;padding:1em 4vw}figure{margin-top:1em}body{font-size:18px}header,footer{font-size:14px;height:auto;padding:.55em 2vw;gap:.15em}footer{position:sticky;bottom:0}button{padding:.5em}nav{gap:.16em}.logo span,.steps,#keys,#all{display:none}#list{grid-template-columns:1fr}h1{font-size:1.76em}#next{min-width:0}.math,.eq{font-size:1.08em}.range{gap:.3em}#art svg{max-height:48vh}}
+</style></head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 44 40"><path d="M21 17L34 37H8Z" fill="#00827c"/><path d="M1 17L43 9" stroke="#153857" stroke-width="4"/><circle cx="9" cy="8" r="6" fill="#784aaa"/></svg><span>Estática</span></div>
+<nav><button id="s1" onclick="go(0)">Sesión 1</button><button id="s2" onclick="go(cut)">Sesión 2</button></nav>
+<nav><button class="out" onclick="menu()">☰  Índice</button><button id="screen" title="Pantalla completa (F)" onclick="full()">⛶</button></nav></header>
+<main><article id="copy"></article><figure id="fig"><div class="cap"><span id="caption"></span><button id="restore" class="out" onclick="restore()">↺ Reiniciar</button></div><div id="art"></div><div id="read"></div><div id="ctrl"></div></figure></main>
+<footer><nav><button id="count" onclick="menu()"></button><div class="steps" id="steps"></div></nav><small id="keys">← → Pasos　·　 I Índice　·　 F Pantalla completa</small><nav><button id="all" onclick="toggleAll()"></button><button id="prev" class="out" onclick="back()">← Atrás</button><button id="next" onclick="next()"></button></nav></footer>
+<div id="track"><div id="progress"></div></div>
+<dialog id="index"><div class="row"><h2>Centro de masa y equilibrio</h2><button onclick="$('index').close()">Cerrar ×</button></div><div id="list"></div><p><small>Usa las flechas para avanzar o retroceder. Con R reinicias el ejemplo y con S muestras u ocultas el desarrollo.</small></p></dialog>
 <script>
 const $=id=>document.getElementById(id),T='#007973',P='#693dad',R='#bb363b',N='#152f4b',B='#24588e',F=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>',eq=s=>'<div class="eq">'+s+'</div>';
 let i=0,k=0,v=0;
@@ -21,134 +61,364 @@ dim=(x,a,y,s)=>line(x,y,a,y,T)+line(x,y-7,x,y+7,T)+line(a,y-7,a,y+7,T)+txt((x+a)
 pin=(x,y)=>'<path d="M'+x+' '+y+'l-32 50h64Z" fill="#168882" stroke="#005e5d" stroke-width="3"/>'+dot(x,y+31,'#e8f7ef',7)+line(x-43,y+51,x+43,y+51,N,4),
 grad='<defs><linearGradient id="gold"><stop stop-color="#b77d24"/><stop offset=".32" stop-color="#ffdc77"/><stop offset=".73" stop-color="#e9b74d"/><stop offset="1" stop-color="#a57529"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffe2ac"/><stop offset="1" stop-color="#e6ad63"/></linearGradient></defs>';
 function ruler(){
-let x=80+5*v,s=rect(41,210,578,53,'#b27739','#704124',7)+rect(41,204,578,51,'url(#wood)','#8f5a23',6);
-for(let j=0;j<=50;j++)s+=line(80+j*10,205,80+j*10,j%5?215:226,'#674728',2)+(j%5?'':txt(80+j*10,247,j/5,'#573919',16));
+let x=80+5*s0.a,s=rect(41,210,578,53,'#b27739','#704124',7)+rect(41,204,578,51,'url(#wood)','#8f5a23',6);
+for(let j=0;j<=50;j++)s+=line(80+j*10,205,80+j*10,j%5?215:226,'#674728',2)+(j%5?'':txt(80+j*10,247,2*j,'#573919',16));
 for(let a of [80,580])for(let j=0;j<(a==80?3:1);j++)s+='<g transform="translate('+a+' '+(193-22*j)+')">'+rect(-34,-13,68,22,'url(#gold)','#996824',6)+'<ellipse cy="-12" rx="34" ry="8" fill="#ffe28c" stroke="#916122" stroke-width="2"/><ellipse cy="-12" rx="24" ry="5" fill="none" stroke="#ce983d"/></g>';
 return txt(80,99,'3 monedas')+txt(580,143,'1 moneda')+s+pin(x,264)+txt(x,351,'Apoyo',T)+(k?arrow(80,265,70,'3 mg')+arrow(580,265,35,'mg')+arrow(330,70,128,'')+txt(330,55,'Peso de la regla',R): '')}
-function bar(){
-let end=i===8,own=i===4||end,a=end?1/6:i===1?v/4:i===4?(k>=2?1/3:.25):k>=2?.25:.39,x=80+a*500;
-let s=rect(55,193,550,18,'#77a9cd',B,4)+(end&&!k?"":pin(x,212))+rect(40,110,80,82,B,N,7)+txt(80,159,end?'4 kg':'6 kg','white');
-if(!end)s+=rect(545,141,70,51,T,N,6)+txt(580,174,'2 kg','white');
-if(own)s+=txt(366,168,end?'Barra de 2 kg':'Barra de 4 kg',B);
-if(i===1||k||i===2)s+=arrow(80,212,74,end?'4g':'6g')+(end?'':arrow(580,212,74,'2g'))+(own?arrow(330,212,74,end?'2g':'4g'):'')+arrow(x,192,-110,'R',T);
-if(i===1||i===2)return s+dim(80,x,348,i===1?v.toFixed(1)+' m':'a')+dim(x,580,348,i===1?(4-v).toFixed(1)+' m':'4 − a');
-return s+dim(80,580,346,end?'3 m':'4 m')+(k?txt(x,290,i===4&&k<2?'1 m':'G',P):'')}
 function general(){
 let s=rect(50,206,560,14,'#92bdd4',B)+pin(300,220)+txt(300,308,'a',T);
 for(let [x,n] of [[90,'₁'],[204,'₂'],[400,'₃'],[550,'ₙ']])s+=arrow(x,99,105,'')+txt(x,81,'m'+n+'g',R)+txt(x,255,'x'+n);
 return s+dim(90,300,343,'a − x₁')+dim(300,550,343,'xₙ − a')}
-function plane(){
-let s='',X=x=>153+x*78,Y=y=>350-y*72;
-for(let j=0;j<=4;j++)s+=line(X(j),Y(0),X(j),Y(4),j?'#b6cfd1':N)+line(X(0),Y(j),X(4),Y(j),j?'#b6cfd1':N)+txt(X(j),380,j)+txt(124,Y(j)+7,j);
-for(let [x,y,n] of [[0,0,'A · 2 kg'],[4,0,'B · 3 kg'],[0,v,'C · 5 kg']])s+=dot(X(x),Y(y),T,8)+txt(X(x)+64,Y(y)-12,n,T);
-if(k>=2||i===6&&k)s+=line(X(1.2),Y(0),X(1.2),Y(v/2),P,2,'6 5')+line(X(0),Y(v/2),X(1.2),Y(v/2),P,2,'6 5')+dot(X(1.2),Y(v/2))+txt(X(1.2)+24,Y(v/2)-10,'G',P);
-return s+txt(535,358,'x (m)')+txt(151,30,'y (m)')}
-function plate(){
-let s='',x=168,y=317,u=43,g=x+2.2*u,h=y-2.2*u,b=x+6*u;
-s+='<path d="M168 317V59H254V231H426V317Z" fill="#c4e7e1" stroke="'+T+'" stroke-width="3"/>';
-if(i===10||i===9&&k)s+=rect(254,231,172,86,'#c4daef',B)+txt(211,131,'I',T)+txt(383,282,'II',B);
-if(i===10&&k>=1)s+=dot(211,188,T)+txt(211,220,'(1, 3)',T,19)+dot(340,274,B)+txt(340,309,'(4, 1)',B,19);
-if(i===11)s+=rect(254,59,172,172,'#fbe4df',R)+txt(316,96,'Recorte',R)+(k?dot(340,145,R)+txt(385,153,'(4, 4)',R,19)+dot(297,188,B)+txt(344,198,'(3, 3)',B,19):'');
-if(i<=11){
-s+=line(x-10,y,b+37,y)+line(x,y+10,x,27)+txt(490,324,'x')+txt(134,32,'y')+txt(529,377,'cm',B);
-for(let j of [0,2,6])s+=txt(x+u*j,y+30,j)+(!j?'':txt(x-25,y-j*u+8,j));
-if(i===9&&k>=2||i===10&&k>=3||i===11&&k>=2)s+=line(168,317,426,59,P,2,'6 5');
-}else{
-s+=txt(140,341,'O')+txt(b+23,340,'B')+arrow(g,h,115,'')+txt(g-5,401,'100 N',R);
-if(i===12)s+=dim(x,g,336,k?'2.2 cm':'d ⟂')+line(x,y,g,h,B,2,'6 5');
-if(i===13&&!k)s+=pin(x,y)+line(b,317,b,55,T,4)+line(395,55,457,55)+txt(482,129,'Cable',T);
-else if(i>=13)s+=arrow(x,y,-139,'Oᵧ',T,-23)+arrow(b,y,-178,'T',T)+line(x,y,x+60,y,T,4)+'<path d="M228 317l-15 -8v16Z" fill="'+T+'"/>'+txt(220,306,'Oₓ',T)+dim(g,b,344,'3.8 cm')+dim(x,g,344,'2.2 cm');
-}
-if(i===10&&k>=3||i===11&&k>=2||i>=12)s+=dot(g,h)+txt(g+32,h-5,'G',P);
-return s}
 function aircraft(){
-let x=170+3.5*v;
-return '<path d="M30 208Q38 183 119 150Q137 142 171 142L379 142L511 156L566 59H610L591 161L635 179Q619 191 507 204L195 223Q35 225 30 208Z" fill="#d6e5ef" stroke="#204e88" stroke-width="3"/><path d="M77 173L125 151H159L151 173Z" fill="#214a68"/><path d="M48 196L523 178L573 80H597L551 189L45 204Z" fill="#0d837f"/><path d="M241 182L344 182L451 245L403 247Z" fill="#a4c6dd" stroke="#24588e" stroke-width="2"/>'+Array.from({length:10},(_,j)=>rect(180+j*23,155,10,13,N,N,3)).join('')+line(25,289,635,289)+[170,520].map((a,j)=>line(a,199,a,272,B,6)+dot(a,272,N,17)+dot(a,272,'white',6)+txt(a,320,j?'B':'A')+arrow(a,288,-180,j?v+' %':100-v+' %',T,j?-24:0)).join('')+dim(170,520,347,'2.50 m')+(k>=2?arrow(x,180,98,'W')+dot(x,180)+txt(x,136,'G',P)+dim(170,x,40,(v*.025).toFixed(2)+' m'):'')}
-const data=[
-['Predicción','¿Dónde ponemos el apoyo?','Una regla se equilibra sobre un lápiz. Pegamos tres monedas a la izquierda y una a la derecha, a la misma distancia del centro. <p>¿Qué lado bajará al soltarla?</p>',ruler,[
-'Con el apoyo al centro, las tres monedas producen una torca mayor. El extremo izquierdo baja.',
-'Mueve el apoyo hacia las tres monedas. Su brazo se acorta y el de la moneda derecha aumenta. ¿Qué papel juega el peso de la regla?']],
-['Exploración','Una barra de 4 metros','La masa de la barra es despreciable. ¿Dónde debe ir el apoyo para que la barra permanezca horizontal?',bar,[
-'El giro antihorario es positivo. La reacción R pasa por el apoyo y su torca es cero.',
-()=>eq('Στ = 6g('+v.toFixed(1)+') − 2g('+(4-v).toFixed(1)+')')+eq('Στ = '+((8*v-8)*9.81).toFixed(2)+' N·m')+(v===1?'¡Equilibrio rotacional!':v>1?'Giro antihorario.':'Giro horario.')]],
-['Torcas','El punto de equilibrio','Sea a la distancia en metros desde la masa de 6 kg hasta el apoyo. ¿Cuánto mide el otro brazo?',bar,[
-eq('6ga − 2g(4 − a) = 0')+'Ambos pesos contienen el mismo factor g.',
-eq('6a = 8 − 2a   ⇒   a = 1 m')+'Los brazos miden 1 m y 3 m.',
-eq('ΣFᵧ = R − 6g − 2g = 0')+eq('R = 8(9.81) = 78.48 N')]],
-['Deducción','De la torca al centro de masa','Cada masa está en una posición xᵢ. Si el apoyo está en a, ¿cómo cambia el signo de la torca al cruzar el apoyo?',general,[
-eq('τᵢ = −mᵢg (xᵢ − a)')+'A la izquierda, xᵢ − a es negativo y la torca es positiva.',
-eq('0 = −g Σ mᵢ (xᵢ − a)')+eq('Σ mᵢ xᵢ = a Σ mᵢ'),
-eq('x<sub>CM</sub> = a = '+F('Σ mᵢ xᵢ','Σ mᵢ'))+'Cada posición cuenta en proporción a su masa.']],
-['Aplicación','Ahora la barra pesa','Conservamos las dos masas. La barra uniforme tiene una masa de 4 kg. ¿El nuevo apoyo quedará antes o después del metro 1?',bar,[
-'Por simetría, el peso de la barra actúa en x = 2 m. Alrededor del apoyo anterior produce un giro horario.',
-eq('x<sub>G</sub> = '+F('6(0) + 4(2) + 2(4)','6 + 4 + 2')+' = ⁴⁄₃ m'),
-'También podemos agrupar los extremos en una sola masa de 8 kg ubicada en el metro 1.'+eq('x<sub>G</sub> = [8(1) + 4(2)] / 12')]],
-['En parejas','El centro en el plano','A está en (0, 0), B en (4, 0) y C en (0, 4) m. ¿Cuántos kg hay en x = 0 y en y = 0? Calculen una coordenada por persona.',plane,[
-eq('x<sub>G</sub> = '+F('2(0) + 3(4) + 5(0)','10')+' = 1.2 m'),
-eq('y<sub>G</sub> = '+F('2(0) + 3(0) + 5(4)','10')+' = 2 m'),
-'La masa de A aporta cero a los numeradores. ¿Por qué siguen contando sus 2 kg en el denominador?']],
-['Exploración','¿Qué cambia si baja C?','Desplacemos C de (0, 4) a (0, 2) m. Antes de moverla, predigan qué coordenada de G se conservará.',plane,[
-()=>eq('x<sub>G</sub> = 12 / 10 = 1.2 m')+eq('y<sub>G</sub> = 5('+v+') / 10 = '+v/2+' m'),
-'C representa la mitad de la masa total. Si baja 2 m, el centro de masa baja 1 m.']],
-['Gravedad','¿Dónde dibujamos el peso?','Queremos sustituir varios pesos por una sola fuerza que produzca la misma torca respecto de O.',()=>k<2?line(80,232,580,232)+dot(80,232,N)+txt(80,269,'O')+arrow(205,88,143,'')+txt(205,74,'m₁g',R)+arrow(484,88,143,'')+txt(484,74,'m₂g',R)+dim(80,205,292,'x₁')+dim(80,484,352,'x₂'):line(330,35,330,369,P,2,'5 5')+arrow(330,132,170,'W',R,24)+dot(330,132)+txt(357,125,'G',P)+dot(93,240,N)+txt(68,247,'O')+dim(93,330,240,'x de G'),[
-eq('W = (Σ mᵢ)g')+eq('−W x<sub>G</sub> = −Σ mᵢ g xᵢ'),
-'El <b>centro de masa</b> depende de cómo se distribuye la materia. El <b>centro de gravedad</b> es el punto donde representamos el peso total.',
-'Con gravedad uniforme, ambos coinciden. Las torcas de los pesos verticales determinan la vertical de G. ¿Determinan también su altura?']],
-['Cierre individual','Una barra de 3 metros','Una barra uniforme de 2 kg lleva una masa de 4 kg en el extremo izquierdo. ¿Dónde colocarían el apoyo? ¿Qué fuerza ejerce?',bar,[
-eq('x<sub>G</sub> = '+F('4(0) + 2(1.5)','4 + 2')+' = 0.50 m'),
-eq('R = 6(9.81) = 58.86 N'),
-'Comprobación desde el apoyo'+eq('4g(0.50) − 2g(1) = 0')]],
-['Predicción','Una placa en forma de L','Recortamos una esquina de 4 × 4 cm de un cuadrado uniforme de 6 × 6 cm. ¿Dónde intentarían equilibrar la placa sobre la punta de un lápiz?',plate,[
-'Podemos dividir la placa en dos rectángulos. ¿Dónde está el centro de cada uno?',
-'La L es simétrica respecto de la diagonal. Su centro debe estar sobre esa recta. ¿Tiene que caer dentro del material?']],
-['Centroide','Dos rectángulos, un centro','La densidad ρ y el espesor t son constantes. Como mᵢ = ρtAᵢ, el factor ρt se cancela en el promedio. Podemos usar áreas.',plate,[
-eq('A₁ = 2(6) = 12 cm²')+eq('A₂ = 4(2) = 8 cm²'),
+let v=s0.share,x=170+3.5*v;
+return '<path d="M30 208Q38 183 119 150Q137 142 171 142L379 142L511 156L566 59H610L591 161L635 179Q619 191 507 204L195 223Q35 225 30 208Z" fill="#d6e5ef" stroke="#204e88" stroke-width="3"/><path d="M77 173L125 151H159L151 173Z" fill="#214a68"/><path d="M48 196L523 178L573 80H597L551 189L45 204Z" fill="#0d837f"/><path d="M241 182L344 182L451 245L403 247Z" fill="#a4c6dd" stroke="#24588e" stroke-width="2"/>'+Array.from({length:10},(_,j)=>rect(180+j*23,155,10,13,N,N,3)).join('')+line(25,289,635,289)+[170,520].map((a,j)=>line(a,199,a,272,B,6)+dot(a,272,N,17)+dot(a,272,'white',6)+txt(a,320,j?'B':'A')+arrow(a,288,-180,j?v+' %':100-v+' %',T,j?-24:0)).join('')+dim(170,520,347,'2.50 m')+(shown()?arrow(x,180,98,'W')+dot(x,180)+txt(x,136,'G',P)+dim(170,x,40,(v*.025).toFixed(2)+' m'):'')}
+let s0,drag=null,deck=[],cut;
+const fmt=(x,d=2)=>+x.toFixed(d)+'',approx=(x,d=2)=>Math.abs(x-Number(fmt(x,d)))<1e-8?' = ':' ≈ ',
+pair=(x,y)=>'('+fmt(x)+', '+fmt(y)+')',clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),
+mark=(x,y,name='G')=>dot(x,y,'white',10)+dot(x,y,P,7)+txt(x+20,y-11,name,P,22),
+handle=(id,svg)=>'<g data-handle="'+id+'">'+svg+'</g>',
+abc='ABC',cs=[T,B,R],shown=()=>s0.show??k>0,
+sum=a=>a.reduce((m,n)=>m+n,0),dsc=()=>deck[i],active=()=>s0.pts[s0.sel],
+row=(label,value)=>'<div class="row">'+label+'<b>'+value+'</b></div>',
+status=t=>Math.abs(t)<1e-7?'En equilibrio':t>0?'Tendencia antihoraria':'Tendencia horaria';
+function beam(){
+let {a,L,l,r,m}=s0;if(s0.symbol&&k)a=1;let x=80+500*a/L;
+let s=rect(58,193,544,18,'#91bdd5',B,4)+rect(40,110,80,82,B,N,7)+txt(80,159,l+' kg','white');
+if(r)s+=rect(545,141,70,51,T,N,6)+txt(580,174,r+' kg','white');
+if(m)s+=txt(330,45,'Barra de '+m+' kg',B);
+s+=arrow(80,212,74,l+'g')+(r?arrow(580,212,62,r+'g'):'')+(m?arrow(330,212,74,m+'g'):'');
+if(!s0.exam||k)s+=handle('a',pin(x,212)+arrow(x,192,-85,'R',T))+dim(80,x,346,s0.symbol&&!k?'a':fmt(a,3)+' m')+dim(x,580,346,s0.symbol&&!k?'4 − a':fmt(L-a,3)+' m');
+else s+=dim(80,580,346,L+' m');
+if(s0.showG)s+=mark(80+500*balance()/L,202);
+return s}
+function balance(){let {L,l,r,m}=s0;return L*(r+m/2)/(l+r+m)}
+function moment(){let {l,r,m,a}=s0;return 9.81*(l+r+m)*(a-balance())}
+function center(){
+let p=s0.pts,M=sum(p.map(a=>a.m)),X=sum(p.map(a=>a.m*a.x)),Y=sum(p.map(a=>a.m*a.y));
+return {M,X,Y,x:X/M,y:Y/M}}
+const X=x=>78+80*x,Y=y=>360-80*y;
+function plane(){
+let {x,y}=center(),p=s0.pts,s='';
+for(let j=0;j<=6;j++)s+=line(X(j),Y(0),X(j),Y(4),j?'#bfced3':N)+txt(X(j),397,j,N,20);
+for(let j=0;j<=4;j++)s+=line(X(0),Y(j),X(6),Y(j),j?'#bfced3':N)+txt(39,Y(j)+6,j,N,20);
+s+=txt(613,369,'x (m)',N,20)+txt(75,17,'y (m)',N,18);
+if(s0.hull)s+='<polygon fill="#0d8f8011" stroke="#5a8a89" stroke-dasharray="7 5" stroke-width="2" points="'+p.map(a=>X(a.x)+','+Y(a.y)).join(' ')+'"/>';
+if(shown())s+=line(X(0),Y(y),X(x),Y(y),P,2,'6 4')+line(X(x),Y(y),X(x),Y(0),P,2,'6 4');
+if(s0.move&&shown())s+=dot(X(1.2),Y(2),'#b7a2d1',7)+line(X(1.2),Y(2),X(x),Y(y),P,3);
+for(let j of [0,1,2].sort((a,b)=>(a===s0.sel)-(b===s0.sel))){
+let a=p[j],u=X(a.x),w=Y(a.y),r=15+Math.sqrt(a.m)*2;
+s+=handle(j,(j===s0.sel&&s0.lab?dot(u,w,N,r+5)+dot(u,w,'white',r+3):'')+dot(u,w,cs[j],r)+txt(u,w+7,abc[j],'white',21))}
+if(shown())s+='<g pointer-events="none">'+(dot(X(x),Y(y),'white',9)+dot(X(x),Y(y),P,6)+txt(X(x)+21,Y(y)-11,'G',P,21))+'</g>';
+return s}
+function liveCalc(){
+let {M,x,y,X,Y}=center();
+return shown()?eq('x<sub>G</sub> = '+fmt(X)+' / '+M+approx(x)+fmt(x)+' m<br>y<sub>G</sub> = '+fmt(Y)+' / '+M+approx(y)+fmt(y)+' m'):'<p>Predice las coordenadas antes de mostrar G.</p>'}
+function massTable(){let c=center();
+return '<table><tr><th>Partícula</th><th>kg</th><th>(x, y) m</th><th>mᵢxᵢ</th><th>mᵢyᵢ</th></tr>'+s0.pts.map((a,j)=>'<tr><td style="color:'+cs[j]+'"><strong>'+abc[j]+'</strong></td><td>'+a.m+'</td><td>'+pair(a.x,a.y)+'</td><td>'+fmt(a.m*a.x)+'</td><td>'+fmt(a.m*a.y)+'</td></tr>').join('')+'<tr><th>Σ</th><th>'+c.M+'</th><td></td><th>'+fmt(c.X)+'</th><th>'+fmt(c.Y)+'</th></tr></table>'}
+function calcG(){
+let c=center();return eq('x<sub>G</sub> = '+F(fmt(c.X),c.M)+approx(c.x)+fmt(c.x)+' m　 y<sub>G</sub> = '+F(fmt(c.Y),c.M)+approx(c.y)+fmt(c.y)+' m')}
+function weight(){let x=205+250*3/5;return line(80,260,590,260)+dot(80,260,N)+txt(66,293,'O')+(!s0.single?arrow(205,90,168,'')+txt(205,73,'2g',R)+arrow(455,90,168,'')+txt(455,73,'3g',R)+dim(80,205,309,'1 m')+dim(80,455,360,'3 m') :line(x,40,x,355,P,2,'6 5')+arrow(x,100+s0.h,130,'5g',R,26)+mark(x,100+s0.h)+dim(80,x,344,'x de G'))}
+function areas(){let {u,w}=s0,A=6*u,D=(6-u)*w;return {A,D,x:(A*u+D*(6+u))/(2*(A+D)),y:(A*6+D*w)/(2*(A+D))}}
+const px=x=>170+45*x,py=y=>318-45*y;
+function plate(){
+let {u,w,mode}=s0,{x,y}=areas(),gx=px(x),gy=py(y),a=px(u),b=py(w);
+let s='<path d="M170 318 V48 H'+a+' V'+b+' H440 V318Z" fill="#c4e7e1" stroke="'+T+'" stroke-width="3"/>';
+if(mode==='cut'||mode==='lab')s+=rect(a,48,440-a,b-48,'#f9e6e2',R);
+if(mode==='parts'||mode==='lab'||mode==='start'&&k)s+=rect(a,b,440-a,318-b,'#cfe0f5',B);
+if(mode==='parts'||mode==='start'&&k)s+=txt(215,115,'I',T)+txt(399,290,'II',B)+dot(215,183,T)+dot(350,273,B)+txt(215,211,'(1, 3)',T,20)+txt(350,306,'(4, 1)',B,20);
+if(mode==='cut')s+=txt(345,95,'Recorte',R)+dot(350,138,R)+txt(400,144,'(4, 4)',R,20)+dot(305,183,B)+txt(355,192,'(3, 3)',B,20);
+if(['start','cut','parts','lab'].includes(mode)){
+s+=line(160,318,485,318)+line(170,329,170,23)+txt(515,325,'x',N)+txt(132,27,'y')+txt(505,386,'cm',B);
+for(let z of [0,u,6])s+=txt(px(z),351,z,N,20);
+for(let z of [w,6])s+=txt(130,py(z)+6,z,N,20);
+if(mode==='lab')s+=handle('corner',rect(a-11,b-11,22,22,'white',N,3)+line(a-7,b+5,a+5,b-7,N,2));
+else if(k>=1)s+=line(170,318,440,48,P,2,'6 5');
+if(mode!=='start'&&shown())s+=dot(gx,gy,'white',8)+dot(gx,gy,P,6)+txt(gx+30,gy-7,'G',P);
+return s}
+let end=px(s0.anchor||6);
+s+=txt(132,343,'O')+dot(170,318,N,5);
+if(mode==='arm'){
+gx=px(s0.fx);gy=py(s0.fy);
+let hor=s0.horizontal;
+s+=line(170,318,gx,gy,'#608492',2,'5 4');
+if(!hor)s+=line(gx,26,gx,342,R,2,'6 4')+arrow(gx,gy,Math.min(95,322-gy),'',R)+txt(gx+53,gy+60,'100 N',R)+dim(170,gx,353,s0.fx+' cm');
+else s+=line(148,gy,574,gy,R,2,'5 5')+line(gx,gy,gx+111,gy,R,4)+'<path d="M'+(gx+111)+' '+gy+'l-16 -8v16Z" fill="'+R+'"/>'+txt(gx+58,gy-15,'100 N',R)+line(148,gy,148,318,T,3)+line(140,gy,156,gy,T)+line(140,318,156,318,T)+txt(86,(gy+318)/2+6,s0.fy+' cm',T);
+return s+handle('force',dot(gx,gy,P,11)+txt(gx-20,gy-12,s0.fx===2.2&&s0.fy===2.2?'G':'P',P))}
+s+=mark(gx,gy)+txt(end+21,344,'B');
+if(mode==='free'&&!k)return s+pin(170,318)+line(end,318,end,62,T,4)+line(end-40,62,end+40,62)+txt(495,120,'Cable',T)+txt(211,157,'100 N',N,21);
+s+=arrow(gx,gy,113,'',R)+txt(gx-11,402,(s0.W||100)+' N',R)+arrow(170,318,-144,'Oᵧ',T,-29)+arrow(end,318,-178,'T',T)+line(170,318,226,318,T,4)+'<path d="M226 318l-15 -8v16Z" fill="'+T+'"/>'+txt(214,301,'Oₓ',T,19)+dim(170,gx,341,'2.2 cm')+dim(gx,end,341,fmt((s0.anchor||6)-2.2)+' cm');
+return s}
+function pieces(){let n=s0.n,h=484/n,s='';for(let j=0;j<n;j++){let a=88+h*j;s+=rect(a,158,h,70,j===Math.floor(n/2)?'#98dfd4':'#d0e3ed',B)+dot(a+h/2,193,P,Math.min(5,h/4))}
+let x=88+(Math.floor(n/2)+.5)*h;
+return s+txt(x,110,'Δmᵢ',T)+line(x,122,x,152,T)+line(x,232,x,270,P,2,'5 4')+txt(x,295,'xᵢ',P)+dim(88,572,330,'L')}
+const add=(tag,title,body,formula,ask,caption,pic,init,read,controls,...steps)=>deck.push({tag,title,body,formula,ask,caption,pic,init,read,controls,steps});
+const run=f=>typeof f==='function'?f():f;
+const beam0={a:2,L:4,l:6,r:2,m:0},pl0={u:2,w:2},p0={pts:[{x:0,y:0,m:2},{x:4,y:0,m:3},{x:0,y:4,m:5}],sel:2,hull:true};
+const planar='x<sub>G</sub> = '+F('Σ mᵢxᵢ','M')+'　　 y<sub>G</sub> = '+F('Σ mᵢyᵢ','M');
+const liveG=()=>shown()?'G ≈ '+pair(center().x,center().y)+' m　·　M = '+center().M+' kg':'G oculto　·　¿Dónde lo colocarías?';
+const liveTorque=()=>status(moment())+'　·　Στ'+approx(moment())+fmt(moment())+' N·m';
+const sg=()=>btn(shown()?'Ocultar G':'Mostrar G','show');
+const beamControls=()=>actions(btn('Equilibrar','eq')+btn(s0.showG?'Ocultar G':'Mostrar G','beamG'))+range('a','Apoyo',.5,3.5,.05,'m');
+function planeControls(){
+let j=s0.sel;
+return actions(s0.pts.map((a,n)=>btn(abc[n]+' · '+a.m+' kg','sel'+n,j===n)).join('')+sg()+btn('Triángulo','hull',s0.hull))+
+range('m','Masa de '+abc[j],1,10,1,'kg')+range('x','Posición x',0,6,.1,'m')+range('y','Posición y',0,4,.1,'m')}
+add('Predicción · Torca','¿Dónde ponemos el apoyo?',
+'Una regla uniforme de 100 cm tiene la masa de cuatro monedas. Fijamos tres monedas en el cero y una en el otro extremo. El apoyo está a una distancia a del cero.',
+'τ = ± F d<sub>⊥</sub>　　Στ = 0 en equilibrio',
+'¿Qué extremo baja si a = 50 cm? Mueve el apoyo hasta compensar las torcas.',
+'Regla y monedas · Escala en cm',ruler,{a:50},
+()=>status(8*s0.a-300)+'　·　a = '+fmt(s0.a)+' cm',
+()=>range('a','Apoyo',25,75,.5,'cm'),
+'El brazo d<sub>⊥</sub> es la distancia perpendicular a la línea de la fuerza. El giro antihorario es positivo. Si m es la masa de una moneda, la regla pesa 4mg.',
+'Con distancias en cm, dividimos entre mg.'+eq('3a + 4(a − 50) − (100 − a) = 0')+eq('8a = 300　⇒　a = 37.5 cm'));
+add('Exploración · Momento de una fuerza','¿Hacia dónde gira?',
+'Una barra de masa despreciable mide 4 m. El peso izquierdo tiende a girarla en sentido antihorario. El derecho lo hace en sentido horario. R pasa por el apoyo, así que su brazo es cero.',
+'Στ = 6ga − 2g(4 − a)',
+'Arrastra el apoyo. ¿Cuándo se anula la torca neta?',
+'Dos masas · a se mide desde la izquierda',beam,beam0,liveTorque,beamControls,
+()=> 'Usamos g = 9.81 m/s², masas en kg y brazos en m.'+eq('Στ = 58.86('+fmt(s0.a)+') − 19.62('+fmt(4-s0.a)+')')+eq('Στ'+approx(moment())+fmt(moment())+' N·m'),
+'El equilibrio requiere torcas opuestas de igual magnitud. Una fuerza tres veces mayor necesita un brazo tres veces menor.');
+add('Ejemplo resuelto · Equilibrio','El punto de equilibrio',
+'Busquemos la distancia a sin tantear. Los brazos suman 4 m. Como los pesos contienen el mismo factor g, podemos cancelar g en la ecuación de torcas.',
+'6ga − 2g(4 − a) = 0',
+'¿Qué valor de a equilibra la barra? ¿Cuánto vale R?',
+'Diagrama de cuerpo libre · Barra ligera',()=>beam(),{...beam0,symbol:true},
+()=>k?'Brazos de 1 m y 3 m　·　Momentos de igual magnitud':'Distancias en metros　·　R es la reacción vertical',null,
+eq('6a = 8 − 2a　⇒　8a = 8')+eq('a = 1 m')+'Cada peso genera una torca de magnitud 58.86 N·m.',
+'La barra tampoco debe acelerarse verticalmente.'+eq('ΣFᵧ = R − 6g − 2g = 0')+eq('R = 8(9.81) = 78.48 N'));
+add('Deducción · Coordenadas con signo','Del brazo a la coordenada',
+'Cada partícula i tiene masa mᵢ y posición xᵢ. Medida desde el apoyo, su coordenada es xᵢ − a. El peso apunta hacia abajo, de modo que Fᵧ = −mᵢg.',
+'τᵢ = (xᵢ − a) Fᵧ = −mᵢg(xᵢ − a)',
+'Si los pesos apuntan hacia abajo, ¿por qué sus torcas pueden tener signos distintos?',
+'Una barra con n partículas',general,{},'Izquierda de a　·　τ positiva　　 Derecha　·　τ negativa',null,
+'Si xᵢ < a, el producto de dos cantidades negativas es positivo. Cuando xᵢ = a, el brazo vale cero.',
+'El símbolo Σ indica que sumamos todas las contribuciones.'+eq('Στ = −g [m₁(x₁ − a) + ⋯ + mₙ(xₙ − a)]'));
+add('Deducción · Promedio ponderado','El centro de masa',
+'Para equilibrar la barra imponemos Στ = 0 y dividimos entre −g. La suma de las masas se llama masa total M.',
+'0 = Σ mᵢ(xᵢ − a) = Σ mᵢxᵢ − a Σ mᵢ',
+'¿Qué obtenemos al despejar la posición del apoyo?',
+'La misma posición a aparece en todos los términos',general,{},'M = m₁ + m₂ + ⋯ + mₙ',null,
+eq('x<sub>CM</sub> = a = '+F('Σ mᵢxᵢ','Σ mᵢ')+' = Σ '+F('mᵢ','M')+' xᵢ')+'Cada coordenada se multiplica por su fracción de la masa total. Si todas las masas son iguales, recuperamos el promedio usual.',
+'Para la barra anterior, los 6 kg están en el origen.'+eq('x<sub>CM</sub> = '+F('6(0) + 2(4)','6 + 2')+' = 1 m'));
+add('Experimento · Barra uniforme','Ahora la barra pesa',
+'La masa de la barra se distribuye por igual a ambos lados de su punto medio. Por simetría podemos representar todo su peso en x = 2 m. Llamemos m a su masa en kg.',
+'x<sub>G</sub> = '+F('6(0) + m(2) + 2(4)','6 + m + 2'),
+'Si aumentamos m, ¿puede G pasar del metro 2?',
+'Barra de 4 m · Compara el apoyo con G',beam,{...beam0,m:4,a:1,showG:true},liveTorque,
+()=>range('m','Masa de la barra',0,20,1,'kg')+beamControls(),
+()=>eq('x<sub>G</sub> = '+F(fmt(2*s0.m+8),8+s0.m)+approx(balance(),3)+fmt(balance(),3)+' m')+'Pulsa Equilibrar para llevar el apoyo a esa posición.',
+'Los extremos equivalen a 8 kg en x = 1 m. Al agregar la barra, G queda entre 1 y 2 m. Se acerca al metro 2 sin rebasarlo.');
+add('En parejas · Dos dimensiones','Un promedio por eje',
+'Tomamos las coordenadas en metros. Para ubicar G en el plano promediamos las posiciones horizontales y verticales por separado. En ambos cálculos usamos la misma masa total M.',
+planar,'¿Por qué los 2 kg en el origen sí cuentan en M?',
+'A = 2 kg　·　B = 3 kg　·　C = 5 kg',plane,p0,liveG,null,
+massTable,()=>calcG()+'A aporta cero a ambos numeradores, pero es parte de los 10 kg. Si aumentara su masa, G se acercaría al origen.');
+add('Laboratorio · Plano cartesiano','Mueve las tres partículas',
+'Arrastra A, B o C. Elige una letra para modificar su masa o afinar sus coordenadas. Los productos de la tabla se miden en kg·m.',
+planar,'¿Puedes sacar a G del triángulo sin usar masas negativas?',
+'Arrastra los puntos · Coordenadas en metros',plane,{...p0,lab:true,show:true},liveG,planeControls,
+()=>massTable()+'Cada fila aporta un producto por eje.',()=> 'Cada coeficiente mᵢ/M es positivo y todos suman 1. Por eso G queda dentro del triángulo o sobre el segmento si se alinean.');
+add('Exploración · Desplazamiento','¿Cuánto se mueve G?',
+'Dejamos A y B fijas. Movemos únicamente C desde (0, 4). La masa total no cambia, así que al restar los dos promedios solo queda el término de C.',
+'Δx<sub>G</sub> = '+F('m<sub>C</sub>','M')+' Δx<sub>C</sub>　　 Δy<sub>G</sub> = '+F('m<sub>C</sub>','M')+' Δy<sub>C</sub>',
+'Si C baja 2 m, ¿cuánto baja G?',
+'Arrastra C · El punto claro indica el G inicial',plane,{...p0,move:true,show:true},liveG,
+()=>actions(btn('Bajar C a (0, 2)','lower')+sg())+range('x','Posición x de C',0,6,.1,'m')+range('y','Posición y de C',0,4,.1,'m'),
+()=>!shown()?'Compara la posición de C con (0, 4) m.':eq('ΔC = '+pair(active().x,active().y-4)+' m')+eq('ΔG = ½ ΔC = '+pair(active().x/2,(active().y-4)/2)+' m'),
+'La partícula C representa 5 de los 10 kg. Por eso G recorre la mitad de la distancia en la misma dirección.');
+add('Gravedad · Fuerza equivalente','¿Por dónde pasa el peso?',
+'El centro de masa depende de la distribución de materia. El centro de gravedad G permite representar el peso total con una sola fuerza. Ambos coinciden si la gravedad es uniforme.',
+'W = Mg　　 −Wx<sub>G</sub> = −Σ mᵢgxᵢ',
+'¿Podemos cambiar la altura de la flecha sin cambiar su torca respecto de O?',
+'Dos masas de 2 y 3 kg · Distancias desde O',weight,{single:false,h:0},
+()=>s0.single?'W = 49.05 N　·　τ = −107.91 N·m':'19.62 N y 29.43 N　·　τ = −107.91 N·m',
+()=>actions(btn('Dos pesos','double',!s0.single)+btn('Peso equivalente','single',s0.single))+(s0.single?range('h','Desplazar flecha ↓',-45,75,1,'px'):''),
+eq('x<sub>G</sub> = '+F('2(1) + 3(3)','5')+' = 2.2 m')+'Al sustituir las fuerzas conservamos tanto su suma como su momento.',
+'Como Fₓ = 0, la torca τ = xFᵧ − yFₓ depende solo de x. Esta medición ubica la vertical de G, pero deja libre la altura.');
+add('Cierre individual · Sesión 1','Una barra de 3 metros',
+'Una barra uniforme de 2 kg lleva un objeto de 4 kg en el extremo izquierdo. Para mantenerla horizontal, el único apoyo debe quedar bajo el centro de masa.',
+'Στ = 0　　 ΣFᵧ = 0',
+'¿Dónde colocarías el apoyo? Dibuja las fuerzas y calcula la reacción.',
+'Distancias medidas desde el extremo izquierdo',beam,{a:.5,m:2,l:4,r:0,L:3,exam:true},()=>k?'El objeto y la barra tienen brazos de 0.5 m y 1 m.':'El peso propio actúa en el punto medio.',null,
+eq('x<sub>G</sub> = '+F('4(0) + 2(1.5)','4 + 2')+' = 0.50 m')+eq('4g(0.5) − 2g(1) = 0'),
+'La reacción compensa los dos pesos.'+eq('R = (4 + 2)g = 58.86 N'));
+cut=deck.length;
+const cgArea='x̄ = '+F('Σ Aᵢxᵢ','Σ Aᵢ')+'　　 ȳ = '+F('Σ Aᵢyᵢ','Σ Aᵢ');
+add('Predicción · Geometría','Una placa en forma de L',
+'Quitamos un cuadrado de 4 cm de lado de la esquina superior derecha de una placa cuadrada de 6 cm. La lámina es uniforme. Su área restante es',
+'A = 6² − 4² = 20 cm²',
+'¿Dónde pondrían la punta de un lápiz para equilibrarla en posición horizontal?',
+'Vista superior · El origen está abajo a la izquierda',plate,{...pl0,mode:'start'},'El espesor y la densidad son constantes.',null,
+'La diagonal intercambia las dos ramas de la L sin alterar la placa. Por simetría, el centro está en esa recta.'+eq('x̄ = ȳ'),
+'Cada rectángulo tiene su centro en el cruce de sus diagonales. Podemos agrupar toda su masa allí y usar el promedio ponderado.');
+add('Centroide · Suma de áreas','Dos piezas, un centro',
+'El centroide es el centro geométrico del área. Si la densidad ρ y el espesor t son constantes, mᵢ = ρtAᵢ. Al cancelar ρt, el centro de masa coincide con el centroide.',
+cgArea,'El rectángulo II empieza en x = 2. ¿Por qué su centro está en x = 4?',
+'Rectángulos sin traslape · Distancias en cm',plate,{...pl0,mode:'parts'},'I mide 2 × 6 cm　·　II mide 4 × 2 cm',null,
 eq('x̄ = '+F('12(1) + 8(4)','20')+' = 2.2 cm')+eq('ȳ = '+F('12(3) + 8(1)','20')+' = 2.2 cm'),
-'El centroide <b>G = (2.2, 2.2) cm</b> está en el hueco. La punta del lápiz no puede tocar la placa en G.']],
-['Comprobación','Restar la esquina','Al devolver el recorte, recuperamos el cuadrado original. ¿Cómo se relacionan los centros de las tres figuras?',plate,[
-'El cuadrado tiene área 36 cm² y centro (3, 3). El recorte tiene área 16 cm² y centro (4, 4).'+eq('20 x̄ + 16(4) = 36(3)'),
-eq('x̄ = '+F('36(3) − 16(4)','36 − 16')+' = 2.2 cm')+'Por simetría, ȳ = x̄. Restamos la contribución del área que quitamos.']],
-['Línea de acción','La torca del peso','Colocamos la placa en posición vertical. Pesa 100 N. ¿Cuál es el brazo del peso respecto de O?',plate,[
-'La distancia perpendicular a la línea de acción es horizontal.'+eq('d<sub>⊥</sub> = 2.2 cm = 0.022 m'),
-eq('τ<sub>O</sub> = −100(0.022) = −2.2 N·m')+'El signo negativo indica giro horario.',
-'En P = (3, 1) cm, una fuerza de 100 N hacia abajo produce −3 N·m. Hacia la derecha produce −1 N·m. ¿Por qué?']],
-['Cuerpo libre','¿Qué sostiene la placa?','Una articulación en O y un cable vertical en B sostienen la placa de 100 N. Dibujen todas las fuerzas externas.',plate,[
-'La articulación puede ejercer dos componentes de fuerza. La tensión actúa a lo largo del cable.',
-eq('ΣFₓ = 0    ΣFᵧ = 0    Στ<sub>O</sub> = 0')+'¿Por qué conviene calcular las torcas en O? ¿Qué apoyo cargará más peso?']],
-['En parejas','Tensión y reacciones','El peso pasa a 2.2 cm de O. La tensión actúa a 6 cm de O. Determinen T, Oₓ y Oᵧ.',plate,[
-eq('0.06 T − 100(0.022) = 0')+eq('T ≈ 36.67 N'),
-eq('Oₓ = 0      Oᵧ + T = 100 N')+eq('Oᵧ ≈ 63.33 N'),
-'Comprobación desde B, con brazos en cm'+eq('−6 Oᵧ + 3.8(100) = 0')+'El peso queda a la izquierda de B. Su torca ahora es positiva.']],
-['Cierre individual','Dos básculas y un avión','Los trenes de aterrizaje están separados 2.50 m. El principal B sostiene el 60 % del peso. ¿Dónde está G? ¿Podemos conocer su altura?',aircraft,[
-()=>eq('Στ<sub>A</sub> = ('+(v/100).toFixed(2)+' W)(2.50) − W x<sub>G</sub> = 0'),
-()=>eq('x<sub>G</sub> = '+(.025*v).toFixed(2)+' m desde A')+eq('d = '+(.025*(100-v)).toFixed(2)+' m desde B'),
-'La altura queda indeterminada. Desplazar el peso sobre su misma vertical conserva las torcas. ¿Qué ocurre si B soporta más carga?']]
-];
-const sliders={0:['Posición del apoyo',24,76,1,50],1:['Distancia desde la izquierda',.5,3.5,.1,2],6:['Altura de C',1,4,.5,4],15:['Peso sobre el tren principal',20,80,5,60]};
-function paint(){
-let [tag,title,q,pic,steps]=data[i],session=i<9?1:2;
-$('copy').innerHTML='<div class="tag">'+tag+'</div><h1>'+title+'</h1><p>'+q+'</p>'+steps.slice(0,k).map(s=>'<div class="step">'+(typeof s==='function'?s():s)+'</div>').join('');
-$('draw').innerHTML='<svg role="img" aria-label="'+title+'" viewBox="0 0 660 410">'+grad+pic()+'</svg>';
-if($('val'))$('val').innerText=i===0?(v===50?'Centro':v<50?'Izquierda':'Derecha'):i===15?v+' %':v.toFixed(1)+' m';
-$('next').textContent=k<steps.length?(k?'Siguiente paso':'Revelar')+' →':i===15?'Volver al inicio':i===8?'Sesión 2 →':'Continuar →';
-$('back').disabled=!i&&!k;
-$('count').textContent=String(i+1).padStart(2,'0')+' / 16';
-$('one').className=session===1?'tab':'';$('two').className=session===2?'tab':'';
-$('dots').innerHTML=data.map((a,j)=>'<button aria-label="'+a[1]+'" title="'+a[1]+'" class="'+(i===j?'now':i>j?'done':'')+'" onclick="go('+j+')"><span></span></button>').join('');
-fit()}
-function fit(){let c=$('copy');c.style.fontSize='';if(innerWidth>760&&innerWidth>1.1*innerHeight){let z=1;while(c.offsetHeight>innerHeight*.742&&z>.74){z-=.025;c.style.fontSize=z+'em'}}}
-function go(n,l=0){i=n;k=l;let a=sliders[i];v=a?a[4]:4;$('control').innerHTML=a?'<div class="controls"><div class="row"><label for="slide">'+a[0]+'</label><output id="val"></output><button onclick="reset()">Restablecer</button></div><input type="range" id="slide" min="'+a[1]+'" max="'+a[2]+'" step="'+a[3]+'" value="'+v+'" onpointerup="this.blur()" oninput="v=+this.value;paint()"></div>':'';
+'Ambas coordenadas superan 2 cm. <b>G está en el hueco.</b> Un apoyo puntual bajo G no alcanzaría la lámina.');
+add('Comprobación · Resta de áreas','Devolvamos la esquina',
+'La L y el recorte juntos reconstruyen el cuadrado. Por eso la suma de sus productos área por coordenada debe dar el producto del cuadrado completo.',
+'20 x̄ + 16(4) = 36(3)',
+'¿Por qué restamos el área del recorte sin cambiar el signo de sus coordenadas?',
+'El cuadrado completo tiene centro (3, 3)',plate,{...pl0,mode:'cut'},'Centro del recorte　·　(4, 4) cm',null,
+eq('x̄ = '+F('36(3) − 16(4)','36 − 16')+' = 2.2 cm'),
+'La pieza retirada aportaba 64 cm³ a cada suma. Restamos esa contribución. La simetría da ȳ = 2.2 cm. Obtenemos el mismo punto con ambos métodos.');
+add('Laboratorio · Centroide variable','Cambia el recorte',
+'Arrastra la esquina marcada. Si su posición es (u, v), la pieza que quitamos mide (6 − u) por (6 − v). Su centro C es el punto medio de sus extremos.',
+'x<sub>C</sub> = '+F('6 + u','2')+'　　 y<sub>C</sub> = '+F('6 + v','2'),
+'¿En qué momento vuelve G a quedar sobre el material?',
+'Placa de 6 × 6 cm · Arrastra la esquina interior',plate,{...pl0,mode:'lab',show:true},
+()=>{let {x,y}=areas(),{u,w}=s0;return shown()?'G ≈ '+pair(x,y)+' cm　·　'+(x>u+1e-8&&y>w+1e-8?'En el hueco':'Sobre la placa'):'Centro oculto'},
+()=>actions(sg()+btn('Recorte cuadrado','sym',s0.sym))+range('u','Ancho u',1,5,.1,'cm')+range('w','Altura v',1,5,.1,'cm'),
+()=>{let {u,w}=s0,D=(6-u)*(6-w);return 'Área retirada D = '+fmt(D)+' cm². El centro del recorte es C = '+pair((6+u)/2,(6+w)/2)+' cm.'+eq('x̄ = '+F('108 − D x<sub>C</sub>','36 − D')+'　 ȳ = '+F('108 − D y<sub>C</sub>','36 − D'))},
+()=>{let {x,y}=areas();return 'Área restante = '+fmt(areas().A+areas().D)+' cm². G está en el hueco solo si x̄ > u y ȳ > v.'+(shown()?eq('G ≈ '+pair(x,y)+' cm'):'')});
+add('Torca · Brazo perpendicular','¿Qué distancia importa?',
+'La placa original está vertical. Su peso de 100 N se representa en G. Compara su efecto con el de una fuerza de prueba del mismo tamaño en otro punto P = (x, y).',
+'τ<sub>O</sub> = xFᵧ − yFₓ',
+'Arrastra el punto a (3, 1) cm. ¿Qué cambia si la fuerza apunta a la derecha?',
+'Fuerza de 100 N · Coordenadas en cm',plate,{...pl0,mode:'arm',fx:2.2,fy:2.2,horizontal:false},
+()=>pair(s0.fx,s0.fy)+' cm　·　τ = −'+(s0.horizontal?s0.fy:s0.fx)+' N·m　·　Horario',
+()=>actions(btn('↓ Vertical','down',!s0.horizontal)+btn('→ Horizontal','right',s0.horizontal)+btn('P = (3, 1)','testP')+btn('Peso en G','atG')),
+()=>{let d=s0.horizontal?s0.fy:s0.fx;return 'El brazo es la distancia '+(s0.horizontal?'vertical':'horizontal')+' a la línea de acción. Dividimos los cm entre 100 para obtener metros.'+eq('τ<sub>O</sub> = −100('+fmt(d/100,3)+') = −'+d+' N·m')},
+'En G ambas distancias son 2.2 cm. En P = (3, 1) cm la fuerza vertical produce −3 N·m y la horizontal −1 N·m.');
+add('Equilibrio estático · Cuerpo libre','¿Qué sostiene la placa?',
+'Una articulación en O permite girar, pero impide el desplazamiento. Un cable vertical tira hacia arriba en B. Para que la placa permanezca en reposo deben cumplirse tres ecuaciones.',
+'ΣFₓ = 0　　 ΣFᵧ = 0　　 Στ<sub>O</sub> = 0',
+'¿Cuántas incógnitas hay? ¿Por qué conviene tomar torcas en O?',
+'Placa de 100 N · OB = 6 cm',plate,{...pl0,mode:'free'},()=>k?'Cuerpo libre　·　Fuerzas externas':'Sistema físico　·　Articulación y cable',null,
+'La articulación se sustituye por Oₓ y Oᵧ. El cable solo ejerce tensión T. El peso se dibuja en G, incluso si G está en el hueco.',
+'Las reacciones pasan por O y sus brazos son cero. Quedan únicamente las torcas de T y del peso.'+eq('T(0.06) − 100(0.022) = 0'));
+const cable=()=>s0.W*2.2/s0.anchor;
+add('Ejemplo resuelto · Tres ecuaciones','Tensión y reacción',
+'El peso pasa a 2.2 cm de O. El cable tira a 6 cm de O. Ambas fuerzas son verticales y producen giros opuestos. Tomamos momentos en N·m.',
+'0.060 T − 0.022(100) = 0',
+'¿Cuál de los dos apoyos soporta más peso?',
+'La reacción horizontal puede ser cero',plate,{...pl0,mode:'cable',W:100,anchor:6},'O está más cerca de la línea del peso que B.',null,
+eq('T = '+F('100(0.022)','0.060')+' ≈ 36.67 N')+eq('ΣFₓ = Oₓ = 0')+eq('Oᵧ = 100 − T ≈ 63.33 N'),
+'Comprobación desde B con brazos en cm. T pasa por B y el peso queda a su izquierda.'+eq('3.8(100) − 6 Oᵧ = 0'));
+add('Laboratorio · Equilibrio','Mueve el cable',
+'Desplazamos el punto de amarre B a una distancia b de O sin mover el centro de gravedad. La placa conserva su forma. W representa el peso total.',
+'T b = W(2.2)　　 Oᵧ = W − T',
+'¿Dónde debe estar B para que el cable y la articulación se repartan el peso por igual?',
+'Brazos en cm · Fuerzas en N',plate,{...pl0,mode:'cable',anchor:6,W:100},
+()=> 'T ≈ '+fmt(cable())+' N　·　Oᵧ ≈ '+fmt(s0.W-cable())+' N　·　Oₓ = 0',
+()=>range('anchor','Distancia b',3.6,6,.1,'cm')+range('W','Peso W',50,200,5,'N'),
+()=>eq('T = '+F(s0.W+'(2.2)',s0.anchor)+approx(cable())+fmt(cable())+' N')+'Al acortar el brazo de la tensión, se necesita más fuerza para mantener la misma torca.',
+'Si T = W/2, entonces b = 4.4 cm. La línea de acción del peso queda a la mitad entre los apoyos.');
+add('Aeronáutica · Cierre individual','Dos básculas y un avión',
+'El avión descansa sobre suelo horizontal. La reacción del tren principal B es una fracción f del peso W. Los apoyos están separados 2.50 m. La distancia x se mide desde A.',
+'R<sub>B</sub> = f W　　 R<sub>A</sub> = (1 − f) W',
+'Si B sostiene el 60 % del peso, ¿dónde está G? ¿Se puede conocer su altura?',
+'Modelo lateral · Solo actúan fuerzas verticales',aircraft,{share:60},
+()=>shown()?'Desde A　'+fmt(.025*s0.share,3)+' m　·　Desde B　'+fmt(2.5-.025*s0.share,3)+' m':'A · Tren delantero　　 B · Tren principal',
+()=>actions(sg())+range('share','Carga en B',20,80,2,'%'),
+()=>!shown()?'Toma momentos alrededor de A. La reacción en A no produce torca.':eq('Στ<sub>A</sub> = (f W)(2.50) − Wx = 0')+eq('x = '+fmt(s0.share/100)+'(2.50) = '+fmt(.025*s0.share,3)+' m')+'W es un factor común. Conocer la fracción basta para hallar x.',
+'Desplazar la flecha del peso sobre su vertical conserva el brazo. Las lecturas determinan la posición horizontal de G, pero no su altura.');
+add('Apéndice opcional · Cálculo','De la suma a la integral',
+'Imagina que dividimos una barra en tramos. Cada uno contiene una masa Δmᵢ, representada en una posición xᵢ. El promedio ponderado da una aproximación.',
+'x<sub>CM</sub> ≈ '+F('Σ xᵢ Δmᵢ','Σ Δmᵢ'),
+'¿Cómo se escribe el promedio cuando los tramos se hacen cada vez más pequeños?',
+'Una barra continua · Partición en tramos',pieces,{n:8},'Cada punto representa la masa de un tramo.',()=>range('n','Tramos',2,48,1,''),
+eq('M = ∫ dm　　 x<sub>CM</sub> = '+F('∫ x dm','M'))+'La integral suma las contribuciones de toda la distribución de masa.',
+'Si la densidad lineal λ es constante, dm = λ dx. Para una barra de 0 a L se recupera el resultado por simetría.'+eq('x<sub>CM</sub> = '+F('λ L² / 2','λ L')+' = L / 2'));
+const btn=(label,act,on=false)=>'<button class="'+(on?'active':'out')+'" data-act="'+act+'">'+label+'</button>',actions=s=>'<div class="actions">'+s+'</div>';
+const target=name=>s0.pts&&['m','x','y'].includes(name)?active():s0;
+function range(name,label,min,max,step,unit){
+let v=target(name)[name];
+return '<label class="range">'+label+'<input type="range" data-key="'+name+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"><output data-unit="'+unit+'">'+fmt(v,3)+' '+unit+'</output></label>'}
+function updateKey(name,val){
+target(name)[name]=val;
+if(s0.sym&&['u','w'].includes(name))s0.u=s0.w=val;
+}
+$('ctrl').oninput=e=>{let el=e.target;if(!el.dataset.key)return;updateKey(el.dataset.key,+el.value);paint(false)};
+$('ctrl').onpointerup=e=>e.target.blur();
+$('ctrl').onclick=e=>{
+let a=e.target.dataset.act;if(!a)return;
+if(a.startsWith('sel'))s0.sel=+a[3];
+if(a==='show')s0.show=!shown();
+if(a==='hull')s0.hull=!s0.hull;
+if(a==='beamG')s0.showG=!s0.showG;
+if(a==='eq')s0.a=balance();
+if(a==='lower')Object.assign(active(),{x:0,y:2});
+if(a==='single'||a==='double')s0.single=a==='single';
+if(a==='sym'){s0.sym=!s0.sym;if(s0.sym)s0.w=s0.u}
+if(a==='down'||a==='right')s0.horizontal=a==='right';
+if(a==='testP'){s0.fx=3;s0.fy=1}
+if(a==='atG'){s0.horizontal=false;s0.fx=s0.fy=2.2}
+paint()};
+const art=$('art');
+function interactive(){return dsc().controls&&[plane,beam,ruler,plate,aircraft].includes(dsc().pic)}
+function coords(e){
+let svg=art.querySelector('svg'),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+return p.matrixTransform(svg.getScreenCTM().inverse())}
+art.onpointerdown=e=>{
+if(!interactive()||e.button!==0||drag!==null)return;
+let hit=e.target.closest('[data-handle]'),q=coords(e);
+if(s0.pts){
+if(s0.move&&hit&&+hit.dataset.handle!==2)return;
+if(hit&&!s0.move)s0.sel=+hit.dataset.handle;
+else if(!hit&&!s0.move){
+let near=s0.pts.map(a=>Math.hypot(q.x-X(a.x),q.y-Y(a.y))),d=Math.min(...near);
+if(d<30){s0.sel=near.indexOf(d);paint()}}
+}
+drag={id:e.pointerId};art.setPointerCapture(e.pointerId);e.preventDefault();
+if(hit&&s0.pts){drag.dx=X(active().x)-q.x;drag.dy=Y(active().y)-q.y;paint()}else move(e)};
+function move(e){
+if(!drag||e.pointerId!==drag.id)return;
+let p=coords(e),x=p.x+(drag.dx||0),y=p.y+(drag.dy||0),snap=(v,min,max,step=.1)=>+clamp(Math.round(v/step)*step,min,max).toFixed(3);
+if(s0.pts){active().x=snap((x-78)/80,0,6);active().y=snap((360-y)/80,0,4)}
+else if(dsc().pic===ruler)s0.a=snap((x-80)/5,25,75,.5);
+else if(dsc().pic===beam)s0.a=snap((x-80)/125,.5,3.5,.05);
+else if(s0.mode==='lab'){s0.u=snap((x-170)/45,1,5);s0.w=s0.sym?s0.u:snap((318-y)/45,1,5)}
+else if(s0.mode==='arm'){s0.fx=snap((x-170)/45,1,6);s0.fy=snap((318-y)/45,1,6)}
+else if(s0.mode==='cable')s0.anchor=snap((x-170)/45,3.6,6);
+else if(s0.share)s0.share=snap((x-170)/3.5,20,80,2);
+paint(false)}
+art.onpointermove=move;art.onlostpointercapture=art.onpointerup=art.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
+let memo={};
+function go(n,l=0){
+if(n<0||n>=deck.length)return;drag=null;i=n;k=l;
+s0=memo[i]??(memo[i]=JSON.parse(JSON.stringify(dsc().init)));
 paint();window.scrollTo(0,0)}
-function reset(){v=sliders[i][4];$('slide').value=v;paint()}
-function next(){if(document.activeElement?.tagName==='INPUT')document.activeElement.blur();if(k<data[i][4].length){k++;paint()}else go((i+1)%data.length)}
-function prev(){if(k){k--;paint()}else if(i)go(i-1,data[i-1][4].length)}
-$('one').onclick=()=>go(0);$('two').onclick=()=>go(9);$('back').onclick=prev;$('next').onclick=next;
-$('menu').onclick=()=>{$('list').innerHTML=[0,9].map((start,j)=>'<section><p class="tag">Sesión '+(j+1)+'</p>'+data.slice(start,j?16:9).map((a,n)=>'<button class="'+(n+start===i?'tab':'')+'" onclick="$(\'index\').close();go('+(n+start)+')">'+String(n+1+start).padStart(2,'0')+'　'+a[1]+'</button>').join('')+'</section>').join('');$('index').showModal()};
-$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('hint').textContent='Usa F11 para pantalla completa'}};
+function restore(){delete memo[i];go(i)}
+function paint(controls=true){
+let a=dsc(),n=a.steps.length;
+$('copy').innerHTML='<div class="tag">'+a.tag+'</div><h1>'+a.title+'</h1><p>'+a.body+'</p><div class="math">'+a.formula+'</div><div class="ask">'+a.ask+'</div>'+(s0.lab&&s0.pts?liveCalc():'')+a.steps.slice(0,k).map(s=>'<div class="solution">'+run(s)+'</div>').join('');
+$('caption').textContent=a.caption;$('restore').hidden=!a.controls;
+art.className=interactive()?'drag':'';
+art.innerHTML='<svg viewBox="0 0 660 414" role="img" aria-label="'+a.caption+'">'+grad+a.pic()+'</svg>';
+$('read').textContent=run(a.read);
+if(controls)$('ctrl').innerHTML=run(a.controls)||'';
+else $('ctrl').querySelectorAll('input').forEach(el=>{let name=el.dataset.key,v=target(name)[name];if(+el.value!==v)el.value=v;el.nextElementSibling.textContent=fmt(v,3)+' '+el.nextElementSibling.dataset.unit});
+if(!controls&&s0.lab&&s0.pts)$('ctrl').querySelectorAll('[data-act^="sel"]').forEach((b,j)=>b.textContent=abc[j]+' · '+s0.pts[j].m+' kg');
+$('count').textContent=String(i+1).padStart(2,'0')+' / '+deck.length;
+$('steps').innerHTML=Array.from({length:n+1},(_,j)=>'<span class="'+(j<=k?'lit':'')+'"></span>').join('');
+$('progress').style.width=(100*(i+(k+1)/(n+1))/deck.length)+'%';
+$('s1').className=i<cut?'active':'';$('s2').className=i>=cut&&i<deck.length-1?'active':'';
+$('prev').disabled=!i&&!k;
+$('all').textContent=k===n?'Ocultar pasos':'Ver todo';
+$('next').textContent=k<n?(k?'Siguiente paso →':'Desarrollar →'):i===deck.length-1?'Volver al inicio':i===cut-1?'Sesión 2 →':i===deck.length-2?'Apéndice →':'Continuar →';fit()}
+function fit(){
+for(let el of [$('copy'),$('fig')]){
+el.style.fontSize='';
+if(innerWidth<=780||innerWidth/innerHeight<=1.1)continue;
+let lim=innerHeight*.775,ratio=1;
+while(el.offsetHeight>lim&&ratio>.76){ratio-=.03;el.style.fontSize=ratio+'em'}
+}}
+function next(){if(k<dsc().steps.length){k++;paint()}else go((i+1)%deck.length)}
+function back(){if(k){k--;paint()}else if(i)go(i-1,deck[i-1].steps.length)}
+function toggleAll(){k=k===dsc().steps.length?0:dsc().steps.length;paint()}
+function menu(){
+$('list').innerHTML=[0,cut].map((start,j)=>'<section><p class="tag">Sesión '+(j+1)+(j?' · Equilibrio':' · Centro de masa')+'</p>'+deck.slice(start,j?deck.length:cut).map((a,n)=>'<button class="'+(i===start+n?'active':'')+'" data-page="'+(start+n)+'">'+(start+n===deck.length-1?'Extra':String(start+n+1).padStart(2,'0'))+'　'+a.title+'</button>').join('')+'</section>').join('');
+$('index').showModal()}
+$('list').onclick=e=>{if(e.target.dataset.page!=null){$('index').close();go(+e.target.dataset.page)}};
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('keys').textContent='Usa F11 para pantalla completa'}}
 window.onresize=fit;
 document.onkeydown=e=>{if(e.altKey||e.ctrlKey||e.metaKey||$('index').open)return;
-let key=e.key;if(key==='f'||key==='F')$('full').click();if(key==='i'||key==='I')$('menu').click();
-if(e.target.tagName==='INPUT'&&key.startsWith('Arrow'))return;
-if(['ArrowRight','PageDown',' '].includes(key)){e.preventDefault();next()}if(['ArrowLeft','PageUp'].includes(key)){e.preventDefault();prev()}};
+let key=e.key.toLowerCase();
+if(e.target.tagName==='INPUT'&&key.startsWith('arrow'))return;
+let action=({arrowright:next,pagedown:next,' ':next,arrowleft:back,pageup:back,f:full,i:menu,s:toggleAll,r:restore})[key];if(action){e.preventDefault();action()}};
 go(0)
-</script></html>
+</script></body></html>
