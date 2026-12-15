@@ -237,6 +237,10 @@ defaults:
     values:
       sitemap: false
   - scope:
+      path: "GeometriaEuclidiana17.html"
+    values:
+      sitemap: false
+  - scope:
       path: "clases.html"
     values:
       sitemap: false

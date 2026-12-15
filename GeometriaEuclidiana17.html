@@ -1,0 +1,180 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>§17 · Longitud de la circunferencia y área del círculo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f49;background:#faf9f4;font:clamp(17px,1.63vw,34px)/1.36 'Segoe UI',Arial,sans-serif;--t:#00776e;--r:#b64423}body,dialog{color:#142f49}body{display:flex;flex-direction:column;min-height:100dvh}header,footer,nav,.bar{display:flex;align-items:center;gap:.6em}header,footer{padding:.75em 4vw;border-bottom:1px solid #ccd5d4;font-size:.84em}header strong{letter-spacing:.09em;font-size:.86em}button,select{font:inherit;color:inherit;background:transparent;border:1px solid #bdcbc9;border-radius:.5em;padding:.45em .8em;cursor:pointer}button:hover,button.active{background:#d9efea;border-color:var(--t)}button:disabled{opacity:.4;cursor:default}button.primary{background:#143653;color:white;border-color:#143653}button.primary:hover{background:var(--t)}.push{margin-left:auto}main{width:92%;margin:auto;padding:1.1em 0}small{color:var(--t);font-size:.74em;font-weight:700;letter-spacing:.09em;text-transform:uppercase}h1{font:normal 2.25em/1.12 Georgia,serif;margin:.18em 0 .55em;letter-spacing:-.028em}section{display:grid;grid-template-columns:1.08fr 1fr;gap:4vw;align-items:start}figure{margin:0;background:#edf3f1;border:1px solid #d2e0dc;border-radius:1em;overflow:hidden}svg{width:100%;display:block;max-height:43vh;min-height:230px;touch-action:none}svg text{font:italic 24px Georgia;fill:currentColor;paint-order:stroke;stroke:#edf3f1;stroke-width:5;stroke-linejoin:round}.bar{padding:.7em 1em;justify-content:center;flex-wrap:wrap;font-size:.83em;border-top:1px solid #ceded9}input{accent-color:var(--t);flex:1;min-width:90px;cursor:pointer}output{min-width:3em;font-weight:bold}.bar button{padding:.27em .52em}article{padding:.1em 0}p{margin:0 0 .62em}b{color:var(--t)}i{color:var(--r);font-style:normal;font-weight:bold}.math{font:1.18em/1.45 Georgia,serif;background:#e5f2ed;border-left:.16em solid var(--t);padding:.36em .55em;margin:.44em 0}.step{border-top:1px solid #d1dbd8;padding:.55em 0;animation:show .22s ease-out}.q{font-weight:600;margin:.6em 0;color:#963f26}footer{margin-top:auto;border-top:1px solid #ccd5d4;border-bottom:none}nav{gap:.28em}nav button{padding:0;width:1.55em;height:.43em;background:#d4ddda;border:none}nav button.on{background:var(--t)}dialog{border:0;border-radius:1em;padding:1em;background:#faf9f4;max-width:95vw}dialog::backdrop{background:#122d46aa}dialog button{display:block;text-align:left;width:100%;margin:.2em 0;font-size:.86em;padding:.3em .6em}table{border-collapse:collapse;text-align:center;width:100%;font:1.06em Georgia}td,th{padding:.26em;border-bottom:1px solid #ccd8d5}tr.sel{background:#d2eee4} @keyframes show{from{opacity:.1;transform:translateY(4px)}}@media(max-width:800px){section{grid-template-columns:1fr}nav,header strong,.hint{display:none}h1{font-size:1.75em}footer{position:sticky;bottom:0;background:#faf9f4}svg{max-height:36vh}}@media(min-width:801px) and (max-aspect-ratio:2/1){body{font-size:clamp(16px,min(1.68vw,2.93vh),34px)}} 
+nav button{width:1em;height:.53em}.step{animation:none;padding:.44em 0}.last{animation:show .26s ease-out}#caption{font-weight:600;color:#165458;font-size:.84em;text-align:center;padding:.42em .5em .7em}dialog{max-height:88vh;overflow:auto}svg{cursor:default;max-height:41vh}input{width:5em}body{min-height:100vh}.bar{gap:.45em; padding:.65em}output{min-width:1.6em}h1{font-size:2.08em}main{padding:.8em 0}.math{margin:.29em 0}.q{margin:.45em 0}@media(max-width:800px){svg{min-height:0}header,footer{font-size:.77em}h1{font-size:1.65em}footer{padding:.7em 2vw}}@media(prefers-reduced-motion:reduce){.last{animation:none}}#caption{min-height:2.15em;font-variant-numeric:tabular-nums}svg text{stroke-width:4px}.step{padding:.38em 0}button:focus-visible,input:focus-visible{outline:3px solid #d88230}button.active{font-weight:600}.bar{min-height:3.5em}nav button{height:.75em} .math{font-family:Georgia,'Times New Roman',serif;line-height:1.3}.math sub,.math sup{font-size:.7em}figure{align-self:center}dialog button{font-size:.9em} @media(max-width:800px){footer{z-index:2}button{padding:.5em}.bar{font-size:.92em}} </style>
+<header><strong>GEOMETRÍA EUCLIDIANA</strong><span> · §17</span><button class=push title="Reiniciar esta diapositiva (R)" onclick="go(k)">↺</button><button onclick="document.getElementById('menu').showModal()">☰ Temario</button><button onclick="full()">⛶ Pantalla completa</button></header>
+<main><small id=tag></small><h1 id=title1></h1><section><figure><svg id=pic viewBox="0 0 540 330" role="img" aria-label="Construcción geométrica interactiva"></svg><div id=caption></div><div id=controls class=bar></div></figure><article id=notes aria-live=polite></article></section></main>
+<footer><span id=count></span><nav id=dots></nav><span class=push id=phase></span><button id=prev onclick="move(-1)">← Atrás</button><button id=next class=primary onclick="move(1)"></button></footer>
+<dialog id=menu></dialog>
+<script>
+const $=id=>document.getElementById(id),T='#00776e',R='#b64423',N='#163854',G='#869c9c',rad=Math.PI/180,cos=x=>Math.cos(x*rad),sin=x=>Math.sin(x*rad),fmt=n=>String(+n.toFixed(3)).replace('-','−'),F=x=>'<div class=math>'+x+'</div>',Q=x=>'<div class=q>'+x+'</div>';
+let k=0,s=0,v=0,z='',timer=null,dragId=null;
+const O=[270,164],pt=([x,y],r,a)=>[x+r*cos(a),y-r*sin(a)],mix=(p,q,t=.5)=>p.map((x,i)=>x+(q[i]-x)*t),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]),reg=(n,r=130,start=90,o=O)=>Array.from({length:n},(_,i)=>pt(o,r,start-i*360/n)),len=(P,closed=true)=>P.reduce((t,p,i)=>t+(i||closed?dist(p,P[(i+P.length-1)%P.length]):0),0);
+function shape(P,c=N,fill='none',w=3,closed=true,d=''){z+='<'+(closed?'polygon':'polyline')+' points="'+P.join(' ')+'" stroke="'+c+'" fill="'+fill+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+d+'"/>'}
+function line(a,b,c=N,w=3,d=''){shape([a,b],c,'none',w,false,d)}
+function extend(a,b,c=R){line(mix(a,b,-8),mix(a,b,9),c,2,'7 6')}
+function ring([x,y],r,c=G,w=2,fill='none'){z+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(p,c=N,r=4){ring(p,r,c,0,c)}
+function tx([x,y],t,c=N,size=22,math=true){z+='<text x="'+x+'" y="'+(y+size*.34)+'" text-anchor="middle" style="color:'+c+';font:'+(math?'italic ':'600 ')+size+'px '+(math?'Georgia,serif':'Arial,sans-serif')+'">'+t+'</text>'}
+function label(p,t,dx=0,dy=-19,c=N){dot(p,c);tx([p[0]+dx,p[1]+dy],t,c)}
+function verts(P,names='',o=O){P.forEach((p,i)=>{dot(p);if(names[i])tx(mix(o,p,1+18/dist(o,p)),names[i])})}
+function arc(o,r,a,b,c=R,w=4){shape(Array.from({length:41},(_,i)=>pt(o,r,a+(b-a)*i/40)),c,'none',w,false)}
+
+const green='#c4e6dd',orange='#f6d6bf',blue='#d4e4f1',gold='#eab659',PI=Math.PI,dec=(x,d=3)=>String(+x.toFixed(d)),seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),curve=(o,r,a,b,n=96)=>seq(n+1,i=>pt(o,r,a+(b-a)*i/n)),box=(x,y,w,h,c=N,f='none',l=2)=>shape([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],c,f,l),dash=(a,b,c=G)=>line(a,b,c,2,'6 5'),note=(x,y,t,c=N,f=19)=>tx([x,y],t,c,f,false),mark=(p,c=T)=>ring(p,8,c,3,'white'),plus=(p,x,y)=>[p[0]+x,p[1]+y];
+function grid(x,y,m,n,d,c='white'){for(let i=1;i<m;i++)line([x+i*d,y],[x+i*d,y+n*d],c,1);for(let i=1;i<n;i++)line([x,y+i*d],[x+m*d,y+i*d],c,1)}
+function fan(p,o,c=G){p.forEach(a=>line(a,o,c,1.6))}
+function entry(tag,title,initial,opts,...content){return [tag,title,initial,...content,opts]}
+const E=entry,sw=(...names)=>['',0,names.length-1,1,names.map((x,i)=>[i,x])],sides=['Lados n',3,96,1,[[6,'6'],[12,'12'],[48,'48']],75],angleMax=['Ángulo',15,345,1,[[90,'90°'],[180,'180°'],[270,'270°']],32],steps=['Divisiones N',2,60,1,[[4,'4'],[12,'12'],[48,'48']],100];
+const pages=[
+E('§17 · Longitud de la circunferencia','¿Cómo se mide una curva?',0,sw('Cuerda AB','Añadir C','Más vértices'),
+'Inscribimos un polígono convexo en una circunferencia de radio R. Su perímetro es la suma de las longitudes de sus cuerdas.'+Q('Si añadimos un punto C en el arco entre dos vértices consecutivos A y B, ¿qué cambia?'),
+'El lado AB se sustituye por AC y CB. Todos los demás lados se conservan.',
+F('AC + CB > AB')+'Los tres puntos no son colineales, así que la desigualdad triangular es estricta.',
+'Todo polígono inscrito admite otro de perímetro mayor. Por tanto, no hay un perímetro máximo. ¿Existe alguna cota superior?'),
+E('Definición · Supremo','Perímetros crecientes, longitud finita',6,sides,
+'El cuadrado circunscrito tiene lado 2R. Cada polígono convexo inscrito queda dentro de él. Por el teorema 15.5, su perímetro p satisface p < 8R.',
+'El conjunto de perímetros es no vacío y está acotado superiormente. Por completitud de los reales tiene <b>supremo</b>, la menor de sus cotas superiores.',
+F('L = sup {p(P) ∣ P convexo inscrito}')+'Definimos así la longitud de la circunferencia. Ningún polígono alcanza L.',
+'El control muestra ejemplos regulares. La definición abarca también todos los polígonos convexos inscritos irregulares.'),
+E('Ejercicio 2 · Aproximación','¿Qué garantiza el supremo?',3,['Precisión',1,5,1,[[1,'Baja'],[5,'Alta']]],
+'Dado ε > 0, queremos un polígono inscrito P cuyo perímetro esté a menos de ε de L.'+F('L − ε < p(P) < L'),
+'Supongamos que no existe. Como todos los perímetros son menores que L, tendríamos p(P) ≤ L − ε para todo P.',
+'Entonces L − ε sería una cota superior menor que la mínima. Esa contradicción demuestra que P existe.',
+'Podemos cambiar P cada vez que disminuye ε. Ningún polígono fijo funciona para todas las tolerancias.'),
+E('Teorema 17.1 · Semejanza','¿Qué cambia al multiplicar el radio?',1.5,['Factor k',0.5,2,0.25,[[0.5,'½'],[1,'1'],[2,'2']]],
+'Sean dos circunferencias de radios R₁ y R₂. Una semejanza de razón k = R₂/R₁ lleva la primera a la segunda.',
+'Cada polígono inscrito de perímetro p se transforma en uno de perímetro kp. La transformación inversa muestra que así se obtienen todos los de la segunda.',
+'Como p ≤ L₁, todo perímetro de la segunda es ≤ kL₁. Por minimalidad del supremo, L₂ ≤ kL₁.',
+'Al aplicar el mismo argumento a la transformación inversa, L₁ ≤ L₂/k. Luego'+F('L₂/L₁ = R₂/R₁ = d₂/d₁')),
+E('La constante π · Aproximación','¿Cuántos diámetros mide una vuelta?',6,sides,
+'Del teorema 17.1 se sigue que el cociente entre longitud y diámetro es independiente del radio. Lo llamamos π.'+F('π = L/(2R)   ⟹   L = 2πR'),
+'Para dos polígonos regulares, uno inscrito y otro circunscrito, sea φ = 180°/n. Del §17, sus lados valen 2R sen φ y 2R tg φ.',
+'El perímetro inscrito es menor que L. El circunscrito acota todos los inscritos por 15.5. Al dividir entre 2R,'+F('n sen φ < π ≤ n tg φ'),
+'En el hexágono se obtiene 3 < π ≤ 2√3. Con más lados las cotas se acercan. El valor π ≈ 3.1416 es una aproximación.'),
+E('Arcos · Definición','De la cuerda al arco',3,['Cuerdas',1,30,1,[[1,'1'],[3,'3'],[16,'16']],200],
+'Fijamos un arco de A a B. Una quebrada inscrita une sus extremos pasando por puntos del arco en el orden en que aparecen.'+Q('¿Cuál es la diferencia entre AB y la longitud del arco?'),
+'AB mide el segmento recto. Agregar puntos intermedios aumenta la longitud de la quebrada, que sigue acotada por la longitud total.',
+F('ℓ = sup {longitudes de quebradas inscritas}')+'Para cada ε > 0 hay una quebrada de longitud mayor que ℓ − ε, por el mismo argumento del supremo.'),
+E('Teorema 17.2 · Primer paso','¿Por qué podemos sumar dos arcos?',0,sw('Antes','Insertar C','Dos partes'),
+'C divide el arco de A a B en dos subarcos de longitudes ℓ₁ y ℓ₂. Queremos probar que la longitud total ℓ satisface ℓ = ℓ₁ + ℓ₂.',
+'Insertamos C en cualquier quebrada si hace falta. La longitud no disminuye. Cada parte mide a lo sumo el supremo de su subarco. Así, ℓ ≤ ℓ₁ + ℓ₂.',
+'En sentido inverso, elijamos en cada parte una quebrada a menos de ε/2 de su supremo. Al concatenarlas obtenemos una sola quebrada admisible.',
+F('ℓ ≥ s₁ + s₂ > ℓ₁ + ℓ₂ − ε')+'Como vale para todo ε > 0, se sigue la otra desigualdad. Por tanto, ℓ = ℓ₁ + ℓ₂.'),
+E('Teorema 17.2 · Segundo paso','Un ángulo cualquiera en grados',6,steps,
+'Dividimos una vuelta en N ángulos iguales. Los arcos son congruentes y suman L, de modo que cada uno mide L/N.',
+'Sea α la medida en grados y m = ⌊Nα/360⌋. El arco contiene m partes completas y queda cubierto por m + 1 partes.',
+F('mL/N ≤ ℓ ≤ (m + 1)L/N')+'El número αL/360 está en ese mismo intervalo. La diferencia no excede L/N, que se hace arbitrariamente pequeño.',
+F('ℓ = αL/360 = παR/180')+'Así se incluyen también los ángulos que no son fracciones racionales de una vuelta.'),
+E('Medida radial · El radián','Un arco tan largo como el radio',60,['Ángulo',10,330,1,[[30,'30°'],[45,'45°'],[180/Math.PI,'1 rad'],[180,'180°']],38],
+'La medida en radianes de un ángulo es el cociente entre la longitud de su arco y el radio.'+F('θ = ℓ/R = πα/180'),
+'Si ℓ = R, entonces θ = 1 radián. Esto equivale a 180/π grados, aproximadamente 57.3°.',
+F('30° = π/6 rad &nbsp; · &nbsp; 45° = π/4 rad<br>90° = π/2 rad &nbsp; · &nbsp; 180° = π rad'),
+'La fórmula ℓ = Rθ requiere θ en radianes. Por ejemplo, si R = 3 cm y α = 60°, entonces ℓ = 3(π/3) = π cm.'),
+E('Área · Definición','Del contorno a la región',5,sides,
+'La <b>circunferencia</b> consta de los puntos a distancia R del centro O. El <b>círculo</b> incluye todos los puntos a distancia menor o igual que R.',
+'El área de cualquier polígono convexo inscrito queda acotada por el área del cuadrado circunscrito, 4R². La inclusión implica esta desigualdad por aditividad.',
+F('S = sup {S(P) ∣ P convexo inscrito}')+'Agregar un vértice en un arco entre vecinos añade un triángulo de área positiva.',
+'Para todo δ > 0 podemos elegir P con S − δ < S(P) ≤ S. ¿Cómo conseguimos aproximar simultáneamente el área y el perímetro?'),
+E('Teorema 17.3 · Construcción','Un solo polígono para tres condiciones',0,sw('Malla','Añadir P₁','Añadir P₂'),
+'Fijamos una longitud ε con 0 < ε < R. Queremos un polígono P con lados menores que ε, perímetro próximo a L y área próxima a S.',
+'Primero elegimos una división regular tan fina que sus arcos midan menos que ε. Cada cuerda es menor que su arco y el centro queda dentro.',
+'Por los dos supremos, elegimos P₁ con p(P₁) > L − ε y P₂ con S(P₂) > S − εR.',
+'Unimos las tres listas de vértices y los ordenamos sobre la circunferencia. Añadir vértices conserva las cotas inferiores y las nuevas cuerdas siguen en arcos pequeños.'),
+E('Teorema 17.3 · Estimación local','¿Cuánto mide la altura de cada triángulo?',8,['Lados',4,32,1,[[4,'4'],[8,'8'],[16,'16']],250],
+'Unimos O a los vértices de P. Para un lado AB de longitud b < ε, trazamos la perpendicular OM. El pie M es el punto medio de AB.',
+'En el triángulo OMA, la desigualdad triangular da R < OM + AM. Como AM = b/2 < ε, resulta'+F('R − ε < OM ≤ R'),
+'Multiplicamos por b/2 y aplicamos la fórmula del triángulo.'+F('½ b(R − ε) ≤ S(OAB) ≤ ½ bR'),
+'La estimación vale para cada lado, aunque las alturas sean distintas. La imagen muestra el caso regular.'),
+E('Teorema 17.3 · Conclusión','El área del círculo',6,sides,
+'Sumemos las desigualdades de todos los triángulos. Escribimos p para el perímetro de P.'+F('½ p(R − ε) ≤ S(P) ≤ ½ pR'),
+'Usamos L − ε < p ≤ L y S(P) ≤ S < S(P) + εR para obtener'+F('½ (L − ε)(R − ε) ≤ S ≤ ½ LR + εR'),
+'Al hacer ε tan pequeño como queramos, ambas cotas se acercan a LR/2. El área S es fija, así que S = LR/2.',
+'Por el teorema 17.1 y la definición de π,'+F('S = ½ (2πR)R = πR²')),
+E('Sector circular · Proporcionalidad','¿Qué fracción del círculo ocupa el sector?',120,angleMax,
+'Un sector está limitado por dos radios y el arco elegido entre ellos. La medida de ese arco determina cuál de los dos sectores consideramos.',
+'Una división en N sectores iguales da área πR²/N por sector. Encerrando el ángulo entre dos divisiones consecutivas, como en 17.2, el error es a lo sumo πR²/N.',
+F('S<sub>sector</sub> = (α/360)πR² = ½ R²θ')+'Aquí α está en grados y θ en radianes.',
+'Como ℓ = Rθ, también tenemos S<sub>sector</sub> = Rℓ/2. Esta expresión recuerda el área de un triángulo de altura R y base de longitud ℓ.'),
+E('Segmento circular · Dos casos','¿Restamos o sumamos el triángulo?',110,angleMax,
+'Una cuerda AB recorta dos segmentos circulares. Elegimos el que queda entre la cuerda y el arco marcado. Sea T el área del triángulo OAB.',
+'Si α < 180°, el sector contiene al triángulo. Si α > 180°, el triángulo está fuera del sector mayor y completa el segmento.',
+F('Menor   S = S<sub>sector</sub> − T<br>Mayor   S = S<sub>sector</sub> + T'),
+'Para 180°, AB es un diámetro y cada segmento es un semicírculo. El triángulo se degenera y su área es cero.'),
+E('Problema final · Síntesis','Una cuerda, dos segmentos',0,sw('Menor','Mayor','Círculo'),
+'Un círculo de radio 6 cm tiene una cuerda cuyos extremos forman un ángulo central de 90°. Calcula las áreas de ambos segmentos.'+Q('¿Cuál de las dos regiones contiene al centro?'),
+'El sector menor es un cuarto del círculo y el triángulo es rectángulo isósceles.'+F('S<sub>sector</sub> = 9π cm² &nbsp; · &nbsp; T = 18 cm²'),
+F('S<sub>menor</sub> = (9π − 18) cm²<br>S<sub>mayor</sub> = (27π + 18) cm²'),
+'La suma es 36π cm², el área del círculo completo. El arco menor mide 3π cm. ¿Por qué su longitud se expresa en cm y el área en cm²?')
+];
+const canDrag=()=>[8,13,14].includes(k),pointer=p=>((Math.atan2(164-p.y,p.x-270)/rad)+360)%360,display=x=>dec(x,2)+(canDrag()?'°':'');
+function draw(){
+$('pic').style.cursor=canDrag()?'grab':'default';let cap='',a,b,c,d,e,f,g,h,i,m,n=v,r=125,t,u,q,p,w,H,A,B,C,D;z='';
+let phi=180/v;
+switch(k){
+case 0:{
+let angles=[20,160,214,280,330];if(v)angles.splice(1,0,90);if(v===2)angles.push(55,125,188,246,305,356);p=angles.sort((x,y)=>x-y).map(x=>pt(O,r,x));ring(O,r);shape(p,N,green);verts(p);A=pt(O,r,20);B=pt(O,r,160);C=pt(O,r,90);line(A,B,R,3,v?'7 6':'');label(A,'A',19,-4);label(B,'B',-18,-4);if(v)label(C,'C',0,-19,T);cap=p.length+' lados    ·    Perímetro ≈ '+dec(len(p)/r,4)+' R';break}
+case 1:case 4:case 9:case 12:{
+r=k===4?136*cos(phi):128;p=reg(n,r,90+phi);if(k===1||k===9)box(270-r,164-r,2*r,2*r,R,'none',2);if(k===4)shape(reg(n,136,90+phi),R,'none',2.6);
+ring(O,r,N,2.5,k===9?'#f4ddbf':'none');shape(p,T,k===4?'none':green,3);if(k===12){fan(p,O,G);shape([O,p[0],p[1]],R,orange);line(O,mix(p[0],p[1]),R)}
+if(n<26)p.forEach(x=>dot(x,T,3));label(O,'O',0,18);let ratio=n*sin(phi),area=ratio*cos(phi);
+if(k===1){line(O,pt(O,r,0),N,2);tx([332,149],'R');cap='p ≈ '+dec(2*ratio,5)+' R    ·    Cota superior 8R'}
+if(k===4)cap=s>=2?'Interior ≈ '+dec(ratio,6)+'   ·   Exterior ≈ '+dec(n*Math.tan(phi*rad),6):'Perímetros divididos por el diámetro';
+if(k===9)cap='Área inscrita ≈ '+dec(area,5)+' R²    ·    Cuadrado 4R²';
+if(k===12)cap='R = 1    ·    p/2 ≈ '+dec(ratio,5)+'    ·    S(P) ≈ '+dec(area,5);break}
+case 2:{
+let eps=10**(-v),l=2*PI;n=3;while(l-2*n*sin(180/n)>=eps)n*=2;
+let x=70,y=205,X=470,U=X-400*(l-2*n*sin(180/n))/eps;
+line([33,y],[510,y],N,2);line([x,y],[X,y],T,8);dot([x,y],R,6);dot([X,y],N,6);tx([x,y+30],'L − ε',R);tx([X,y+30],'L');note(270,54,'R = 1     ·     ε = '+eps,T,21);
+if(s){dot([U,y],R,8);line([U,y-8],[U,142],R,2);note(270,113,'p ≈ '+dec(2*n*sin(180/n),8),R,22)}
+cap=s?'Ejemplo regular · '+n+' lados · intervalo ampliado':'¿Puede L − ε ser una cota superior?';break}
+case 3:{
+for(let [o,t,x] of [[[122,160],66,'R₁'],[[378,160],66*v,'R₂']]){ring(o,t);p=[12,69,143,190,258,301].map(y=>pt(o,t,y));shape(p,T,green);line(o,p[0],R,3);dot(o);tx(plus(o,0,22),x,R)}
+cap='R₂/R₁ = '+v+'    ·    p₂/p₁ = '+v;break}
+case 5:case 6:{
+let o=[270,236];r=192;let ang=k===5?seq(v+1,i=>12+156*i/v):[12,47,124,148,168];if(k===6&&v)ang.splice(2,0,83);p=ang.map(a=>pt(o,r,a));shape(curve(o,r,12,168),T,'none',5,false);dash(p[0],o);dash(o,p.at(-1));label(o,'O',0,21);
+shape(p,N,'none',3,false);if(k===6&&v===2){shape(p.slice(0,3),R,'none',4,false);shape(p.slice(2),'#344b96','none',4,false)}p.forEach(x=>dot(x,N,4));label(p[0],'A',19,5);label(p.at(-1),'B',-19,5);if(k===6)label(pt(o,r,83),'C',0,-20,R);cap=k===5?'Longitud de la quebrada ≈ '+dec(len(p,false)/r,5)+' R':v===2?'s = s₁ + s₂':'El arco verde permanece fijo';break}
+case 7:{
+let alpha=137;m=Math.floor(alpha*n/360);a=m*360/n;b=(m+1)*360/n;ring(O,r);shape([O,...curve(O,r,a,b)],'none',orange);for(let i=0;i<n;i++)line(O,pt(O,r,i*360/n),G,1.3);
+line(O,pt(O,r,0));line(O,pt(O,r,alpha),R);arc(O,r,0,alpha,T,5);dot(O);tx([270,190],'137°');cap='m = '+m+'    ·    '+dec(a,2)+'° ≤ 137° < '+dec(b,2)+'°';break}
+case 8:case 13:case 14:case 15:{
+a=k===15?(v===0?90:v===1?270:360):v;r=125;let st=k===15&&v===1?90:0;let path=curve(O,r,st,st+a);A=path[0];B=path.at(-1);ring(O,r,G,2);
+if(k===13||k===8)shape([O,...path],'none',k===13?green:blue);
+if(k===14||k===15){shape(path,'none',green);if(s&&a!==180&&a!==360)shape([A,B,O],R,s===1?orange:'none',2,true,s>1?'5 5':'');if(a!==360)line(A,B,R,3)}
+shape(path,T,'none',5,false);if(a!==360){line(O,A,N,2.5);line(O,B,N,2.5);if(k===8)arc(O,36,0,a,R,3);
+tx(pt(O,r+19,st),'A');tx(pt(O,r+19,st+a),'B');if(k!==15)mark(B);if(k===8)tx([333,a>300?146:180],'R',N)}
+dot(O);tx([257,180],'O');if(k===8)cap='θ ≈ '+dec(a*rad,5)+' rad    ·    ℓ ≈ '+dec(a*rad,5)+' R';
+if(k===13)cap='Fracción del círculo ≈ '+dec(a/360,4)+(s>=2?'    ·    Área ≈ '+dec(a*rad/2,4)+' R²':'');
+if(k===14)cap=(a===180?'Semicírculo':a<180?'Segmento menor':'Segmento mayor')+(s===1?'   ·   Triángulo naranja':'')+(s>=2?'   ·   S ≈ '+dec((a*rad-sin(a))/2,4)+' R²':'');
+if(k===15)cap=['Segmento menor','Segmento mayor','Círculo completo'][v]+(s>=2?'    ·    '+dec([9*PI-18,27*PI+18,36*PI][v],3)+' cm²':'');break}
+case 10:{
+let ang=seq(10,i=>i*36);let list1=[13,55,102,174,201,252,298,339],list2=[26,78,128,155,228,282,314];if(v)ang.push(...list1);if(v===2)ang.push(...list2);
+p=ang.sort((x,y)=>x-y).map(a=>pt(O,r,a));ring(O,r,N);shape(p,T,green,2);ang.forEach(x=>dot(pt(O,r,x),list1.includes(x)?R:list2.includes(x)?'#51419b':T,5));label(O,'O',0,20);cap=p.length+' vértices    ·    p ≈ '+dec(len(p)/r,4)+' R    ·    ε = 0.7R';break}
+case 11:{
+let o=[270,280];r=224;a=180/n;A=pt(o,r,90+a);B=pt(o,r,90-a);m=mix(A,B);shape(curve(o,r,24,156),G,'none',2,false);shape([o,A,B],N,green);line(o,m,R,3);tx(plus(mix(o,A),-18,0),'R');label(m,'M');label(o,'O',0,21);label(A,'A',-16,-8);label(B,'B',16,-8);cap='b ≈ '+dec(2*sin(a))+' R    ·    OM ≈ '+dec(cos(a),5)+' R';break}
+}
+$('pic').innerHTML=z;$('caption').textContent=cap}
+
+function sync(){const states={0:[0,1,1,2],6:[0,1,2,2],10:[0,0,1,2],15:[0,0,1,2]};if(states[k])v=states[k][s]}
+const configs=pages.map(p=>p.pop())
+function haltMotion(){clearInterval(timer);timer=null;if($('play'))$('play').textContent='▶ Animar'}
+function playAnim(){if(timer){haltMotion();return}let [name,l,u,step,keys,speed]=configs[k];if(v>=u)v=l;let delta=(u-l)>60?Math.ceil((u-l)/120)*step:step;update();$('play').textContent='Ⅱ Pausa';timer=setInterval(()=>{v=Math.min(u,v+delta);update();if(v>=u)haltMotion()},speed)}
+function change(x){haltMotion();v=x;update()}
+function controls(){let o=configs[k],html='';if(o){let [name,l,u,step,keys,speed]=o;if(name)html='<label for="range">'+name+'</label><input type="range" min="'+l+'" max="'+u+'" step="'+step+'" id="range" oninput="change(+this.value)"><output for="range" id="value"></output>';html+=keys.map(x=>'<button data-v="'+x[0]+'" onclick="change('+x[0]+')">'+x[1]+'</button>').join('');if(speed)html+='<button id=play onclick="playAnim()">▶ Animar</button>'}
+$('controls').innerHTML=html;$('controls').style.display=html?'flex':'none'}
+function update(){draw();if($('range')){$('range').value=v;$('value').textContent=display(v)}document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('active',+b.dataset.v===v))}
+function fit(){document.body.style.fontSize='';if(innerWidth>800){let f=parseFloat(getComputedStyle(document.body).fontSize);while(document.body.scrollHeight>innerHeight+1&&f>15){document.body.style.fontSize=(f-=.5)+'px'}}}
+window.addEventListener('resize',fit)
+function render(){
+let p=pages[k],m=p.length-4;
+$('notes').innerHTML=p[3]+p.slice(4,4+s).map((t,i)=>'<div class="step '+(i===s-1?'last':'')+'">'+t+'</div>').join('');
+$('title1').textContent=p[1];$('tag').textContent=p[0];$('count').textContent=(k+1)+' / '+pages.length;$('phase').textContent='Paso '+(s+1)+' / '+(m+1);$('next').textContent=s<m?'Revelar →':k===pages.length-1?'Reiniciar':'Siguiente →';$('prev').disabled=!k&&!s;$('dots').innerHTML=pages.map((x,i)=>'<button aria-label="'+x[1]+'" title="'+x[1]+'" onclick="go('+i+')" class="'+(i<=k?'on':'')+'"></button>').join('');controls();update();fit()
+}
+function go(i,end=false){haltMotion();k=i;s=end?pages[k].length-4:0;v=pages[k][2];sync();$('menu').close();render();scrollTo(0,0)}
+function move(d){haltMotion();if(d===1&&s===pages[k].length-4)return go((k+1)%pages.length);if(d<0&&!s)return k&&go(k-1,true);s+=d;sync();render()}
+$('menu').innerHTML='<small>Pogorélov · §17 · Longitud de la circunferencia y área del círculo</small>'+pages.map((p,i)=>'<button onclick="go('+i+')">'+(i+1)+' · '+p[1]+'</button>').join('')+'<button onclick="document.getElementById(\'menu\').close()">Cerrar</button>';
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('Usa F11 para activar la pantalla completa.')}}
+document.addEventListener('keydown',e=>{if($('menu').open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.tagName==='INPUT'&&e.key.includes('Arrow'))return;if(['ArrowRight','PageDown',' ','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();move(['ArrowLeft','PageUp'].includes(e.key)?-1:1)}if(e.key.toLowerCase()==='r')go(k);if(e.key==='Home')go(0);if(e.key==='End')go(pages.length-1,true);if(e.key.toLowerCase()==='f')full();if(e.key.toLowerCase()==='m')$('menu').showModal()});
+
+function drag(e){if(dragId!==e.pointerId||!canDrag())return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('pic').getScreenCTM().inverse());let o=configs[k];change(Math.min(o[2],Math.max(o[1],Math.round(pointer(p)))))}
+$('pic').onpointerdown=e=>{if(canDrag()){dragId=e.pointerId;$('pic').setPointerCapture(e.pointerId);drag(e)}};$('pic').onpointermove=drag;$('pic').onlostpointercapture=()=>dragId=null;go(0)
+</script></html>
