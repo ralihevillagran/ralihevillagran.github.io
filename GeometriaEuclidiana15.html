@@ -1,0 +1,209 @@
+<!doctype html><html lang="es"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>§15 · Polígonos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f49;background:#faf9f4;font:clamp(17px,1.63vw,34px)/1.36 'Segoe UI',Arial,sans-serif;--t:#00776e;--r:#b64423}body,dialog{color:#142f49}body{display:flex;flex-direction:column;min-height:100dvh}header,footer,nav,.bar{display:flex;align-items:center;gap:.6em}header,footer{padding:.75em 4vw;border-bottom:1px solid #ccd5d4;font-size:.84em}header strong{letter-spacing:.09em;font-size:.86em}button,select{font:inherit;color:inherit;background:transparent;border:1px solid #bdcbc9;border-radius:.5em;padding:.45em .8em;cursor:pointer}button:hover,button.active{background:#d9efea;border-color:var(--t)}button:disabled{opacity:.4;cursor:default}button.primary{background:#143653;color:white;border-color:#143653}button.primary:hover{background:var(--t)}.push{margin-left:auto}main{width:92%;margin:auto;padding:1.1em 0}small{color:var(--t);font-size:.74em;font-weight:700;letter-spacing:.09em;text-transform:uppercase}h1{font:normal 2.25em/1.12 Georgia,serif;margin:.18em 0 .55em;letter-spacing:-.028em}section{display:grid;grid-template-columns:1.08fr 1fr;gap:4vw;align-items:start}figure{margin:0;background:#edf3f1;border:1px solid #d2e0dc;border-radius:1em;overflow:hidden}svg{width:100%;display:block;max-height:43vh;min-height:230px;touch-action:none}svg text{font:italic 24px Georgia;fill:currentColor;paint-order:stroke;stroke:#edf3f1;stroke-width:5;stroke-linejoin:round}.bar{padding:.7em 1em;justify-content:center;flex-wrap:wrap;font-size:.83em;border-top:1px solid #ceded9}input{accent-color:var(--t);flex:1;min-width:90px;cursor:pointer}output{min-width:3em;font-weight:bold}.bar button{padding:.27em .52em}article{padding:.1em 0}p{margin:0 0 .62em}b{color:var(--t)}i{color:var(--r);font-style:normal;font-weight:bold}.math{font:1.18em/1.45 Georgia,serif;background:#e5f2ed;border-left:.16em solid var(--t);padding:.36em .55em;margin:.44em 0}.step{border-top:1px solid #d1dbd8;padding:.55em 0;animation:show .22s ease-out}.q{font-weight:600;margin:.6em 0;color:#963f26}footer{margin-top:auto;border-top:1px solid #ccd5d4;border-bottom:none}nav{gap:.28em}nav button{padding:0;width:1.55em;height:.43em;background:#d4ddda;border:none}nav button.on{background:var(--t)}dialog{border:0;border-radius:1em;padding:1em;background:#faf9f4;max-width:95vw}dialog::backdrop{background:#122d46aa}dialog button{display:block;text-align:left;width:100%;margin:.2em 0;font-size:.86em;padding:.3em .6em}table{border-collapse:collapse;text-align:center;width:100%;font:1.06em Georgia}td,th{padding:.26em;border-bottom:1px solid #ccd8d5}tr.sel{background:#d2eee4} @keyframes show{from{opacity:.1;transform:translateY(4px)}}@media(max-width:800px){section{grid-template-columns:1fr}nav,header strong,.hint{display:none}h1{font-size:1.75em}footer{position:sticky;bottom:0;background:#faf9f4}svg{max-height:36vh}}@media(min-width:801px) and (max-aspect-ratio:2/1){body{font-size:clamp(16px,min(1.68vw,2.93vh),34px)}} 
+nav button{width:1em;height:.53em}.step{animation:none;padding:.44em 0}.last{animation:show .26s ease-out}#caption{font-weight:600;color:#165458;font-size:.84em;text-align:center;padding:.42em .5em .7em}dialog{max-height:88vh;overflow:auto}svg{cursor:default;max-height:41vh}input{width:5em}body{min-height:100vh}.bar{gap:.45em; padding:.65em}output{min-width:1.6em}h1{font-size:2.08em}main{padding:.8em 0}.math{margin:.29em 0}.q{margin:.45em 0}@media(max-width:800px){svg{min-height:0}header,footer{font-size:.77em}h1{font-size:1.65em}footer{padding:.7em 2vw}}@media(prefers-reduced-motion:reduce){.last{animation:none}}</style>
+<header><strong>GEOMETRÍA EUCLIDIANA</strong><span> · §15</span><button class=push onclick="document.getElementById('menu').showModal()">☰ Temario</button><button onclick="full()">⛶ Pantalla completa</button></header>
+<main><small id=tag></small><h1 id=title1></h1><section><figure><svg id=pic viewBox="0 0 540 330" aria-label="Construcción geométrica interactiva"></svg><div id=caption></div><div id=controls class=bar></div></figure><article id=notes aria-live=polite></article></section></main>
+<footer><span id=count></span><nav id=dots></nav><span class=push id=phase></span><button id=prev onclick="move(-1)">← Atrás</button><button id=next class=primary onclick="move(1)"></button></footer>
+<dialog id=menu></dialog>
+<script>
+const $=id=>document.getElementById(id),T='#00776e',R='#b64423',N='#163854',G='#869c9c',rad=Math.PI/180,cos=x=>Math.cos(x*rad),sin=x=>Math.sin(x*rad),fmt=n=>String(+n.toFixed(3)).replace('-','−'),F=x=>'<div class=math>'+x+'</div>',Q=x=>'<div class=q>'+x+'</div>';
+const pages=[
+['§15 · Polígonos','¿Qué hace convexo a un polígono?',0,
+'Unimos en orden A, B, C, D, E y volvemos a A. Los segmentos forman el <b>polígono</b>. Los extremos de cada lado son vértices contiguos.'+Q('Mueve C hacia dentro. ¿Qué ocurre a ambos lados de la recta BC?'),
+'Para que el polígono sea <b>convexo</b>, cada recta que contiene un lado debe dejar al resto del contorno en un mismo semiplano y tocarlo únicamente en ese lado.',
+'Basta una recta que falle para descartar la convexidad. En el caso límite, B, C y D son colineales y la recta BC contiene también CD.'],
+['Teorema 15.1 · Separación','Una quebrada que cambia de semiplano',0,
+'Una <b>quebrada</b> es una sucesión de segmentos unidos extremo con extremo. A y F quedan en semiplanos opuestos respecto de la recta ℓ.'+Q('¿Por qué algún segmento tiene que tocar ℓ?'),
+'Si un vértice está en ℓ, ya hay contacto. En otro caso, recorre los vértices desde A hasta encontrar el primero del otro lado.',
+'Su antecesor sigue en el semiplano de A. El segmento que los une corta ℓ.'+F('Extremos separados ⟹ hay intersección'),
+'El recíproco falla. Una quebrada puede cruzar la recta dos veces y regresar al semiplano inicial.'],
+['Teorema 15.2 · Rectas y contornos','¿Puede una recta tocar tres puntos?',0,
+'Si una recta ℓ contiene tres puntos distintos de un polígono convexo, contiene un lado completo.'+Q('Compara una secante con una recta que coincide con un lado.'),
+'Ordena los puntos A, B, C sobre ℓ, con B entre A y C. Sea m la recta de un lado que contiene a B.',
+'Si m ≠ ℓ, se cortan en B. Las dos semirrectas opuestas BA y BC quedan a distintos lados de m.',
+'Esto contradice la convexidad. Luego m = ℓ. La hipótesis se refiere a tres puntos del <b>contorno</b>.'],
+['Teorema 15.3 · Diagonales','Una diagonal divide el polígono',7,
+'Una <b>diagonal</b> une dos vértices no contiguos. Elegimos A y D. ¿Por qué resultan dos polígonos convexos a lados opuestos de AD?',
+'La recta AD no contiene un lado, pues entonces A y D serían sus extremos. Por 15.2, solo corta el contorno en A y D.',
+'Cada cadena de A a D, salvo sus extremos, queda en un semiplano. Si cambiara de lado, por 15.1 habría un tercer contacto.',
+'Por convexidad, D queda dentro del ángulo de A formado por sus dos lados. Así, AD separa a los dos vecinos de A y las cadenas quedan en lados opuestos.',
+'Cerremos cada cadena con AD. Los lados antiguos conservan su condición de apoyo y AD también la cumple. Ambos polígonos son convexos.'],
+['Teorema 15.4 · Inducción','La suma de los ángulos interiores',8,
+'Sea Sₙ la suma de los ángulos interiores de un polígono convexo de n lados. Para un triángulo, S₃ = 180°.'+Q('Al cortar por una diagonal, ¿cuántos lados contamos en total?'),
+'Por 15.3 obtenemos dos polígonos más pequeños. Contamos la diagonal dos veces.'+F('n₁ + n₂ = n + 2'),
+'La diagonal parte los ángulos de sus extremos sin superponerlos. Los demás se conservan. Así, S(n) = S(n₁) + S(n₂).',
+'Por inducción fuerte, cada pieza cumple la fórmula.'+F('Sₙ = (n₁ + n₂ − 4) · 180°<br> = (n − 2) · 180°')],
+['Teorema 15.4 · Ángulos exteriores','¿Por qué siempre se gira una vuelta?',5,
+'Prolongamos el lado de llegada. El ángulo exterior ε es el adyacente al interior α. Tomamos uno por vértice, con el mismo sentido de recorrido.',
+F('α + ε = 180°')+'En los n vértices, la suma de ambos tipos de ángulos es n · 180°.',
+'Restamos la suma de los interiores.'+F('Σ ε = n · 180° − (n − 2) · 180°<br> = 360°'),
+'La suma vale para todo polígono convexo. Solo cuando los giros son iguales podemos concluir que cada uno mide 360°/n.'],
+['Definición · Polígono complementado','¿El punto X pertenece al polígono?',0,
+'Para cada lado elegimos el semiplano cerrado que contiene al polígono convexo. La intersección de todos ellos es el <b>polígono complementado</b>.'+Q('Arrastra X o elige una de las tres posiciones.'),
+'Los puntos interiores cumplen estrictamente todas las condiciones. Un punto de la frontera pertenece al menos a una de las rectas de los lados.',
+F('Polígono complementado<br> = contorno ∪ interior')+'Una secante puede tener solo dos puntos en el contorno y todo un segmento en la región.'],
+['Teorema 15.5 · Perímetros','Recortar un polígono convexo',0,
+'La región convexa P está contenida en la región convexa Q. El perímetro L es la suma de las longitudes de los lados.'+Q('¿Puede P tener mayor perímetro que Q?'),
+'Cortamos Q por la recta de un lado de P y conservamos el semiplano que contiene a P. Si hay puntos a ambos lados, las dos cadenas del contorno cruzan la recta por 15.1. Por 15.2 hay solo dos cruces.',
+'Un corte efectivo sustituye la quebrada exterior por el segmento entre sus extremos. La desigualdad triangular estricta reduce el perímetro.',
+'Al usar todos los lados queda P, pues es la intersección de sus semiplanos. Si P ≠ Q hubo al menos un corte efectivo.'+F('L(P) ≤ L(Q), con igualdad solo si P = Q.')],
+['Ejercicio 8 · Aplicación','¿Cabe el triángulo en el cuadrado?',0,
+'Un triángulo equilátero tiene lado 4 cm. Un cuadrado tiene lado 3 cm. Podemos girar y trasladar el triángulo.'+Q('¿Existe alguna posición en la que quepa por completo?'),
+'La figura permite ensayar posiciones, pero necesitamos un argumento que cubra todas las orientaciones.',
+F('L(triángulo) = 3 · 4 = 12 cm<br>L(cuadrado) = 4 · 3 = 12 cm'),
+'Si cupiera, por 15.5 su perímetro sería estrictamente menor porque las figuras son distintas. La igualdad lo impide. <b>No cabe.</b>'],
+['Teorema 15.6 · Longitud','Una quebrada que abarca a otra',0,
+'La quebrada γ es <b>convexa</b> si al cerrarla con AB se obtiene un polígono convexo. Otra quebrada γ′ une A con B por el mismo lado de la recta AB y evita el interior de ese polígono. Decimos que γ′ abarca a γ.',
+'Descartamos retrocesos sobre AB. La recta por el punto medio de AB y el de un lado de γ separa A y B. Por 15.1, γ′ la cruza en ese lado o más allá, pues el tramo intermedio es interior.',
+'Por tanto, γ′ alcanza la recta de ese lado. Unimos su primer y último contacto con un segmento. Este evita el interior y acorta cualquier desvío por desigualdad triangular.',
+'Tras cada corte quedamos del lado de AB y conservamos los semiplanos anteriores. Al final solo podemos recorrer γ. Cualquier retroceso añade longitud.'+F('L(γ′) ≥ L(γ), con igualdad solo si coinciden.')],
+['Regularidad · Congruencia','¿Qué determina un polígono regular?',6,
+'Un polígono convexo es <b>regular</b> si todos sus lados son iguales y todos sus ángulos interiores son iguales.'+Q('¿Basta la igualdad de los lados?'),
+'Un rombo que no es cuadrado muestra que falta la condición angular. En un polígono regular, todos los giros son iguales.'+F('ε = 360°/n &nbsp; · &nbsp; α = 180° − ε'),
+'Superpongamos un lado de dos polígonos regulares del mismo n y del mismo lado. Si hace falta, reflejamos uno para que ambos queden en el mismo semiplano.',
+'El ángulo interior determina la siguiente semirrecta y la longitud fija el siguiente vértice. Al repetir, coinciden todos los vértices. Son congruentes.'],
+['Teorema 15.7 · Reflexiones','Ejes de simetría',6,
+'La <b>mediatriz</b> de un lado y la <b>bisectriz</b> de un ángulo interior son ejes de simetría del polígono regular.'+Q('¿Qué vértices intercambia cada reflexión?'),
+'La reflexión en la mediatriz intercambia los extremos del lado y conserva el semiplano del polígono respecto de ese lado. Por el argumento de congruencia, la imagen coincide con el original.',
+'La reflexión en la bisectriz fija el vértice e intercambia sus vecinos porque los lados son iguales. A partir de esos tres vértices, los demás quedan determinados.',
+'Si n es impar, cada eje pasa por un vértice y el punto medio del lado opuesto. Si n es par, hay n/2 ejes de cada tipo. En total hay n.'],
+['Teorema 15.8 · Existencia','Una circunferencia por todos los vértices',7,
+'Un polígono está <b>inscrito</b> en una circunferencia cuando todos sus vértices pertenecen a ella.'+Q('Por tres vértices consecutivos A, B y C pasa una única circunferencia. ¿Por qué también pasa por D?'),
+'Su centro O equidista de B y C, así que pertenece a la mediatriz de BC. Al reflejar respecto de ella, O queda fijo y la circunferencia se conserva.',
+'Por 15.7 la reflexión también conserva el polígono. Intercambia B con C y lleva A a D. Por eso D pertenece a la misma circunferencia.',
+'Ahora usamos B, C y D, y repetimos hasta incluir todos los vértices. Para n = 3 basta la construcción inicial.'],
+['Teorema 15.8 · Tangencia','Una circunferencia tangente a todos los lados',6,
+'Un polígono está <b>circunscrito</b> a una circunferencia si todos sus lados son tangentes a ella. Tomemos el centro O de la circunferencia que pasa por los vértices.',
+'Los triángulos formados por O y cada lado son congruentes por LLL. Tienen dos radios R y la misma base.',
+'Las alturas desde O tienen igual longitud r y llegan a los puntos medios de los lados. Llamamos <b>apotema</b> a esa distancia.',
+'La circunferencia de centro O y radio r toca cada lado perpendicularmente al radio en su punto medio. Así obtenemos las dos circunferencias concéntricas.'],
+['Teorema 15.9 · Semejanza','Misma forma, distinto tamaño',6,
+'Dos polígonos regulares con el mismo número de lados son semejantes. Sean p y q sus longitudes de lado.'+Q('¿Qué factor lleva un lado de longitud q a uno de longitud p?'),
+'Una homotecia de centro O multiplica todas las distancias por k y conserva los ángulos.'+F('k = p/q &nbsp; ⟹ &nbsp; kq = p'),
+'El polígono transformado sigue siendo regular y tiene los mismos lados que el primero. Por congruencia, un movimiento los superpone.',
+'La composición es una semejanza. Por tanto, los perímetros, los circunradios y las apotemas cambian en la misma proporción.'+F('L₁/L₂ = R₁/R₂ = r₁/r₂ = k')],
+['Conexión con §14 · Lados y radios','Del radio al lado',6,
+'El centro O y dos vértices consecutivos A y B forman un triángulo isósceles. Sea M el punto medio de AB y ℓ la longitud del lado.'+Q('¿Cuánto mide el ángulo AOM?'),
+'Las cuerdas iguales determinan arcos iguales, por lo que ∠AOB = 360°/n. La altura OM biseca ese ángulo. Así, φ = ∠AOM = 180°/n.',
+'En OMA, la hipotenusa mide R y el cateto opuesto mide ℓ/2.'+F('ℓ = 2R sen φ &nbsp; · &nbsp; r = R cos φ'),
+'Para n = 3, 4 y 6 se obtiene, respectivamente,'+F('ℓ₃ = R√3 &nbsp; · &nbsp; ℓ₄ = R√2 &nbsp; · &nbsp; ℓ₆ = R')],
+['Ejercicio 16 · Comparación','Dos polígonos y una misma circunferencia',6,
+'Un polígono regular está inscrito en la circunferencia de radio R. Otro, con el mismo número de lados, está circunscrito a ella.'+Q('¿Qué relación hay entre sus lados a y b?'),
+'En el primero, R es la hipotenusa del triángulo rectángulo. En el segundo, R es el cateto adyacente al mismo ángulo φ = 180°/n.',
+F('a = 2R sen φ &nbsp; · &nbsp; b = 2R tg φ')+'Al dividir obtenemos a/b = cos φ.',
+'Cuando aumenta n, φ se aproxima a 0° y la razón a/b se acerca a 1.'],
+['Ejercicio 17 · Cierre','El lado del octágono regular',8,
+'En una circunferencia de radio R inscribimos un octágono regular. Queremos expresar su lado ℓ usando solo R y radicales.'+Q('¿Cómo evitamos calcular directamente sen 22.5°?'),
+'El ángulo central entre dos vértices consecutivos es 360°/8 = 45°. Conocemos los dos radios y el ángulo comprendido.',
+'Aplicamos el teorema del coseno de la sección 14.'+F('ℓ² = R² + R² − 2R² cos 45°<br> = R²(2 − √2)'),
+'Como la longitud es positiva,'+F('ℓ = R √(2 − √2)')+'Es menor que R, como se espera al comparar con el hexágono regular.']
+];
+let offset=[0,0],k=0,s=0,v=0,j=0,z='',X=[235,165],timer=null,spin=0,dragId=null;
+const O=[270,164],pt=([x,y],r,a)=>[x+r*cos(a),y-r*sin(a)],mix=(p,q,t=.5)=>p.map((x,i)=>x+(q[i]-x)*t),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),cross=(a,b,p)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]),reg=(n,r=130,start=90,o=O)=>Array.from({length:n},(_,i)=>pt(o,r,start-i*360/n)),len=(P,closed=true)=>P.reduce((t,p,i)=>t+(i||closed?dist(p,P[(i+P.length-1)%P.length]):0),0);
+function shape(P,c=N,fill='none',w=3,closed=true,d=''){z+='<'+(closed?'polygon':'polyline')+' points="'+P.join(' ')+'" stroke="'+c+'" fill="'+fill+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+d+'"/>'}
+function line(a,b,c=N,w=3,d=''){shape([a,b],c,'none',w,false,d)}
+function extend(a,b,c=R){line(mix(a,b,-8),mix(a,b,9),c,2,'7 6')}
+function ring([x,y],r,c=G,w=2,fill='none'){z+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function dot(p,c=N,r=4){ring(p,r,c,0,c)}
+function tx([x,y],t,c=N,size=22,math=true){z+='<text x="'+x+'" y="'+(y+size*.34)+'" text-anchor="middle" style="color:'+c+';font:'+(math?'italic ':'600 ')+size+'px '+(math?'Georgia,serif':'Arial,sans-serif')+'">'+t+'</text>'}
+function label(p,t,dx=0,dy=-19,c=N){dot(p,c);tx([p[0]+dx,p[1]+dy],t,c)}
+function verts(P,names='',o=O){P.forEach((p,i)=>{dot(p);if(names[i])tx(mix(o,p,1+18/dist(o,p)),names[i])})}
+function arc(o,r,a,b,c=R,w=4){shape(Array.from({length:41},(_,i)=>pt(o,r,a+(b-a)*i/40)),c,'none',w,false)}
+function clip(P,a,b,closed=true){let out=[];for(let i=0;i<P.length;i++){let p=P[i],q=P[(i+1)%P.length],u=cross(a,b,p),t=cross(a,b,q);if(u>=-1e-6)out.push(p);if(!closed&&i===P.length-1)break;if(u*t<0&&Math.abs(u)>1e-6&&Math.abs(t)>1e-6)out.push(mix(p,q,u/(u-t)))}return out}
+let green='#c4e6dd',orange='#f6d6bf';
+function draw(){
+z='';$('pic').style.cursor=[0,1,2,6,8].includes(k)?'grab':'default';let cap='',n=v,P=reg(n),a,b,m,h,r,ang=180/n;
+switch(k){
+case 0:{
+let C=[455-2*v,160],B=[325,45],D=[325,275];P=[[90,65],B,C,D,[90,255]];extend(B,C);shape(P,N,'none');line(B,C,R,4);verts(P,'AB DE');ring(C,10,T,3,'white');tx([C[0]+20,160],'C',T);cap=v===65?'B, C y D están alineados':v>65?'No convexo · A y D quedan a lados opuestos':'Convexo · todos los lados cumplen la condición';break}
+case 1:{
+P=[[42,248],[123,181],[199,235],[308,64],[412,119],[495,45]];if(s===3)P[5]=[495,242];let y=s===3?150:150+v;line([15,y],[525,y],R);tx([510,y-17],'ℓ',R);shape(P,N,'none',3,false);P.forEach((p,i)=>label(p,'ABCDEF'[i],i===4?-16:0,i===0||i===2?21:-19));if(s>=1){for(let i=1;i<P.length;i++){let u=P[i-1],w=P[i];if((u[1]-y)*(w[1]-y)<=0){line(u,w,T,5);dot(mix(u,w,(y-u[1])/(w[1]-u[1])),R,7);if(s<3)break}}}cap=s===3?'A y F en el mismo semiplano':'A y F en semiplanos opuestos';break}
+case 2:{
+let y=s?260:140+v;P=[[95,260],[52,135],[235,43],[427,85],[465,260]];shape(P);line([20,y],[522,y],R,2);tx([503,y-18],'ℓ',R);if(y===260){line(P[0],P[4],T,5);[150,275,405].forEach((x,i)=>label([x,y],'ABC'[i],0,23));if(s===2){line([213,322],[435,100],R,3,'6 6');tx([450,110],'m',R);cap='Hipótesis para la contradicción'}else cap='ℓ contiene un lado entero'}else{P.forEach((p,i)=>{let q=P[(i+1)%5];if((p[1]-y)*(q[1]-y)<=0&&p[1]!==q[1])dot(mix(p,q,(y-p[1])/(q[1]-p[1])),T,7)});cap=y===43?'Un solo punto':'Dos puntos del contorno'}break}
+case 3:case 4:{
+let d=k===3?3:Math.max(2,Math.min(n-2,Math.floor(n/2)+j));P=reg(n,127,135);a=P[0];b=P[d];if(k===3&&s>=1)extend(a,b);if(s>=1){shape(P.slice(0,d+1),T,green);shape([...P.slice(d),a],R,orange);tx(mix(mix(a,b),P[1],.54),'Q₁',T);tx(mix(mix(a,b),P[n-1],.54),'Q₂',R)}else shape(P);line(a,b,N,3,'7 5');verts(P,'ABCDEFGHIJKL');if(k===3&&s>=3){line(a,P[1],T,5);line(a,P[n-1],R,5)}
+cap=k===3?'Diagonal AD · '+n+' lados':s?'n₁ = '+(d+1)+'    ·    n₂ = '+(n-d+1)+(s>=3?'    ·    S = '+(n-2)*180+'°':''):'n = '+n+'    ·    ¿cuánto vale n₁ + n₂?';break}
+case 5:{
+let w=360/n;P=reg(n,105,90-w/2,[262,188]);shape(P);verts(P);a=P[0];b=P[n-1];line(a,[a[0]+100,a[1]],R,2,'5 4');arc(a,38,0,-w);arc(a,28,-w,-180,T);tx(pt(a,60,-w/2),'ε',R);tx(pt(a,52,-90-w/2),'α',T);
+if(j){P.forEach((p,i)=>{let q=P[(i+n-1)%n];line(p,mix(p,q,-37/dist(p,q)),R,2);arc(p,18,-i*w,-(i+1)*w,R,3)})}cap='Ejemplo regular · '+n+' lados'+(s>=2?'   ·   ε ≈ '+fmt(w)+'°':'');break}
+case 6:{
+P=[[78,194],[150,49],[372,49],[460,194],[270,282]];shape(P,N,green);let side=P.map((p,i)=>cross(p,P[(i+1)%5],X)/dist(p,P[(i+1)%5])),f=Math.min(...side);if(f<=.00001){let i=side.indexOf(f);extend(P[i],P[(i+1)%5])}verts(P);ring(X,9,R,3,'white');tx([X[0]+(X[0]>495?-22:21),X[1]],'X',R);cap=f<-.00001?'Exterior · falla al menos una condición':f<=.00001?'Frontera · X pertenece al contorno':'Interior · X está dentro de los cinco semiplanos';break}
+case 7:{
+let H=reg(5,117),L=[[63,22],[477,22],[477,306],[63,306]],num=v;shape(L,G,'none',2,true,'5 5');for(let i=0;i<num;i++)L=clip(L,H[i],H[(i+1)%5]);shape(L,N,'#d8e3ea');shape(H,T,green,3);if(num<5){a=H[num];b=H[(num+1)%5];extend(a,b);let drop=clip(L,b,a);if(s>0)shape(drop,R,orange,2);line(a,b,T,4)}tx(O,'P',T);cap='Cortes '+num+'/5    ·    L actual ≈ '+fmt(len(L)/40)+'    ·    L(P) ≈ '+fmt(len(H)/40);break}
+case 8:{
+let side=177;shape([[181.5,75.5],[358.5,75.5],[358.5,252.5],[181.5,252.5]],T,green);P=reg(3,236/Math.sqrt(3),90+v,[270+offset[0],164+offset[1]]);shape(P,R,'none',4);verts(P);cap=s>=2?'Ambos perímetros miden 12 cm':'Arrastra el triángulo y modifica el giro';break}
+case 9:{
+let H=[[45,273],[160,145],[333,120],[490,273]],L=[[45,273],[72,95],[200,30],[311,79],[420,46],[490,273]];shape(H,T,green,2);line(H[0],H[3],G,2,'4 4');shape(L,G,'none',2,false,'5 5');for(let i=0;i<v;i++)L=clip(L,H[i],H[i+1],false);shape(L,R,'none',4,false);shape(H,T,'none',3,false);if(v<3&&s>0){extend(H[v],H[v+1]);if(s===1){let base=mix(H[0],H[3]),target=mix(H[v],H[v+1]);line(base,mix(base,target,2.5),N,2,'4 5');dot(base);dot(target)}}label(H[0],'A',0,22);label(H[3],'B',0,22);tx([234,157],'γ',T);if(v===0)tx([260,39],'γ′',R);cap='L actual ≈ '+fmt(len(L,false)/40)+'    ·    L(γ) ≈ '+fmt(len(H,false)/40);break}
+case 10:{
+P=reg(n,118,90+ang);shape(P,T,green);verts(P);line(P[0],P[1],R,5);
+if(s>=2){let end=s===3?n+1:Math.min(n+1,2+j);shape([...P,P[0]].slice(0,end),R,'none',5,false);for(let i=0;i<end-1;i++)dot(P[i],R,6)}
+cap=s?'n = '+n+'    ·    ε ≈ '+fmt(360/n)+'°    ·    α ≈ '+fmt(180-360/n)+'°':'Todos los lados y todos los ángulos son iguales';break}
+case 11:{
+let axis=90-j*ang;P=reg(n,126);shape(P,N,green);if(s===3)for(let i=0;i<n;i++)line(pt(O,146,90-i*ang),pt(O,-146,90-i*ang),G,1.5,'5 5');
+line(pt(O,155,axis),pt(O,-155,axis),R,3,'6 5');verts(P);a=P[j===0?1:0];b=P[j===0?n-1:1];line(a,b,T,2,'4 5');dot(a,T,8);dot(b,T,8);if(spin){let V=P.map((p,i)=>mix(p,P[(n+j-i)%n],spin));shape(V,R,'none',3,true,'6 3');dot(mix(a,b,spin),R,9)};cap=j?'Mediatriz de un lado':'Bisectriz de un ángulo interior';break}
+case 12:{
+P=reg(n,120,90+3*ang);ring(O,120,T);shape(P);if(s>=1)line(pt(O,151,90),pt(O,-151,90),R,2,'6 5');verts(P,'ABCD');label(O,'O',-17,17);P.slice(0,s===3?n:s>=2?4:3).forEach(p=>dot(p,T,7));if(s===2)line(P[0],P[3],R,2,'4 4');cap='Circunferencia circunscrita · '+n+' vértices';break}
+case 13:case 15:case 17:{
+P=reg(n,132,90+ang);a=P[0];b=P[1];m=mix(a,b);r=132*cos(ang);ring(O,132,G);shape(P);if(k===13&&s>0)P.forEach((p,i)=>{line(O,p,G,1.6);if(s>=2)line(O,mix(p,P[(i+1)%n]),T,1.8)});if(k===13&&s>=3)ring(O,r,T,3);
+shape([O,a,b],N,'#d6e4ef',2.5);line(a,b,R,4);if(k!==17&&(k!==13||s>=2)){line(O,m,T,3);shape([[270,m[1]+12],[282,m[1]+12],[282,m[1]]],T,'none',2,false);label(m,'M',0,-17,T);if(k===13)tx([285,(O[1]+m[1])/2],'r',T)}
+if(k===17||k===15&&s){arc(O,35,90-ang,k===17?90+ang:90,R);tx(pt(O,58,k===17?90:90-ang/2),k===17?'45°':'φ',R)}
+label(O,'O',0,22);label(a,'A',-17,-7);label(b,'B',17,-7);tx(mix(O,a).map((u,i)=>u+(i?10:-16)),'R');cap=k===13?'R es el circunradio'+(s>=2?'   ·   r es la apotema':''):k===17?'Octágono regular':s>=2?'ℓ ≈ '+fmt(2*sin(ang))+' R     ·     r ≈ '+fmt(cos(ang))+' R':'n = '+n+'    ·    ℓ = AB';break}
+case 14:{
+let factor=(j+5)/10;P=reg(n,88);let W=reg(n,88*factor);shape(W,T,green,3);W.forEach((p,i)=>line(O,factor>1?p:P[i],G,1.5,'5 4'));shape(P,R,'none',3,true,'6 4');label(O,'O',0,21);cap='Factor k = '+fmt(factor)+'    ·    n = '+n;break}
+case 16:{
+r=124*cos(ang);ring(O,r,G,2.5);P=reg(n,r,90+ang);let W=reg(n,124,90+ang);shape(W,R,'none');shape(P,T,'none');line(O,W[0]);line(O,W[1]);line(O,mix(W[0],W[1]),G);dot(O);tx([270,186],'O');tx([270,164-r-16],'b',R);tx([270,164-r*cos(ang)+18],'a',T);tx([287,164-r*.42],'R',N);cap=s>=2?'a ≈ '+fmt(2*sin(ang))+' R     ·     b ≈ '+fmt(2*Math.tan(ang*rad))+' R':'Inscrito (verde) y circunscrito (naranja)';break}
+}
+$('pic').innerHTML=z;$('caption').textContent=cap
+}
+const opts={
+0:['Posición de C',0,100,1,[0,65,95],['Convexo','Límite','Cóncavo']],
+1:['Altura de ℓ',-30,55,1,[0,31],['Cruce','Por B']],
+2:['Altura de ℓ',-97,120,1,[-97,0,120],['Vértice','Secante','Lado']],
+3:['Lados',5,12,1,[5,7,10]],
+4:['Lados',4,12,1,[]],
+5:['Lados',3,12,1,[]],
+7:['Cortes',0,5,1,[]],
+8:['Giro',0,120,1,[0,15,30]],
+9:['Recortes',0,3,1,[]],
+10:['Lados',3,12,1,[]],
+11:['Lados',3,12,1,[]],
+12:['Lados',4,10,1,[4,5,7]],
+13:['Lados',3,12,1,[3,4,6]],
+14:['Lados',3,10,1,[]],
+15:['Lados',3,12,1,[3,4,6,8]],
+16:['Lados',3,16,1,[4,6,12]]
+}
+function change(x){v=x;if(k===4||k===10)j=0;update()}
+function update(){draw();if(k===4)$('controls').lastElementChild.disabled=v===4;if($('value')){$('value').textContent=v+(k===8?'°':'');$('range').value=v}}
+function controls(){
+let html='',o=opts[k],btn=(name,act)=>'<button onclick="'+act+'">'+name+'</button>';
+if(o&&!(k===2&&s||k===1&&s===3)){let [name,l,u,d,vals,labs]=o;html='<label for="range">'+name+'</label><input type="range" id="range" min="'+l+'" max="'+u+'" step="'+d+'" value="'+v+'" oninput="haltMotion();change(+this.value)"><output id="value"></output>'+vals.map((x,i)=>btn(labs?labs[i]:x+(k===8?'°':''),'haltMotion();change('+x+')')).join('')}
+if(k===4)html+=btn('Otra diagonal','j=(j+Math.floor(v/2)-1)%(v-3)+2-Math.floor(v/2);draw()')
+if(k===5)html+=btn(j?'Un giro':'Todos los giros','j=1-j;render()')
+if(k===6)html+=['Interior','Frontera','Exterior'].map((t,i)=>btn(t,'X=[[235,165],[260,49],[446,77]]['+i+'];draw()')).join('')
+if(k===7||k===9)html+=btn('Un corte','haltMotion();change((v+1)%'+(k===7?6:4)+')')+btn('▶ Animar','play()')
+if(k===8)html+=btn('▶ Girar','play()')
+if(k===10&&s===2)html+=btn('Otro vértice','j=(j+1)%v;draw()')
+if(k===11)html+=btn('Bisectriz','haltMotion();j=0;draw()')+btn('Mediatriz','haltMotion();j=1;draw()')+btn('▶ Reflejar','play()')
+if(k===14)html+=btn('× 0.6','j=1;draw()')+btn('× 1','j=5;draw()')+btn('× 1.5','j=10;draw()')
+$('controls').innerHTML=html;$('controls').style.display=html?'flex':'none'
+}
+function haltMotion(){clearInterval(timer);timer=null;spin=0}
+function play(){haltMotion();let i=0;if(k===11){timer=setInterval(()=>{spin=(1-Math.cos(++i*Math.PI/45))/2;draw();if(i>=45)haltMotion()},25);return}
+change(0);let max=opts[k][2];timer=setInterval(()=>{change(++i);if(i===max)haltMotion()},k===8?30:1050)}
+function fit(){document.body.style.fontSize='';if(innerWidth>800){let f=parseFloat(getComputedStyle(document.body).fontSize);while(document.body.scrollHeight>innerHeight+1&&f>15){document.body.style.fontSize=(f-=.5)+'px'}}}
+window.addEventListener('resize',fit)
+function render(){
+let p=pages[k],m=p.length-4;
+$('notes').innerHTML=p[3]+p.slice(4,4+s).map((t,i)=>'<div class="step '+(i===s-1?'last':'')+'">'+t+'</div>').join('');
+$('title1').textContent=p[1];$('tag').textContent=p[0];$('count').textContent=(k+1)+' / '+pages.length;$('phase').textContent=s+' / '+m;$('next').textContent=s<m?'Revelar →':k===pages.length-1?'Reiniciar':'Siguiente →';$('prev').disabled=!k&&!s;$('dots').innerHTML=pages.map((x,i)=>'<button aria-label="'+x[1]+'" title="'+x[1]+'" onclick="go('+i+')" class="'+(i<=k?'on':'')+'"></button>').join('');controls();update();fit()
+}
+function go(i,end=false){haltMotion();k=i;s=end?pages[k].length-4:0;v=pages[k][2];j=k===14?8:0;offset=[0,0];X=[235,165];$('menu').close();render();scrollTo(0,0)}
+function move(d){haltMotion();if(d===1&&s===pages[k].length-4)return go((k+1)%pages.length);if(d<0&&!s)return k&&go(k-1,true);s+=d;if(k===7||k===9)v=[0,0,1,opts[k][2]][s];if(k===11)j=s===1?1:0;if(k===1&&s===3)v=0;render()}
+$('menu').innerHTML='<small>Pogorélov · §15 · Polígonos</small>'+pages.map((p,i)=>'<button onclick="go('+i+')">'+(i+1)+' · '+p[1]+'</button>').join('')+'<button onclick="menu.close()">Cerrar</button>';
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('Usa F11 para activar la pantalla completa.')}}
+document.addEventListener('keydown',e=>{if($('menu').open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.tagName==='INPUT'&&e.key.includes('Arrow'))return;if(['ArrowRight','PageDown',' ','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();move(['ArrowLeft','PageUp'].includes(e.key)?-1:1)}if(e.key==='Home')go(0);if(e.key.toLowerCase()==='f')full();if(e.key.toLowerCase()==='m')$('menu').showModal()});
+function drag(e){if(![0,1,2,6,8].includes(k)||dragId!==e.pointerId)return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('pic').getScreenCTM().inverse());let clamp=(x,l,u)=>Math.max(l,Math.min(u,Math.round(x)));if(k===8){offset=[clamp(p.x-270,-105,105),clamp(p.y-164,-21,21)];draw()}else if(k===6){X=[clamp(p.x,15,525),clamp(p.y,17,313)];draw()}else if(k===0)change(clamp((455-p.x)/2,0,100));else if((k===1&&s!==3)||!s)change(clamp(p.y-(k===1?150:140),opts[k][1],opts[k][2]))}
+$('pic').onpointerdown=e=>{dragId=e.pointerId;$('pic').setPointerCapture(e.pointerId);drag(e)};$('pic').onpointermove=drag;$('pic').onlostpointercapture=()=>dragId=null;go(0)
+</script></html>

@@ -229,6 +229,10 @@ defaults:
     values:
       sitemap: false
   - scope:
+      path: "GeometriaEuclidiana15.html"
+    values:
+      sitemap: false
+  - scope:
       path: "clases.html"
     values:
       sitemap: false
