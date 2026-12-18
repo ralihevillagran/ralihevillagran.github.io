@@ -265,6 +265,10 @@ defaults:
     values:
       sitemap: false
   - scope:
+      path: "AM.html"
+    values:
+      sitemap: false
+  - scope:
       path: "Difraccion_slides.html"
     values:
       sitemap: false
