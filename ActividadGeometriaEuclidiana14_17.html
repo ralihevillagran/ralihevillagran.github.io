@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Actividad de Geometría Euclidiana · §§14–17</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#15344b;--t:#006e61;--line:#d4dfde;--f:#496374;--wash:#ebf6ef;--p:#704277;--orange:#94401a}
+body{margin:0;background:#f5f6f1;color:var(--ink);font:16px/1.52 "Segoe UI",Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #c3d1d0;background:white;border-radius:9px;padding:.59em 1em;font-weight:600;font-size:.92rem;line-height:1.4}
+button:hover{background:#e7f2f0}button:disabled{opacity:.53;cursor:default}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #d89343;outline-offset:3px}
+.main{background:var(--t);color:white;border-color:var(--t)}.main:hover{background:#00594f}.lite{background:transparent;border-color:transparent;color:var(--t)}
+header{background:#123349;color:#fff}.shell{width:min(1130px,93%);margin:auto}.top,.row,.brand,.inline,.bottom,.sub{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row,.top,.bottom,.sub{justify-content:space-between}.top{padding:16px 0}.brand{flex-wrap:nowrap}.brand svg{width:48px}.brand strong{font:normal 1.45rem Georgia,serif}.brand small{display:block;color:#a8dfd4;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}.top button{background:#234a5f;color:white;border-color:#56768a}.top button:hover{background:#345e71}
+#clock{font:600 1.5rem monospace;color:#bcebdd}#clock.low{color:#ffd499}#code{font-family:monospace;font-size:1rem;letter-spacing:.05em}.sub{margin:19px 0 15px;color:var(--f);font-size:.94rem}.sub b{color:var(--ink)}#storage{font-size:.82rem}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}nav button{display:flex;align-items:center;gap:.9em;text-align:left;padding:14px 18px;border-radius:12px;background:#fff}nav button[aria-current=true]{border-color:var(--t);box-shadow:inset 0 -3px var(--t);background:#f1faf6}nav .bubble{border-radius:50%;background:#e9efef;min-width:34px;line-height:34px;text-align:center}nav [aria-current=true] .bubble,nav .done{background:var(--t);color:white}nav small{display:block;color:var(--f);font-weight:400;font-size:.86em;margin-top:3px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 20px #22394008;overflow:hidden}#task{display:grid;grid-template-columns:1.65fr 1fr;gap:3%;padding:clamp(20px,3vw,36px);align-items:center}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(28px,2.75vw,38px)/1.16 Georgia,serif;letter-spacing:-.018em;margin:.34em 0}h2{font-size:1.75rem}h3{font-size:1.09rem;margin-bottom:.4em}.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--t);text-transform:uppercase}#statement{font-size:clamp(18px,1.45vw,21px);line-height:1.52}figure{margin:0;background:#ecf4f2;padding:14px;border-radius:14px}figure svg{display:block;width:100%;max-height:213px}figure text{font:italic 16px Georgia,serif;fill:var(--ink);paint-order:stroke;stroke:#ecf4f2;stroke-width:3px;stroke-linejoin:round}figcaption{text-align:center;font-size:.78rem;color:#435f66;margin-top:5px}
+.work{border-top:1px solid var(--line);padding:22px clamp(20px,3vw,36px)}.quiet{color:var(--f);font-size:.91rem}textarea{display:block;resize:vertical;width:100%;min-height:112px;margin:10px 0 15px;padding:13px 15px;border:1px solid #bbcdce;border-radius:9px;line-height:1.65;background:#fcfdfc}textarea::placeholder{color:#647982}#help{margin-top:16px}#help:empty{display:none}.call{padding:13px 17px;background:#ebf6f2;border-left:4px solid var(--t);margin:.6em 0;border-radius:0 9px 9px 0}.call b{color:var(--t)}.test{padding:18px;border-radius:10px;background:#f2f4fa;margin-top:1em}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;margin:.8em 0}.choices button{font-weight:500}.choices .yes{background:#daf4e5;color:#005944;border-color:#008065}.choices .no{background:#fff0e4;color:#87350e;border-color:#ca7139}.error{color:var(--orange)}.right{color:var(--t)}#review{border-top:1px solid var(--line);padding:20px clamp(20px,3vw,36px);background:#fafcfb}.proof p{margin:.7em 0;max-width:82ch;line-height:1.66}.proof{font-size:1.05rem}.check{display:flex;gap:.75em;align-items:flex-start;cursor:pointer;padding:.65em 0;border-top:1px solid var(--line)}.check input{accent-color:var(--t);width:20px;height:20px;flex-shrink:0}.check span{margin-left:auto;color:var(--p);font-weight:600;white-space:nowrap}.bottom{margin:18px 0}.bottom .inline{margin-left:auto}footer{padding:13px 0 24px;border-top:1px solid var(--line);color:var(--f);font-size:.86rem}
+dialog{color:inherit;border:none;box-shadow:0 15px 60px #132f4626;border-radius:16px;padding:25px;width:min(94vw,560px);max-height:90vh;overflow:auto}dialog::backdrop{background:#102d44ab}dialog p{margin:12px 0}dialog .inline{justify-content:flex-end;margin-top:18px}dialog input{padding:10px;border:1px solid var(--line);border-radius:7px;width:100%;letter-spacing:.12em}#scores{margin:16px 0}#scores .row{border-bottom:1px solid var(--line);padding:10px 0}.big{color:var(--t);font:normal 2.15rem Georgia}#notice{margin:12px auto}#notice:empty{display:none}[hidden]{display:none!important}
+@media(max-width:760px){.top{gap:14px}.brand strong{font-size:1.26rem}.brand svg{width:36px}#task{grid-template-columns:1fr;gap:16px}.sub{margin:14px 0}.quiet{font-size:.87rem}nav{gap:6px;margin-bottom:12px}nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav button{overflow-wrap:anywhere;padding:10px 3px;text-align:center;display:block;font-size:.82rem}nav .bubble{display:block;width:24px;line-height:24px;min-width:24px;margin:0 auto 6px}nav small{font-size:.74rem}figure svg{height:146px}figure{padding:10px}figcaption{margin:0}.choices{grid-template-columns:1fr}button{font-size:.87rem;padding:.56em .77em}.inline,.row{gap:8px}.bottom .inline{margin:0}.work{padding:16px}#task{padding:18px}#statement{font-size:17px}.shell{width:94%}.check{font-size:.94rem}}
+
+:root{--pale:#eaf3f0;--gold:#f3bd6e}
+body{background:#f4f6f5}main{padding:24px 0 30px;min-height:75vh}button{min-height:42px}#saved{color:#c3e6dc;font-size:.84rem}#saved.warn{color:#ffc887}.top{padding:14px 0}.hero{background:#10374c;color:#fff;display:grid;grid-template-columns:1fr 33%;align-items:center;border-radius:18px;overflow:hidden;background:linear-gradient(108deg,#143549,#104958)}.intro{padding:clamp(22px,3.5vw,46px);padding-right:2px}.hero h1{font-size:clamp(33px,4vw,55px);letter-spacing:-.026em;line-height:1.08;margin:12px 0 16px}.hero .eyebrow{color:#9fe3cf}.hero p{font-size:1.08rem;max-width:55ch;color:#e1efef}.hero svg{width:100%;max-height:255px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.pad{padding:clamp(18px,2.6vw,30px)}.stack{display:flex;flex-direction:column;gap:14px}.stack>button{align-self:flex-start}.grow{flex:1}.card h2{margin:0}.card .line{margin:4px 0}.soft{background:var(--pale);padding:14px 18px;border-radius:10px}.paper{background:#fcf4e6;color:#714312}.violet{color:var(--p)}.code{font:700 1rem monospace;letter-spacing:.06em;color:var(--ink)}#main .large{font:normal 2.4rem Georgia,serif;color:var(--t)}.note{font-size:.93rem;color:var(--f);line-height:1.55}.step{display:flex;align-items:center;gap:9px;font-size:.86rem;font-weight:600;color:var(--f)}.step i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#dfeae7;color:#356659}.step.active{color:var(--t)}.active i{background:var(--t);color:white}.path{display:flex;gap:8px;align-items:center;margin-bottom:20px}.path hr{height:1px;background:#ccd8d8;border:0;flex:1}.panel{margin:16px 0}.badge{font-size:.83rem;color:var(--t);font-weight:600;background:#e5f5f0;padding:5px 12px;border-radius:20px}.badge.off{background:#ecedef;color:#455669}.badge.purple{background:#f1e9f8;color:#664380}
+input[type=text],select{display:block;max-width:100%;width:100%;background:white;padding:10px 13px;border:1px solid #abbfbe;border-radius:9px;font:inherit;color:inherit;margin-top:6px}select{white-space:normal}textarea{margin:7px 0;min-height:88px}label{display:block;font-weight:600}label textarea,label input[type=text],label select{font-weight:400}input[type=checkbox],input[type=radio]{accent-color:var(--t);width:19px;height:19px;flex-shrink:0}input[type=file]{width:100%;font-size:.9rem}.check{font-weight:400}.check span{padding-left:4px}.check input{margin:2px 0}.fail{color:#922e17;font-weight:600;font-size:.94rem}.fail:empty{display:none}.pair.slim{margin:0}.call{margin:0}.muted{padding:14px;background:#f4f6f7;border-radius:10px}.timerbar{position:sticky;top:6px;z-index:4;border:1px solid #133648;padding:12px 18px;border-radius:14px;background:#14384d;color:white;margin:0 0 16px;box-shadow:0 4px 12px #0b26321a}.timerbar small{display:block;color:#c7e6e3}.timerbar #clock{color:#b4fae6;font-size:1.85rem}.timerbar #clock.low{color:#ffc589}.timerbar button{min-height:37px;color:var(--ink)}.timerbar .code{color:white}.meter{height:4px;background:#ffffff40;border-radius:8px;overflow:hidden;margin-top:9px}.meter div{height:100%;background:#79dcc2}
+details{border:1px solid var(--line);border-radius:12px;padding:13px 16px;background:white}summary{cursor:pointer;color:var(--t);font-weight:600}details[open] summary{margin-bottom:12px}.original{white-space:pre-wrap;overflow-wrap:anywhere;font-family:Georgia,serif;font-size:1.07rem}.worked{padding:18px;background:#eff6f8;border-radius:12px;border-left:4px solid #266398}.worked p{margin-top:8px}.worked .eyebrow{color:#255b85}.work{display:flex;flex-direction:column;gap:15px}.work h3{margin-bottom:0}.work .check{padding:.8em 0}.feedback{border-left:3px solid #77417d;background:#f7f1f9;padding:15px;border-radius:8px}.choice{padding:10px 14px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:8px;font-weight:400}.choice.on{background:var(--pale);border-color:#438c80}.cardsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cardsum .card{display:flex;flex-direction:column;gap:8px;padding:18px}.photos{display:flex;flex-wrap:wrap;gap:12px}.photos>div{max-width:220px}.photos img{object-fit:contain;width:100%;max-height:220px;display:block;background:#e9efef;border-radius:10px}.photos button{font-size:.84rem;margin-top:5px}.divider{border-top:1px solid var(--line);padding-top:15px}ol{padding-left:1.4em;margin:0}li+li{margin-top:7px}dialog{max-width:570px}dialog h2{margin-top:0}dialog input[type=checkbox]{width:20px}.aside{width:min(795px,100%);margin:0 auto}.subtle{background:transparent;border:none;color:var(--t);padding:0 4px;text-decoration:underline;text-underline-offset:3px}.subtle:hover{background:none;color:#173750}.footerbar{margin-top:16px}#printout{display:none}
+@media(max-width:760px){.pair,.cardsum{grid-template-columns:1fr;gap:12px}.hero{grid-template-columns:1fr}.hero svg{display:none}.intro{padding:24px}.top{gap:5px}.top button{padding:7px 10px;min-height:34px}.brand strong{font-size:1.22rem}#saved{font-size:.75rem}.top>.inline{width:100%;justify-content:space-between}.step{flex-direction:column;gap:4px;font-size:.76rem;text-align:center}.path{gap:4px}.timerbar{padding:10px 12px}.timerbar #clock{font-size:1.4rem}.timerbar small{font-size:.72rem}.timerbar button{font-size:.8rem}.timerbar b{font-size:.89rem}main{padding:14px 0}.inline .choice{font-size:.88rem}#task{grid-template-columns:minmax(0,1fr)}.cardsum .card{padding:14px}.work{padding:17px}.hero p{font-size:1rem}.timerbar .code{font-size:.78rem}nav button{padding:9px 2px}nav small{font-size:.7rem}.check{gap:.5em}.photos>div{max-width:43%}}
+@page{size:letter;margin:15mm}
+@media print{body{background:white!important;color:#112b38}body>*:not(#printout){display:none!important}#printout:not(:empty){display:block!important}body:has(#printout:empty) main{display:block!important}body:has(#printout:empty) button{display:none}}
+
+</style></head><body><header><div class="shell top"><div class="brand"><svg aria-hidden="true" viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="#89ddc4" stroke-width="2"/><path d="M27 4L47 38.5H7Z M27 4V38.5 M27 27L7 38.5" fill="none" stroke="white" stroke-width="1.7"/><circle cx="27" cy="27" r="3" fill="#f7bc65"/></svg><div><strong>Geometría Euclidiana</strong><small>Pogorélov §§14–17</small></div></div>
+<div class="inline"><span id="saved" role="status"></span><button id="options" onclick="settings()">Mi actividad</button></div></div></header>
+<main class="shell" id="main"></main><footer class="shell row"><span>Geometría Euclidiana · Secciones 14 a 17</span><span>El trabajo se guarda en este navegador cuando está permitido.</span></footer>
+<dialog id="dialog" aria-labelledby="dt"></dialog><article id="printout"></article>
+<script>
+
+'use strict';
+
+const $=id=>document.getElementById(id),T='#00756b',B='#285e96',P='#744082',R='#b34729',N='#15364b',grey='#739194',pi=Math.PI;
+let z='';
+const path=(p,c=N,fill='none',close=true,dash='',w=2.3)=>z+='<'+(close?'polygon':'polyline')+' points="'+p.join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" fill="'+fill+'" stroke-dasharray="'+dash+'"/>',
+ln=(a,b,c=N,d='')=>path([a,b],c,'none',false,d),
+circle=(a,r,c=N,f='none')=>z+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" stroke="'+c+'" stroke-width="1.9" fill="'+f+'"/>',
+label=([x,y],s,a=0,b=0)=>z+='<text x="'+(x+a)+'" y="'+(y+b+5)+'" text-anchor="middle">'+s+'</text>',
+dot=(a,c=N)=>circle(a,2.2,c,c),pt=([x,y],r,t)=>[x+r*Math.cos(t*pi/180),y-r*Math.sin(t*pi/180)],O=[130,80],reg=(n,r=62,c=O,u=90)=>Array.from({length:n},(_,i)=>pt(c,r,u+360*i/n)),arc=(o,r,a,b,c=R)=>path(Array.from({length:73},(_,i)=>pt(o,r,a+(b-a)*i/72)),c,'none',false,'',3);
+function fig(type,n=6){
+ z='';let a,b,c,d,e,p,q,r,o=O;
+ switch(type){
+ case 'unit':o=[130,122];a=pt(o,96,n);b=[a[0],122];arc(o,96,0,180,N);ln([17,122],[243,122]);ln(o,a,T);ln(a,b,R,'4 3');dot(a);label(o,'O',0,17);label(a,'P',-9,-12);arc(o,25,0,n);label(o,n+'°',24,-37);break;
+ case 'two':a=[131,124];b=[241,124];c=pt(a,106,30);d=pt(a,106,150);ln(a,b);path([a,c,b],T,'none',false);path([a,d,b],R,'none',false,'5 4');label(a,'A',0,16);label(b,'B',5,14);label(c,'C₁',0,-16);label(d,'C₂',0,-16);break;case 'triangle':case 'area':case 'cos':
+ a=[45,123];b=[219,123];c=[108,25];if(type==='cos'||type==='area'){a=[104,123];c=[47,24];b=[224,123];ln(a,[47,123],grey,'4 4');ln([47,123],c,R,'4 3')}
+ path([a,b,c],N,'#8ac7bd33');label(a,'A',-10,14);label(b,'B',11,10);label(c,'C',-8,-11);arc(a,23,0,type==='triangle'?57:120,T);break;
+ case 'amb':a=[21,127];c=[150,52.52];b=[239,127];ln(a,b);ln(a,c);label(a,'A',-9,13);label(c,'C',0,-15);arc(a,36,0,30,T);label(a,'30°',59,-14);label([229,142],'B ?');break;
+ case 'sine':case 'chord':case 'insert':case 'split':case 'sector':
+ r=59;circle(o,r,grey);a=pt(o,r,270-(type==='sine'?n:63));b=pt(o,r,270+(type==='sine'?n:63));c=pt(o,r,68);
+ if(type==='sine'){path([a,b,c],N,'#71bcb826');label(c,'A',9,-10);label(a,'B',-12,12);label(b,'C',12,12);ln(o,c,T);label(o,'O',-12,0)}
+ else if(type==='insert'){p=reg(5,r,o,54);path(p,N);a=p[0];b=p[1];c=pt(o,r,90);path([a,c,b],R,'none',false);label(a,'A',12,-5);label(b,'B',-12,-5);label(c,'C',0,-11)}
+ else if(type==='split'){c=pt(o,r,103);arc(o,r,-27,103,T);arc(o,r,103,207,R);path([a,pt(o,r,168),c,pt(o,r,38),b],N,'none',false);label(a,'A',-13,6);label(b,'B',13,6);label(c,'C',0,-12)}
+ else {a=pt(o,r,0);b=pt(o,r,n);ln(o,a);ln(o,b);arc(o,r,0,n,T);if(type==='chord')ln(a,b,R);label(a,'A',14,1);label(pt(o,75,n),'B');label(o,'O',-8,14);label([159,94],'R')}
+ dot(o);break;
+ case 'pair':for(let [x,t] of [[65,38],[182,62]]){o=[x,80];circle(o,t,grey);path(reg(n,t,o),T,'#76c5bd33');ln(o,pt(o,t,90),N);dot(o)}break;
+ case 'fit':path([[70,20],[190,20],[190,140],[70,140]],T);path([[50,148],[210,148],[130,9.436]],R,'none',true,'6 4');break;
+ case 'diag':p=reg(n,63,o,120);path(p,N,'#78bfac30');path(p.slice(0,4),T,'#78bfac50');ln(p[0],p[3],R,'6 4');label(pt(o,75,120),'A');label(pt(o,75,120+1080/n),'B');break;
+ case 'outer':case 'inner':case 'poly':case 'disk':
+ r=type==='outer'?60*Math.cos(pi/n):62;circle(o,r,grey);p=reg(n,r,o,90-180/n);
+ if(type==='outer')path(reg(n,60,o,90-180/n),R);
+ path(p,T,'#80cbba26');if(type==='disk')p.forEach(x=>ln(o,x,grey));else{ln(o,p[0]);ln(o,p[1]);ln(o,[130,p[0][1]],R,'4 3');if(type!=='outer'){label(p[0],'A',12,-6);label(p[1],'B',-12,-6)}}
+ label(o,'O',0,15);dot(o);break;
+ case 'tangent':p=[[70,140],[190,140],[190,20],[70,20]];path(p,N);circle(o,60,T);ln(o,[130,20],R);dot(o);label(o,'O',0,14);label([145,52],'r');break;
+ case 'trap':p=[[24,125],[230,125],[178,39],[85,39]];path(p,N,'#5eb7bc27');ln(p[2],[178,125],R,'5 3');label([131,22],'b');label([127,142],'a');label([164,86],'h');break;
+ case 'refine':p=[[24,130],[229,130],[201,22],[74,42]];path(p,N);ln(p[0],p[2],T);ln(p[1],p[3],R,'5 4');break;
+ case 'grid':for(let i=0;i<=9;i++)ln([42+20*i,20],[42+20*i,140],grey);for(let i=0;i<=6;i++)ln([42,20+20*i],[222,20+20*i],grey);path([[42,140],[208,140],[208,31],[42,31]],T,'#4cb59d40');label([231,81],'b');label([125,151],'a');break;
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema geométrico del problema" viewBox="0 0 260 160">'+z+'</svg>'
+}
+const source=[null,'14.3','14.6','14.7','14.8','14.9','15.4','15.8','15.14','15.16','15.17','16.2','16.5','16.6','16.7','16.9','17.2','17.5','17.6','17.7','17.10'];
+const bank=[[],[],[]];
+function add(level,refs,build){bank[level].push({refs,build,sections:[...new Set(refs.map(i=>+source[i].split('.')[0]))]})}
+const result=(title,problem,solution,rubric,svg)=>({title,problem,solution,rubric,svg});
+function rng(seed){let t=seed;return ()=>{t=(t+0x6D2B79F5)|0;let x=t;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return ((x^x>>>14)>>>0)/4294967296}}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function frac(a,b,letter=''){let d=gcd(a,b);return (a===d&&letter?'':a/d)+letter+(b===d?'':'/'+(b/d))}
+const rad=(a,r=1)=>frac(a*r,180,'π');
+const ratios={30:['1/2','√3/2','√3/3'],45:['√2/2','√2/2','1'],60:['√3/2','1/2','√3'],120:['√3/2','−1/2','−√3'],135:['√2/2','−√2/2','−1'],150:['1/2','−√3/2','−√3/3']};
+
+add(0,[1,2],pick=>{
+ let a=pick(120,135,150),b=180-a,[x,y,z]=ratios[a];
+ return result('Signos en la semicircunferencia',`Determina sin calculadora el seno, el coseno y la tangente de ${a}°. Justifica los signos mediante una reflexión y explica qué ocurre con esas tres razones al sustituir el ángulo por su suplemento.`,
+ `El suplemento mide ${b}°. La reflexión respecto del diámetro vertical conserva la altura e invierte la posición horizontal. Así, para ${a}° se obtiene sen = ${x}, cos = ${y} y tg = ${z}. Para ${b}° los valores son ${ratios[b].join(', ')}. La tangente cambia de signo por ser el cociente de seno y coseno.`,'1 punto por los valores exactos y 1 por la justificación geométrica.',fig('unit',a))
+});
+add(0,[19],pick=>{
+ let a=pick(30,45,60,90,120),r=pick(3,5,7,9);
+ return result('Un ángulo en dos círculos',`Un ángulo central de ${a}° determina arcos en dos circunferencias de radios ${r} y ${2*r} cm. Define su medida en radianes, calcula ambas longitudes y explica por qué la medida angular es la misma.`,`θ = ℓ/R. Como ℓ = 2πR · ${a}/360, tenemos θ = ${rad(a)} rad. Los arcos miden ${rad(a,r)} cm y ${rad(a,2*r)} cm. La razón ℓ/R se conserva porque numerador y denominador crecen en la misma proporción.`,'1 punto por la definición y la independencia del radio, 1 por los dos arcos.',fig('sector',a))
+});
+add(0,[8],pick=>{
+ let n=pick(5,6,7,8),a=pick(2,3,4),b=pick(5,7,9),d=pick(2,3,4);
+ return result('Dos polígonos semejantes',`Dos polígonos regulares de ${n} lados tienen circunradios ${a*d} y ${b*d} cm. El menor tiene perímetro L y apotema r. Expresa el perímetro y la apotema del mayor en términos de L y r, y deduce la razón de áreas entre el mayor y el menor.`,`La semejanza multiplica todas las longitudes por k = ${frac(b,a)}. El perímetro y la apotema del mayor son kL y kr. Al descomponer desde el centro, tanto la base como la altura de cada triángulo se multiplican por k. La razón de áreas es k² = ${frac(b*b,a*a)}.`,'1 punto por la razón lineal y sus aplicaciones, 1 por justificar la razón de áreas.',fig('pair',n))
+});
+add(0,[13],pick=>{
+ let a=pick(11,13,15),b=pick(5,7,9),h=pick(4,6,8),S=(a+b)*h/2;
+ return result('Dos bases y una altura',`Un trapecio tiene bases ${a} y ${b} cm y área ${S} cm². Traza una diagonal, justifica que los dos triángulos tienen la misma altura y determina esa altura y el área de cada triángulo.`,`La distancia entre las paralelas es la altura de ambos triángulos al tomar las bases del trapecio. Por aditividad, ${S} = (${a} + ${b})h/2, luego h = ${h} cm. Las áreas son ${a*h/2} cm² y ${b*h/2} cm².`,'1 punto por la descomposición y la altura común, 1 por las tres cantidades.',fig('trap'))
+});
+add(0,[2,19],pick=>{
+ let a=pick(120,135,150),r=pick(4,8,10,14);
+ return result('Del arco al ángulo',`En una circunferencia de radio ${r} cm, un arco mide ${rad(a,r)} cm. Calcula su ángulo central en radianes y grados. Halla el seno y el coseno exactos de ese ángulo y justifica sus signos.`,`Al dividir la longitud entre el radio obtenemos ${rad(a)} rad, es decir, ${a}°. El suplemento es ${180-a}°. La reflexión conserva la altura y cambia el signo de la proyección horizontal. Por tanto, sen = ${ratios[a][0]} y cos = ${ratios[a][1]}.`,'1 punto por las medidas angulares, 1 por las razones y sus signos.',fig('sector',a))
+});
+add(0,[5],pick=>{
+ let t=pick(6,7,8,9);
+ return result('¿Cuántos triángulos hay?',`En ABC se conocen A = 30°, BC = ${t} cm y AC = ${t*2} cm. Determina si hay un único triángulo salvo congruencia. Justifica tu respuesta y explica por qué conocer dos lados y el ángulo comprendido sí garantiza unicidad.`,`Por la ley de los senos, sen B = ${2*t} · sen 30° / ${t} = 1. Así, B = 90° y C = 60°. Hay un único triángulo, pues se conocen sus ángulos y un lado. En general, con el ángulo comprendido se fijan dos rayos y las distancias a sus extremos, por el criterio LAL.`,'1 punto por calcular B y C, 1 por la unicidad y el criterio LAL.',fig('amb'))
+});
+
+add(1,[3,12],pick=>{
+ let a=pick(5,7,9),b=pick(4,6,8);
+ return result('Un triángulo obtusángulo',`En el triángulo ABC, AB = ${a} cm, AC = ${b} cm y A = 120°. Determina la longitud de BC y el área exacta de ABC. Justifica el signo del término del coseno y explica cómo obtienes la altura sobre la recta AB.`,`Por la ley del coseno, BC² = ${a*a} + ${b*b} − ${2*a*b} cos 120° = ${a*a+b*b+a*b}, ya que cos 120° = −1/2. Entonces BC = √${a*a+b*b+a*b} cm. El pie de la altura cae en la prolongación de BA más allá de A. El ángulo agudo es 60°, así que h = ${b}√3/2 cm. El área es ${a*b}√3/4 cm².`,'1 punto por el lado, 1 por la proyección y los signos, 1 por el área.',fig('cos'))
+});
+add(1,[4,18],pick=>{
+ let a=pick(30,45,60),r=pick(4,6,8,10),side=a===30?r:a===45?r+'√2':r+'√3';
+ return result('De una cuerda a su arco',`Un triángulo ABC está inscrito en una circunferencia. Se sabe que A = ${a}° y BC = ${side} cm. Determina el circunradio y la longitud del arco BC que no contiene a A. Explica por qué elegiste ese arco.`,`El teorema de los senos da 2R = BC/sen A = ${2*r} cm. El arco interceptado por el ángulo inscrito A es el que no contiene su vértice. Su medida es ${2*a}°, de modo que ℓ = 2π · ${r} · ${2*a}/360 = ${rad(2*a,r)} cm.`,'1 punto por el radio, 1 por el ángulo central y 1 por la longitud.',fig('sine',a))
+});
+add(1,[10,3],pick=>{
+ let r=pick(2,7,9,10,12);
+ return result('El lado del octágono',`En una circunferencia de radio ${r} cm se inscribe un octágono regular. Une el centro con dos vértices consecutivos. Deduce mediante el teorema del coseno la longitud de un lado en radicales. Calcula el perímetro y compáralo con el de un hexágono regular inscrito en la misma circunferencia.`,`El ángulo central es 360°/8 = 45°. Si x es el lado, x² = 2 · ${r*r}(1 − cos 45°) = ${r*r}(2 − √2). Por tanto, x = ${r}√(2 − √2) cm y el perímetro es ${8*r}√(2 − √2) cm. Es mayor que ${6*r} cm. En efecto, 64(2 − √2) > 36 equivale a 23 > 16√2, y 529 > 512.`,'1 punto por el ángulo y el planteamiento, 1 por los radicales, 1 por la comparación justificada.',fig('inner',8))
+});
+add(1,[8,14],pick=>{
+ let a=pick(3,4,5),b=a+pick(1,2),n=pick(5,6,8);
+ return result('Escala y área',`Dos polígonos regulares de ${n} lados tienen apotemas ${a} y ${b} cm. El menor tiene perímetro L. Justifica la razón de sus perímetros. Divídelos en triángulos desde sus centros y deduce la razón entre el área mayor y la menor.`,`Son semejantes por tener el mismo número de lados. El factor es k = ${frac(b,a)}, así que el perímetro mayor es kL. Desde cada centro se obtienen triángulos con altura igual a la apotema. La suma de las bases es el perímetro, así que S₁ = L · ${a}/2 y S₂ = kL · ${b}/2. Se sigue S₂/S₁ = k² = ${frac(b*b,a*a)}.`,'1 punto por semejanza, 1 por la triangulación y 1 por la razón final.',fig('pair',n))
+});
+add(1,[9,18],pick=>{
+ let n=pick(3,4,6),r=pick(3,5,7,9),side=n===3?r+'√3':n===4?r+'√2':r;
+ return result('Cuerdas de un polígono regular',`Un polígono regular de ${n} lados está inscrito en una circunferencia de radio ${r} cm. Calcula la longitud de un lado y la del arco menor entre sus extremos. Deduce el cociente entre el perímetro y la longitud de la circunferencia. ¿Por qué no depende del radio?`,`El ángulo central es ${360/n}°. Al bisecarlo, el lado es 2R sen(${180/n}°) = ${side} cm. El arco mide 2πR/${n} = ${frac(2*r,n,'π')} cm. El cociente vale ${n} sen(${180/n}°)/π. Tanto el perímetro como la longitud de la circunferencia son proporcionales a R.`,'1 punto por el lado, 1 por el arco, 1 por la razón y la independencia de R.',fig('inner',n))
+});
+add(1,[14,20],pick=>{
+ let r=pick(5,7,8,9);
+ return result('Área entre dos contornos',`Un polígono convexo de perímetro ${8*r} cm circunscribe un círculo de radio ${r} cm. Sin suponer regularidad, demuestra la fórmula del área del polígono usando sus puntos de tangencia. ¿Cuánta área del polígono queda fuera del círculo?`,`Une el centro a cada vértice. El radio al punto de tangencia es perpendicular al lado, por lo que las alturas son iguales a ${r} cm. Las bases suman ${8*r} cm. Por tanto, S = ${8*r} · ${r}/2 = ${4*r*r} cm². Al restar πR² quedan ${r*r}(4 − π) cm².`,'1 punto por justificar las alturas, 1 por la suma y 1 por la diferencia de áreas.',fig('tangent'))
+});
+add(1,[5,12],pick=>{
+ let a=pick(5,7,9),b=pick(4,6,8);
+ return result('¿El área fija la forma?',`En ABC se conocen AB = ${a} cm, AC = ${b} cm y un área de ${a*b/4} cm². Determina todos los valores posibles de A. Justifica cuántos triángulos no congruentes se obtienen y por qué los datos admiten esas posibilidades.`,`El área es ½ AB · AC · sen A. Despejando resulta sen A = 1/2. En (0°, 180°) solo son posibles 30° y 150°. Cada ángulo comprendido fija un triángulo por LAL. Las longitudes BC son diferentes por la ley del coseno, pues los cosenos son opuestos y no nulos. Hay dos triángulos no congruentes.`,'1 punto por el seno, 1 por ambos ángulos y 1 por la existencia y no congruencia.',fig('triangle'))
+});
+add(1,[6,13],pick=>{
+ let a=pick(10,14,16),b=pick(3,6,8),h=pick(4,6);
+ return result('Una diagonal en un trapecio',`Un trapecio convexo tiene bases ${a} y ${b} cm y altura ${h} cm. Demuestra que cualquiera de sus diagonales produce dos triángulos con la misma razón de áreas, tomando siempre la mayor entre la menor. Calcula esa razón y el área total.`,`Cada diagonal separa el trapecio en dos triángulos con interiores disjuntos, uno por cada base. En ambas elecciones el vértice opuesto está en la otra paralela, por lo que la altura es ${h} cm. Sus áreas son ${a*h/2} y ${b*h/2} cm². La razón es ${frac(a,b)} y la suma es ${(a+b)*h/2} cm².`,'1 punto por la partición, 1 por la altura en ambas elecciones y 1 por los resultados.',fig('trap'))
+});
+
+add(2,[6],pick=>result('Una diagonal y dos regiones','Sea AB una diagonal de un polígono convexo sin tres vértices colineales. Demuestra que las dos cadenas de A a B quedan, salvo sus extremos, en semiplanos opuestos de la recta AB. Deduce que las dos piezas son convexas. Puedes usar los teoremas 15.1 y 15.2.',
+'Si la recta AB tuviera un tercer punto del contorno, por 15.2 contendría un lado. Esto es imposible porque A y B no son contiguos y no hay tres vértices colineales. Si una cadena abierta cambiara de semiplano, por 15.1 habría un nuevo contacto. Además, B está estrictamente dentro del ángulo en A, pues pertenece a los semiplanos interiores de los dos lados incidentes. Así, AB separa a los dos vecinos de A. Las cadenas quedan en semiplanos distintos. En cada pieza, los lados originales mantienen su propiedad de apoyo y AB la cumple por lo anterior. Las dos piezas son convexas.',
+'2 puntos por excluir otros cruces, 2 por separar las cadenas y 1 por justificar la convexidad.',fig('diag',pick(6,7,8))));
+add(2,[7],pick=>{
+ let d=pick(4,5,6);
+ return result('Una prueba para todas las orientaciones',`¿Cabe un triángulo equilátero de lado ${4*d} cm dentro de un cuadrado de lado ${3*d} cm, permitiendo contacto con la frontera? Da una prueba válida para cualquier posición. Justifica la comparación de perímetros que utilices mediante cortes y la desigualdad triangular.`,
+ `Ambos perímetros son ${12*d} cm. Si el triángulo estuviera contenido, recortamos el cuadrado sucesivamente por las rectas de los tres lados del triángulo, conservando el semiplano que lo contiene. Cada corte efectivo cambia una quebrada no recta por el segmento entre sus extremos, de longitud estrictamente menor. Los cortes restantes no aumentan el perímetro. Al final queda el triángulo por ser la intersección de sus tres semiplanos. Como ambas figuras son distintas, algún corte es efectivo. El perímetro del triángulo tendría que ser estrictamente menor, una contradicción.`,
+ '1 punto por los perímetros, 2 por la construcción, 1 por la desigualdad estricta y 1 por la conclusión.',fig('fit'))
+});
+add(2,[9],pick=>result('Inscrito y circunscrito','Un polígono regular de n lados está inscrito en una circunferencia de radio R. Otro, con el mismo n, está circunscrito a ella. Sus lados miden a y b, respectivamente. Deduce las fórmulas de a y b y elimina n para expresar R solo en términos de a y b. Justifica que el resultado es real y positivo.',
+'La mitad del ángulo central es φ = 180°/n. Al trazar el radio al vértice y la perpendicular al punto medio del lado, obtenemos a = 2R sen φ y b = 2R tg φ. Luego a/b = cos φ. Al usar sen² φ + cos² φ = 1, resulta a²/(4R²) + a²/b² = 1. Así R = ab/(2√(b² − a²)). Como 0 < φ ≤ 60°, se cumple 0 < a/b < 1. El denominador es positivo y tomamos la raíz positiva por ser una longitud.',
+'2 puntos por las fórmulas, 2 por eliminar n y 1 por los signos.',fig('outer',pick(5,6,7))));
+add(2,[11],pick=>result('Un rectángulo sin contar casillas exactas','Prueba que el área S de un rectángulo de lados a y b es ab, incluso si a/b es irracional. Usa una cuadrícula de paso q = 1/N. Construye dos cotas comunes para S y ab y demuestra que su diferencia puede hacerse tan pequeña como se quiera.',
+'Por congruencia y aditividad, cada una de las N² casillas del cuadrado unidad tiene área q². Alinea un vértice y los lados con la cuadrícula. Toma m = ⌊a/q⌋ y n = ⌊b/q⌋. Un rectángulo de m por n casillas queda dentro y otro de (m + 1) por (n + 1) lo contiene. Por tanto, mnq² ≤ S ≤ (m + 1)(n + 1)q². Las desigualdades de la parte entera dan las mismas cotas para ab. Se sigue |S − ab| ≤ (m + n + 1)q² ≤ (a + b)/N + 1/N². Al hacer N arbitrariamente grande, la diferencia fija debe ser cero.',
+'1 punto por la unidad, 2 por ambas cotas, 1 por el error y 1 por la conclusión.',fig('grid')));
+add(2,[15],pick=>result('Dos triangulaciones','Una región poligonal admite dos triangulaciones. Demuestra que la suma de áreas es independiente de la elegida. Explica qué piezas se obtienen al superponerlas y cómo compararlas. Puedes usar que toda subdivisión triangular de un triángulo conserva la suma de áreas.',
+'Superpón las triangulaciones y marca los cruces, incluidos los extremos de segmentos coincidentes. Cada intersección con interior de un triángulo de una partición y otro de la segunda es un polígono convexo. Las intersecciones sin interior no aportan área. Triangula las regiones comunes respetando todos los puntos de división de sus bordes, por ejemplo uniendo un punto interior con los vértices sucesivos. Obtienes una subdivisión de cada triángulo inicial. Por el resultado permitido, al sumar en cualquiera de las dos particiones se suma exactamente una vez cada triángulo de la partición fina. Los totales coinciden.',
+'2 puntos por la superposición y la convexidad, 1 por triangular y 2 por justificar ambas sumas.',fig('refine')));
+add(2,[16],pick=>result('¿Por qué se puede aproximar la longitud?','Sea L el supremo de los perímetros de polígonos convexos inscritos en una circunferencia de radio R. Justifica que el conjunto está acotado y que ningún polígono alcanza L. Demuestra que, para todo ε > 0, hay un perímetro p con 0 < L − p < ε. Puedes usar el teorema 15.5.',
+'Todo polígono inscrito está contenido en el cuadrado circunscrito de perímetro 8R. Por 15.5, su perímetro es menor que 8R. Hay triángulos inscritos, así que el conjunto no es vacío. Si A y B son vecinos, añade C en el arco intermedio sin otros vértices. La desigualdad AC + CB > AB aumenta estrictamente el perímetro y excluye el máximo. Si ningún p fuera mayor que L − ε, ese número sería una cota superior menor que el supremo. Luego algún p satisface L − ε < p < L, como se pedía.',
+'1 punto por la cota, 2 por excluir el máximo y 2 por usar la minimalidad del supremo.',fig('insert')));
+add(2,[17],pick=>result('Aditividad de la longitud de arco','C es un punto interior del arco elegido de A a B. Demuestra que su longitud es la suma de las longitudes de los subarcos AC y CB. Parte de la definición por supremos de quebradas inscritas y demuestra las dos desigualdades sin usar la fórmula de longitud de arco.',
+'Denota las longitudes por ℓ, ℓ₁ y ℓ₂. En una quebrada de A a B inserta C en el orden del arco si hace falta. Por desigualdad triangular su longitud no disminuye. Cada parte tiene longitud a lo sumo ℓ₁ o ℓ₂, respectivamente. Al tomar el supremo, ℓ ≤ ℓ₁ + ℓ₂. Para ε > 0 elige dos quebradas de longitudes mayores que ℓ₁ − ε/2 y ℓ₂ − ε/2. Su concatenación es admisible en el arco completo. Así, ℓ > ℓ₁ + ℓ₂ − ε para todo ε > 0, luego ℓ ≥ ℓ₁ + ℓ₂.',
+'2 puntos por insertar C y acotar, 2 por concatenar y 1 por el paso con ε arbitrario.',fig('split')));
+add(2,[18],pick=>result('De partes iguales a cualquier arco','Conocemos L = 2πR y la aditividad de la longitud de arco. Deduce la longitud de un arco cuyo ángulo central mide α grados, con 0 < α < 360. Justifica el caso en que α/360 es irracional usando particiones en N arcos iguales.',
+'Cada arco de la partición mide L/N por congruencia y aditividad. Empieza la partición en el extremo inicial del arco y toma m = ⌊Nα/360⌋. El arco contiene m partes y está contenido en m + 1 partes. Por tanto mL/N ≤ ℓ ≤ (m + 1)L/N. La definición de m pone a αL/360 en ese mismo intervalo. Así |ℓ − αL/360| ≤ L/N para todo N positivo. Esto fuerza ℓ = αL/360 = παR/180, sin exigir una partición que coincida con el extremo final.',
+'1 punto por las partes iguales, 2 por las cotas, 1 por el error y 1 por la fórmula.',fig('sector',pick(65,105,140))));
+add(2,[20],pick=>result('Del polígono al círculo','Sean L y S la longitud de una circunferencia de radio R y el área de su círculo. Para cada 0 < ε < R admite que existe un polígono inscrito que contiene al centro en su interior, de perímetro p > L − ε, área K > S − εR y lados menores que ε. Acota las alturas desde el centro y demuestra que S = LR/2 = πR².',
+'Para un lado AB con punto medio M, OM es la altura. Por desigualdad triangular, R < OM + AM y AM < ε/2. Así R − ε < OM ≤ R. Suma las áreas de los triángulos con vértice en el centro. Se obtiene p(R − ε)/2 ≤ K ≤ pR/2. Por las definiciones, p ≤ L y K ≤ S. Al combinar las cotas dadas resulta (L − ε)(R − ε)/2 ≤ S ≤ LR/2 + εR. Ambas cotas tienden a LR/2 cuando ε tiende a cero. Como L = 2πR, concluimos S = πR².',
+'2 puntos por las alturas, 1 por la suma, 1 por acotar S y 1 por el límite.',fig('disk',pick(7,8,9))));
+add(2,[3],pick=>result('El signo en el teorema del coseno','En ABC, escribe b = AC, c = AB y a = BC. Demuestra que a² = b² + c² − 2bc cos A para todo triángulo. Baja la perpendicular de C a la recta AB y explica qué ocurre cuando el pie queda fuera del segmento, tanto antes de A como después de B.',
+'Sea H el pie y x su coordenada sobre AB, con origen en A y sentido positivo hacia B. Si A es agudo, x = AH = b cos A, incluso si H pasa de B. Si A es obtuso, AH = b cos(180° − A) = −b cos A y x = −AH = b cos A. Para A recto, x = 0. En los tres casos BH = |c − x| y CH² = b² − x². Por Pitágoras, a² = CH² + (c − x)² = b² + c² − 2cx. Sustituye x = b cos A. Si H coincide con A o B la misma identidad es inmediata.',
+'2 puntos por la proyección con signo, 1 por BH y 2 por el cálculo y los casos límite.',fig('cos')));
+add(2,[4],pick=>result('La constante del teorema de los senos','Enuncia y demuestra el teorema de los senos usando la circunferencia circunscrita. Explica por qué dos ángulos inscritos que abarcan la misma cuerda pueden ser suplementarios. Trata el caso en que la cuerda es un diámetro.',
+'Si a = BC, toma D diametralmente opuesto a B. Cuando BC no es diámetro, BCD es rectángulo en C y a = 2R sen ∠BDC. Si D y A están del mismo lado de BC, los ángulos inscritos interceptan el mismo arco y coinciden. Si están de lados opuestos, los arcos suman 360° y los ángulos 180°. En ambos casos tienen el mismo seno. Si BC es diámetro, A = 90° y a = 2R directamente. Repitiendo para los otros lados, a/sen A = b/sen B = c/sen C = 2R.',
+'2 puntos por el triángulo auxiliar, 1 por los suplementos, 1 por el diámetro y 1 por la conclusión.',fig('sine',pick(50,60,70))));
+
+const triples=[];
+for(let a of bank[0])for(let b of bank[1])for(let c of bank[2]){
+ const group=[a,b,c],refs=group.flatMap(x=>x.refs);
+ if(new Set(group.flatMap(x=>x.sections)).size!==4||new Set(refs).size!==refs.length)continue;
+ if([[19,18],[7,6],[4,5],[12,3],[2,1]].some(([i,j])=>group.some(x=>x.refs.includes(i))&&group.some(x=>x.refs.includes(j)&&!x.refs.includes(i))))continue;
+ triples.push(group)
+}
+function make(id){
+ const roll=rng(Number(id)+32408951),pick=(...xs)=>xs[Math.floor(roll()*xs.length)],group=pick(...triples);
+ return group.map(x=>({...x.build(pick),idx:bank.flat().indexOf(x),refs:x.refs,sections:x.sections}))
+}
+const levels=['Básico','Intermedio','Demostración'],points=[2,3,5],mins=[6,10,14];
+
+const guide="Imagina el punto en la semicircunferencia unitaria. ¿Está a la derecha o a la izquierda del centro?|Refleja el punto respecto del diámetro vertical. La altura se conserva. La coordenada horizontal cambia de signo.|¿Qué relación se cumple para un ángulo obtuso α?|cos α < 0 y sen α > 0|cos α > 0 y sen α < 0|cos α < 0 y sen α < 0|La abscisa es negativa y la altura es positiva en el segundo cuadrante. Usa tg α = sen α / cos α.|Calculé las tres razones y las del suplemento.|Justifiqué los signos mediante la reflexión.\nEmpieza por la fracción de vuelta que representa el ángulo.|Multiplica esa fracción por 2πR y simplifica la razón entre el arco y el radio.|Al duplicar el radio con el mismo ángulo central, ¿qué se duplica?|La longitud del arco|La medida en radianes|El cociente entre el arco y el radio|El arco se duplica junto con el radio, por lo que su cociente permanece fijo.|Definí el radián y justifiqué la independencia del radio.|Calculé ambas longitudes con unidades.\nRelaciona los radios correspondientes mediante una semejanza.|Si las bases y las alturas se multiplican por k, ¿qué factor aparece en cada producto base por altura?|Si el perímetro se triplica, ¿qué pasa con el área de un polígono semejante?|Se multiplica por 9|Se multiplica por 3|Se multiplica por 6|El área cambia por el producto de dos factores lineales, 3 × 3.|Usé la escala correcta en perímetros y apotemas.|Justifiqué la razón cuadrática de las áreas.\nTraza una diagonal y toma como base de cada triángulo uno de los lados paralelos.|Expresa la suma de las dos áreas en función de la misma altura h. Despeja antes de sustituir.|¿Por qué coinciden las alturas de los triángulos?|Miden la distancia entre las paralelas|Las diagonales siempre son iguales|Los triángulos son congruentes|La distancia perpendicular entre rectas paralelas es constante, incluso cuando las bases tienen longitudes distintas.|Justifiqué la altura común.|Calculé la altura y las dos áreas.\nDivide la longitud del arco entre el radio. Observa qué unidad desaparece.|Multiplica los radianes por 180/π y busca el suplemento agudo.|¿Qué ángulo central corresponde a un arco de longitud πR/2?|90°|45°|180°|La razón entre el arco y el radio vale π/2 radianes, es decir, un cuarto de vuelta.|Obtuve la medida en grados y radianes.|Justifiqué los valores exactos y los signos.\nEmpareja BC con A y AC con B. Hay un par lado-ángulo completo.|Usa sen B = AC · sen A / BC. Revisa si el suplemento da un ángulo distinto.|Si sen B = 1 y B es interior a un triángulo, ¿qué se sigue?|B es necesariamente recto|Hay dos valores distintos de B|El triángulo es imposible|En el intervalo de 0° a 180° el seno solo alcanza 1 en 90°. Ese ángulo coincide con su suplemento.|Calculé los ángulos restantes.|Justifiqué la unicidad y expliqué el criterio LAL.\nEl ángulo entre los lados conocidos es obtuso. Anticipa si BC² supera la suma de sus cuadrados.|Usa cos 120° = −1/2 para la ley del coseno. Para la altura, traza la perpendicular a la prolongación de AB.|Si A es obtuso, ¿cómo se compara BC² con AB² + AC²?|Es mayor|Es menor|Son iguales|El término −2 AB · AC · cos A es positivo porque el coseno es negativo.|Obtuve la longitud exacta de BC.|Justifiqué los signos y la posición de la altura.|Calculé el área en unidades cuadradas.\nEl ángulo A es inscrito. Identifica el arco que intercepta.|El cociente BC/sen A da el diámetro. El ángulo central del arco buscado es el doble de A.|¿Qué representa BC/sen A?|El diámetro|El radio|La longitud del arco BC|La ley de los senos establece BC/sen A = 2R. Divide entre dos para hallar el radio.|Hallé el circunradio.|Justifiqué qué arco corresponde al ángulo inscrito.|Calculé su longitud exacta.\nEl centro y dos vértices consecutivos forman un triángulo isósceles.|El ángulo central es 360°/8. Compara los cuadrados de los perímetros para eliminar una raíz.|¿Qué lado tiene el hexágono regular inscrito en una circunferencia de radio R?|R|2R|R√2|Los radios y la cuerda forman un triángulo equilátero porque el ángulo central mide 60°.|Planteé el teorema del coseno con el ángulo correcto.|Calculé lado y perímetro.|Demostré la comparación sin confiar en el dibujo.\nEl factor de semejanza se puede leer en las apotemas.|Desde cada centro traza los segmentos a los vértices. Suma las áreas usando la apotema como altura común.|Si r es la apotema y L el perímetro, ¿cuánto mide el área?|Lr/2|Lr|L²/2|La suma de las bases es L y todas las alturas son r. Cada triángulo aporta la mitad de su base por r.|Justifiqué la razón de perímetros.|Expliqué la suma de las áreas triangulares.|Deduje la razón de áreas.\nSepara la longitud del segmento recto de la longitud del arco entre los mismos extremos.|En la mitad del triángulo central usa el ángulo 180°/n. Cada arco contiene 1/n de una vuelta.|¿Qué fórmula da la mitad de un lado para todo polígono regular inscrito de n lados?|R sen(180°/n)|R tg(180°/n)|R sen(360°/n)|La hipotenusa mide R y el cateto opuesto al semiángulo central es medio lado.|Calculé la cuerda.|Calculé el arco.|Simplifiqué el cociente y expliqué la independencia del radio.\nUne el centro con cada vértice. Investiga qué tienen en común las alturas.|En el punto de tangencia el radio es perpendicular al lado. Después de sumar los triángulos, resta la región circular.|¿Qué propiedad garantiza una misma altura para todas las bases?|Todos los lados son tangentes al círculo|El polígono es convexo por sí solo|Todos los ángulos son necesariamente iguales|Cada radio al punto de contacto es una perpendicular de igual longitud. La regularidad no hace falta.|Justifiqué por qué la altura es r.|Sumé los triángulos sin suponer lados iguales.|Resté el área del círculo.\nEl área determina el seno del ángulo comprendido.|Despeja sen A en S = ½ AB · AC · sen A. Busca dos ángulos suplementarios y compara los lados opuestos.|¿Qué ocurre al sustituir un ángulo agudo por su suplemento entre dos lados fijos?|Se conserva el área y cambia el tercer lado|Se conservan el área y el tercer lado|Se conserva el tercer lado y cambia el área|Los senos coinciden y los cosenos tienen signos opuestos. La fórmula del área y la ley del coseno dan las dos conclusiones.|Despejé el seno.|Encontré todas las posibilidades para A.|Demostré existencia y no congruencia.\nIdentifica los dos triángulos al trazar una diagonal. Repite con la otra.|Al tomar los lados paralelos como bases, la altura se cancela en el cociente de áreas.|¿Qué determina la razón de las dos áreas en este caso?|La razón de las bases|La razón de las diagonales|El cuadrado de la razón de bases|Ambas áreas se calculan multiplicando la base por el mismo factor h/2.|Justifiqué ambas particiones.|Identifiqué la altura común.|Obtuve la razón y la suma de áreas.\nSupón que la recta de la diagonal tiene un tercer punto en el contorno. Aplica el teorema 15.2.|Si una cadena cambia de semiplano, debe cruzar la recta. Usa ahora la posición de la diagonal dentro del ángulo en A.|¿Por qué una cadena abierta entre A y B no puede cruzar la recta AB?|Habría un tercer contacto con el contorno|Todos sus segmentos son paralelos a AB|La diagonal es necesariamente un eje de simetría|El teorema 15.2 forzaría un lado sobre AB, imposible por no ser vecinos y no haber tres vértices colineales.|Excluí un tercer contacto y apliqué 15.1.|Probé que los vecinos de A quedan separados.|Concluí que ambas piezas son convexas.\nCalcula ambos perímetros antes de intentar encajar la figura.|Supón que cabe. Recorta el cuadrado por las rectas de los tres lados del triángulo. ¿Qué ocurre al reemplazar una quebrada por una cuerda?|¿Cuándo disminuye estrictamente el perímetro en un recorte efectivo?|Al sustituir una quebrada no recta por su segmento extremo|Siempre que se dibuje cualquier recta|Únicamente al cortar un ángulo recto|La desigualdad triangular es estricta cuando el recorrido tiene un desvío real.|Comparé ambos perímetros.|Justifiqué por qué los cortes dejan el triángulo.|Probé que algún corte es estricto y concluí.\nDibuja el triángulo rectángulo de medio lado para cada polígono. Observa dónde aparece R en cada uno.|Si φ = 180°/n, divide a = 2R sen φ entre b = 2R tg φ. Usa después la identidad pitagórica.|¿Qué representa siempre R en el polígono regular circunscrito?|Es la apotema|Es la distancia al vértice|Es la mitad del lado|R llega perpendicularmente al punto medio de un lado del polígono circunscrito.|Deduje las dos expresiones trigonométricas.|Eliminé n y despejé R.|Justifiqué la raíz positiva y el denominador.\nAlinea la cuadrícula con dos lados. Cuenta casillas completas y añade una fila y una columna.|Encierra S y ab entre mnq² y (m + 1)(n + 1)q². Expande la diferencia de las cotas.|¿Qué se necesita para deducir S = ab?|Cotas comunes con separación arbitrariamente pequeña|Una cuadrícula que ajuste exactamente|Igualdad de los lados del rectángulo|Una diferencia fija positiva no puede ser menor que todas las tolerancias positivas.|Justifiqué el área de una casilla.|Acoté tanto S como ab.|Probé que el error tiende a cero.\nSuperpón las dos triangulaciones y marca todos los puntos de corte.|La intersección de dos triángulos es convexa. Triangula cada región de la superposición y agrupa las piezas de las dos maneras.|¿Para qué sirve el refinamiento común?|Para expresar ambas sumas usando las mismas piezas pequeñas|Para hacer congruentes todas las piezas|Para igualar el número de cortes originales|Cada triángulo inicial se recompone con piezas pequeñas, y cada una se cuenta una sola vez en cada suma.|Identifiqué las intersecciones convexas.|Construí una partición triangular común.|Justifiqué la igualdad de las dos sumas.\nBusca un polígono circunscrito de perímetro conocido. Después añade un vértice entre dos vecinos de un polígono inscrito.|Para obtener la cota inferior de p, supón que todos los perímetros fueran a lo sumo L − ε.|¿Por qué el supremo no es aquí un máximo?|Siempre podemos aumentar un perímetro inscrito|El conjunto no está acotado|Un supremo nunca puede ser un máximo|Insertar un punto del arco produce dos cuerdas cuya suma supera estrictamente a la cuerda original.|Acoté los perímetros mediante el cuadrado.|Descarté el máximo con la desigualdad triangular.|Usé la minimalidad del supremo para concluir.\nEmpieza insertando C en una quebrada del arco completo. ¿Puede disminuir su longitud?|Para la desigualdad inversa aproxima cada subarco con error menor que ε/2 y concatena las dos quebradas.|Si cada error es menor que ε/2, ¿qué se garantiza?|Que el error total sea menor que ε|Que las dos quebradas midan igual|Que se alcance el supremo|Los dos errores se suman al concatenar las quebradas. Cada uno es menor que ε/2.|Probé la cota superior insertando C.|Construí la cota inferior concatenando quebradas.|Justifiqué el paso a la igualdad.\nDivide la circunferencia en N arcos iguales desde el extremo inicial del arco dado.|Toma m = ⌊Nα/360⌋. Tanto la longitud buscada como αL/360 quedan entre mL/N y (m + 1)L/N.|¿Qué cantidad tiende a cero al refinar la partición?|La separación L/N de las cotas|La longitud total L|El ángulo fijo α|El número de partes aumenta y la longitud de cada parte tiende a cero. No hace falta que el extremo coincida con una división.|Usé aditividad para los arcos iguales.|Encerré las dos cantidades en el mismo intervalo.|Demostré la fórmula para todo ángulo.\nDesde O baja la perpendicular OM a un lado AB. Compara OA con OM + AM.|Usa R − ε < OM ≤ R. Suma las áreas y relaciona K con S y p con L, cuidando la dirección de las desigualdades.|Si O es el centro, ¿qué expresión da siempre la altura del triángulo OAB sobre AB?|La distancia de O a la recta AB|El radio OA|La mitad del lado AB|La altura llega perpendicularmente al punto medio del lado. Se aproxima a R cuando las cuerdas se hacen pequeñas.|Justifiqué las cotas de las alturas.|Sumé las áreas y acoté S por ambos lados.|Pasé al límite y usé L = 2πR.\nUsa una coordenada sobre AB con origen en A y sentido positivo hacia B.|Si x es la coordenada de H, entonces BH = ∣c − x∣. Escribe CH² de dos maneras mediante Pitágoras.|Cuando A es obtuso, ¿qué signo tiene la coordenada de H?|Negativo|Positivo|Cero|El pie cae en la semirrecta opuesta a AB. La longitud AH sigue siendo positiva.|Justifiqué x = b cos A en todos los casos.|Usé correctamente BH y apliqué Pitágoras.|Simplifiqué e incluí los casos límite.\nTraza el diámetro que comienza en B y llama D a su otro extremo. Antes de usarlo, considera si D coincide con C.|En el triángulo BCD usa sen ∠BDC. Compara los arcos que interceptan los ángulos con vértices A y D.|¿Qué sigue siendo igual para ángulos inscritos suplementarios?|Su seno|Su coseno en todo caso|Su medida en todo caso|La identidad sen(180° − α) = sen α permite sustituir un ángulo por su suplemento.|Construí el triángulo rectángulo y relacioné BC con el diámetro.|Justifiqué las posiciones de los ángulos inscritos.|Resolví el caso del diámetro y enuncié la igualdad completa.";
+
+const advice=guide.trim().split('\n').map(r=>r.split('|'));
+
+const key='geo1417.actividad.1',w=[[1,1],[1,1,1],[2,2,1]],names=['Clase','Tarea'],prefix=['C','T'];
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>new Date(t).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'});
+const duration=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const empty=()=>({student:'',group:'',cid:'',attempts:[null,null],current:0});
+const fresh=()=>({draft:'',marks:[],error:'',fix:'',checked:false});
+const startAttempt=(id,now)=>({id,start:now,end:0,phase:'exam',items:[fresh(),fresh(),fresh()],at:0,plan:'',photos:[],paper:false});
+function homework(cid){
+ const used=new Set(make(cid).flatMap(x=>x.refs));
+ for(let j=1;j<=1000000;j++){
+  const id=String((Number(cid)+7919*j)%1000000).padStart(6,'0');
+  const g=triples[Math.floor(rng(Number(id)+32408951)()*triples.length)];
+  if(g.every(q=>q.refs.every(r=>!used.has(r))))return id
+ }
+ throw Error('Sin combinación')
+}
+const score=(a,i)=>w[i].reduce((s,v,j)=>s+(a.items[i].marks[j]?v:0),0),sum=a=>a.items.reduce((s,x,i)=>s+score(a,i),0);
+let db=empty(),k=0,a=null,qs=[],ready=false,saved=true,photoWarning=false;
+const main=$('main'),modal=$('dialog');
+function msg(s){if($('err'))$('err').textContent=s}
+function status(){let n=$('saved');n.className=!saved||photoWarning?'warn':'';n.textContent=!saved?'Sin guardado local · Mantén abierta la página':photoWarning?'Verifica las fotos antes de enviar':db.cid?'Avance guardado aquí':'Actividad individual'}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(db,(key,value)=>key==='photos'?[]:value));saved=true}catch(e){saved=false}
+ status()
+}
+function photosDB(a,op){
+ return new Promise((resolve,reject)=>{
+ let o=indexedDB.open('geometria.fotos.1',1);o.onupgradeneeded=()=>o.result.createObjectStore('files');o.onerror=()=>reject(o.error);o.onblocked=()=>reject(Error('base ocupada'));
+ o.onsuccess=()=>{let conn=o.result;let tx=conn.transaction('files',op==='read'?'readonly':'readwrite'),s=tx.objectStore('files'),id=a.start+'_'+a.id;
+ let r=op==='read'?s.get(id):op==='remove'?s.delete(id):s.put(a.photos,id);
+ tx.oncomplete=()=>{conn.close();resolve(r.result)};tx.onabort=tx.onerror=()=>{conn.close();reject(tx.error)}}
+ })
+}
+async function boot(){
+ try{let rec=JSON.parse(localStorage.getItem(key));if(rec&&rec.attempts?.length===2&&/^\d{6}$/.test(rec.cid))db=rec}catch(e){saved=false}
+ for(let item of db.attempts.filter(Boolean)){
+ try{item.photos=(await photosDB(item,'read'))||[];if(item.photoCount>item.photos.length)photoWarning=true}catch(e){item.photos=[];photoWarning=true}
+ }
+ ready=true;status();let cur=db.attempts[db.current];if(cur&&cur.phase!=='done')openAttempt(db.current);else home()
+}
+function topPage(html){$('printout').innerHTML='';main.innerHTML=html;window.scrollTo(0,0)}
+function popup(title,body,buttons){
+ modal.innerHTML=`<h2 id="dt">${title}</h2>${body}<div id="err" class="fail" role="alert"></div><div class="inline">${buttons}</div>`;
+ if(!modal.open){if(modal.showModal)modal.showModal();else modal.setAttribute('open','')}
+}
+function closeBox(){if(modal.close)modal.close();else modal.removeAttribute('open')}
+const cancel='<button onclick="closeBox()">Cancelar</button>';
+function settings(){
+ if(!ready)return;
+ const timed=a?.phase==='exam';
+ popup('Mi actividad',`<p>${timed?'El tiempo sigue corriendo. Puedes regresar al examen en cualquier momento.':'Los intentos y las fotos se conservan en este navegador si admite almacenamiento local. Guarda tu evidencia antes de cambiar de dispositivo.'}</p>${db.cid?`<p>Código de clase <b class="code">C${db.cid}</b>. Anótalo para generar la misma tarea en otro dispositivo. El código recupera los enunciados, sin transferir tus respuestas.</p>`:''}<p>La página no envía información al profesor. Al terminar la tarea, comparte tu informe por el medio indicado en clase.</p>`,`${db.cid&&!timed?'<button onclick="erase()">Borrar mis datos</button>':''}<button class="main" onclick="closeBox()">Volver</button>`)
+}
+function erase(){
+ popup('¿Borrar los dos intentos?',`<p>Se eliminarán de este navegador tus respuestas, fotos y puntuaciones de clase y tarea. Guarda primero tus informes.</p>`,cancel+'<button class="main" onclick="clearData()">Borrar mis datos</button>')
+}
+async function clearData(){
+ closeBox();let old=db.attempts.filter(Boolean);db=empty();try{localStorage.removeItem(key)}catch(e){}photoWarning=false;home();
+ for(let x of old)try{await photosDB(x,'remove')}catch(e){}
+}
+const hero=`<svg viewBox="0 0 350 250" aria-hidden="true" fill="none">
+<defs><pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#a5d4ce" opacity=".38"/></pattern></defs>
+<path d="M0 0H350V250H0z" fill="url(#grid)"/><g stroke-linejoin="round" stroke-width="2"><circle cx="170" cy="125" r="99" stroke="#6cc7ba"/><path d="M71 125L229.4 45.8 269 125Z" fill="#56c0ae" fill-opacity=".17" stroke="#effffe"/><path d="M170 125L229.4 45.8V125M71 125L170 224 269 125" stroke="#7dd3c0" stroke-dasharray="5 5"/><path d="M218.67 51.17l5.36 10.73 10.74-5.37M217.4 125v-12h12M110 125A39 39 0 0 0 105.88 107.56" stroke="#ffc979"/></g><g fill="#ffca78">${[[71,125],[229.4,45.8],[269,125],[170,125],[170,224]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}</g><g font-family="Georgia" font-style="italic" font-size="18" fill="#fff"><text x="48" y="130">A</text><text x="236" y="36">C</text><text x="280" y="130">B</text><text x="163" y="148">O</text></g></svg>`;
+function home(){
+ closeBox();a=null;qs=[];status();
+ const c=db.attempts[0],t=db.attempts[1],linked=!!db.cid&&!c;
+ topPage(`<section class="hero"><div class="intro"><div class="eyebrow">Geometría euclidiana · Práctica individual</div><h1>Del intento a la corrección</h1><p>Resuelve tres problemas en 30 minutos. Después, califica tu trabajo original, explica tus correcciones y ponlas a prueba en otro examen.</p></div>${hero}</section>
+ ${db.cid?`<div class="row panel soft"><span><b>${esc(db.student)}</b> ${esc(db.group)}</span><span>Conserva tu código de clase &nbsp;<b class="code">C${db.cid}</b></span></div>`:''}
+ <div class="pair">${[0,1].map(i=>{
+ let x=db.attempts[i],locked=i&&!linked&&c?.phase!=='done',done=x?.phase==='done';
+ let text=done?`<b class="large">${sum(x)} / 10</b><p class="note">${esc(x.plan)}</p>`:x?'Continúa con la revisión de tus tres respuestas.':i?'Resuelve tres problemas distintos en 30 minutos. Corrige tus respuestas y envía tu informe al profesor.':linked?'Código recuperado. Tus respuestas de clase se quedan en el dispositivo donde las escribiste.':'Trabaja sin pistas en la página o en tu cuaderno. Al terminar los 30 minutos podrás consultar las soluciones y la rúbrica.';
+ return `<section class="card pad stack"><div class="row"><span class="eyebrow ${i?'violet':''}">0${i+1} · ${i?'Trabajo en casa':'En el salón'}</span><span class="badge ${locked?'off':i?'purple':''}">${done?'Completado':locked?'Después de clase':linked&&!i?'Vinculado':x?'En curso':'30 min'}</span></div><h2>${i?'Examen de tarea':'Examen de clase'}</h2><div class="grow">${text}</div>
+ ${linked&&!i?'':locked?'<span class="note">Se habilita al terminar tu reflexión de clase.</span>':`<button class="${i&&!done&&c?.phase!=='done'&&!linked?'':'main'}" onclick="${x?`openAttempt(${i})`:`prepare(${i})`}">${done?'Ver informe y evidencia':x?'Continuar revisión':i?'Preparar tarea':'Preparar examen'} →</button>`}
+ ${i&&!db.cid?`<button class="subtle" onclick="prepare(1)">Ya hice la clase en otro dispositivo</button>`:''}</section>`}).join('')}</div>
+ <details><summary>¿Qué debo entregar?</summary><p>Al terminar la tarea, guarda el informe como PDF o descarga el archivo con tus respuestas. Incluye tu nombre, el código, la puntuación por criterio, las correcciones y una acción de mejora. Si trabajas en papel, conserva las hojas originales y adjunta fotos legibles. Envía la evidencia por el medio indicado por tu profesor.</p></details>`)
+}
+function prepare(i){
+ k=i;let external=i&&!db.cid;
+ popup(i?'Preparar la tarea':'Preparar el examen',`<div class="stack"><p>Dispones de 30 minutos continuos para resolver los tres problemas. La revisión se hace después y no tiene límite de tiempo.</p>
+ <label>Nombre y apellido<input type="text" id="student" maxlength="100" autocomplete="name" value="${esc(db.student)}"></label><label>Grupo (opcional)<input type="text" id="group" maxlength="40" value="${esc(db.group)}"></label>
+ ${!db.cid?`<label>Código de clase ${external?'':'(opcional)'}<input type="text" id="cid" autocomplete="off" maxlength="7" placeholder="C123456"></label><span class="note">${external?'Usa el código que anotaste en clase para generar tu tarea.':'Si tu profesor dio un código, escríbelo. Si lo dejas vacío, se generará uno al azar.'}</span>`:`<p>Tu tarea se genera a partir de <b class="code">C${db.cid}</b>. Conserva este código.</p>`}
+ <p class="soft">Ten a mano lápiz y papel. El reloj continúa aunque cierres la página. La entrega es definitiva.</p></div>`,cancel+'<button class="main" onclick="begin()">Empezar 30 min</button>')
+}
+function begin(){
+ const name=$('student').value.trim(),cid=db.cid||$('cid').value.trim().toUpperCase().replace(/^C/,'');
+ if(!name)return msg('Escribe tu nombre para identificar la evidencia.');
+ if((k||cid)&&!/^\d{6}$/.test(cid))return msg('Usa el código C seguido de seis dígitos.');
+ db.student=name;db.group=$('group').value.trim();db.cid=cid||String(Math.floor(Math.random()*1e6)).padStart(6,'0');
+ db.attempts[k]=startAttempt(k?homework(db.cid):db.cid,Date.now());closeBox();openAttempt(k)
+}
+function openAttempt(i){
+ k=i;db.current=i;a=db.attempts[i];qs=make(a.id);save();paint()
+}
+function paint(){
+ if(a.phase==='exam')exam();else if(a.phase==='collect')collect();else if(a.phase==='review')review();else if(a.phase==='plan')plan();else report()
+}
+
+
+function stepPath(step){
+ return `<div class="row" style="margin-bottom:16px"><div><span class="eyebrow">${names[k]} · </span><span class="code">${prefix[k]}${a.id}</span></div>${step===4?'<button onclick="home()">Volver al inicio</button>':`<span class="note">Tiempo de resolución · ${duration(Math.round((a.end-a.start)/1000))}</span>`}</div><div class="path">${['Examen','Original','Corrección','Reflexión','Informe'].map((s,i)=>`<span class="step ${i<=step?'active':''}"><i>${i<step?'✓':i+1}</i>${s}</span>`).join('<hr>')}</div>`
+}
+function tabs(){
+ return `<nav aria-label="Problemas">${qs.map((q,i)=>{
+ const x=a.items[i],m=a.phase==='review';
+ return `<button aria-current="${i===a.at}" onclick="jump(${i})"><span class="bubble ${m&&x.checked?'done':''}">${m&&x.checked?'✓':i+1}</span><span>${levels[i]}<small>${m?x.checked?score(a,i)+' / '+points[i]+' pts':'Por revisar':x.draft.trim()?'Con respuesta':mins[i]+' min · '+points[i]+' pts'}</small></span></button>`}).join('')}</nav>`
+}
+function task(i){
+ let q=qs[i];return `<div id="task"><div><div class="eyebrow">Problema ${i+1} &nbsp; · &nbsp; ${q.sections.map(n=>'§'+n).join(' y ')} &nbsp; · &nbsp; ${points[i]} puntos</div><h1>${esc(q.title)}</h1><p id="statement">${esc(q.problem)}</p></div><figure>${q.svg}<figcaption>Figura esquemática</figcaption></figure></div>`
+}
+function jump(i){
+ if(a.phase==='exam'&&tick())return;
+ a.at=i;save();paint()
+}
+function exam(){
+ let i=a.at;
+ topPage(`<div class="timerbar"><div class="row"><div><b>${names[k]} &nbsp; <span class="code">${prefix[k]}${a.id}</span></b><small>3 problemas · 10 puntos</small></div><span id="clock" role="timer"></span><button onclick="submitExam()">Entregar</button></div><div class="meter"><div id="bar"></div></div></div>
+ ${tabs()}<section class="card">${task(i)}<div class="work"><div class="row"><label for="draft">Tu respuesta original</label><span class="note">Tiempo sugerido · ${mins[i]} minutos</span></div>
+ <textarea id="draft" rows="5" placeholder="Explica tu procedimiento. Si resuelves en tu cuaderno, podrás adjuntar fotos al terminar." oninput="draft(this.value)">${esc(a.items[i].draft)}</textarea><p class="note">Justifica tus pasos. Conserva los valores exactos. Si trabajas en papel, numera los problemas y toma las fotos antes de consultar la solución.</p></div></section>
+ <div class="row footerbar"><button ${!i?'disabled':''} onclick="jump(${i-1})">← Anterior</button><button class="main" onclick="${i<2?`jump(${i+1})`:'submitExam()'}">${i<2?'Siguiente →':'Entregar examen'}</button></div>`);tick()
+}
+function draft(value){
+ if(!a||a.phase!=='exam'||tick())return;
+ a.items[a.at].draft=value;save()
+}
+function tick(){
+ if(!a||a.phase!=='exam')return false;
+ let n=Math.max(0,Math.min(1800,Math.ceil((a.start+1800000-Date.now())/1000)));
+ if(!n){seal(true);return true}
+ if($('clock')){$('clock').textContent=duration(n);$('clock').classList.toggle('low',n<=300);$('bar').style.width=n/18+'%'}
+ return false
+}
+function submitExam(){
+ if(tick())return;
+ let blanks=a.items.flatMap((r,i)=>r.draft.trim()?[]:[i+1]);
+ popup('¿Entregar el examen?',`<p>Se cerrará la edición de tus respuestas. Podrás adjuntar tus hojas antes de ver las soluciones.</p>${blanks.length?`<p class="soft paper">Sin texto en la página · ${blanks.join(', ')}. Si resolviste en papel, puedes continuar.</p>`:''}`,cancel+'<button class="main" onclick="seal(false)">Entregar ahora</button>')
+}
+function seal(timeout){
+ if(a.phase!=='exam')return;
+ closeBox();a.end=Math.max(a.start,Math.min(a.start+1800000,Date.now()));a.timeout=timeout||a.end===a.start+1800000;a.phase='collect';a.at=0;save();collect()
+}
+function collect(){
+ topPage(`${stepPath(1)}<section class="aside card stack pad"><div class="eyebrow">Respuestas cerradas</div><h1>${a.timeout?'Terminó el tiempo':'Examen entregado'}</h1>
+ <p>Conserva el primer intento tal como quedó. Si trabajaste en papel, fotografía tus hojas ahora. Deja las correcciones para el siguiente paso.</p>
+ ${qs.map((q,i)=>`<details><summary>${i+1}. ${esc(q.title)} · ${a.items[i].draft.trim()?'Con texto':'Sin texto'}</summary><div class="original">${esc(a.items[i].draft)||'Sin respuesta escrita en la página.'}</div></details>`).join('')}
+ <label class="choice"><input type="checkbox" id="paper" ${a.paper?'checked':''} onchange="a.paper=this.checked;save()">Trabajé total o parcialmente en papel.</label>
+ <div class="stack muted"><label>Fotos del desarrollo original <input type="file" id="upload" accept="image/*" multiple onchange="addPhotos(this)"></label><div class="note">Hasta 6 imágenes. Si no puedes adjuntarlas aquí, envíalas junto con el informe. Evita incluir datos de otras personas.</div><div id="gallery" class="photos"></div><div id="err" role="status" class="fail"></div></div>
+ <div class="soft">En la rúbrica, cuenta únicamente lo que justificaste antes de entregar. Una respuesta incompleta también sirve para aprender.</div><button id="startReview" class="main" onclick="toReview()">Abrir la autoevaluación →</button></section>`);gallery()
+}
+function gallery(){
+ $('gallery').innerHTML=a.photos.map((p,i)=>`<div><img src="${p}" alt="Hoja ${i+1}"><button onclick="removePhoto(${i})">Quitar hoja ${i+1}</button></div>`).join('')
+}
+function compress(file){
+ return new Promise((yes,no)=>{
+ const im=new Image(),url=URL.createObjectURL(file);
+ im.onload=()=>{URL.revokeObjectURL(url);try{let ratio=Math.min(1,1800/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*ratio));c.height=Math.max(1,Math.round(im.naturalHeight*ratio));let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);const photo=c.toDataURL('image/jpeg',.85);if(!photo.startsWith('data:image/jpeg;base64,'))throw Error('imagen');yes(photo)}catch(e){no(e)}};
+ im.onerror=()=>{URL.revokeObjectURL(url);no(Error('foto'))};im.src=url
+ })
+}
+async function persistPhotos(){
+ const item=a;item.photoCount=item.photos.length;save();try{await photosDB(item,'save')}catch(e){photoWarning=true;status();msg('Las fotos estarán disponibles solo mientras mantengas abierta esta página. Guarda el informe antes de cerrarla.')}
+}
+async function addPhotos(input){
+ const item=a,files=Array.from(input.files);input.value='';
+ if(item.photos.length+files.length>6)return msg('Puedes adjuntar un máximo de seis hojas.');
+ input.disabled=true;$('startReview').disabled=true;$('options').disabled=true;msg('Preparando fotos…');let errors=0;
+ for(let f of files){try{item.photos.push(await compress(f))}catch(e){errors++}}
+ if(item.photos.length){item.paper=true;$('paper').checked=true}gallery();msg(errors?'No se pudieron leer algunas fotos. Intenta con JPG o PNG.':'');await persistPhotos();
+ input.disabled=false;$('startReview').disabled=false;$('options').disabled=false
+}
+function removePhoto(i){a.photos.splice(i,1);gallery();persistPhotos()}
+function toReview(){
+ if(a.photos.length)a.paper=true;
+ if(a.paper&&!a.photos.length){
+ popup('Conserva tus hojas',`<p>El informe indicará que envías las fotos del trabajo original por separado. Tómalas antes de abrir las soluciones.</p>`,cancel+'<button class="main" onclick="reviewNow()">Enviaré las fotos aparte</button>');return}
+ reviewNow()
+}
+function reviewNow(){closeBox();a.phase='review';save();review()}
+
+
+const errors=['No supe cómo empezar','Elegí un teorema que no aplicaba','Me faltó justificar un paso','Omití un caso o interpreté mal la figura','Fallé en el cálculo, el signo o las unidades','Me faltó tiempo','Otro motivo'];
+const nextTips=['Identifica los datos y la conclusión. Escribe una relación que los conecte.','Enuncia el teorema y comprueba una por una sus hipótesis.','Señala qué afirmación necesita una razón y escribe esa razón.','Prueba otra posición de la figura y explica por qué tu argumento sigue funcionando.','Repite el cálculo exacto y revisa el resultado con una estimación o con las unidades.','Separa el argumento en pasos y anota cuál debías completar primero.','Explica qué harías de otra manera si vieras un problema parecido.'];
+function original(a,i){return a.items[i].draft.trim()||(!a.paper?'Sin respuesta registrada.':a.photos.length?'Ver hojas originales adjuntas.':'Ver hojas originales entregadas por separado.')}
+function rubric(i){
+ const x=a.items[i],g=advice[qs[i].idx];
+ return w[i].map((v,j)=>`<label class="check"><input type="checkbox" onchange="mark(${j},this.checked)" ${x.marks[j]?'checked':''}>${esc(g[j+7])}<span>+${v} pt${v>1?'s':''}</span></label>`).join('')
+}
+function review(){
+ const i=a.at,q=qs[i],x=a.items[i],g=advice[q.idx];
+ topPage(`${stepPath(2)}${tabs()}<section class="card">${task(i)}<div class="work">
+ <div class="muted"><div class="eyebrow">Tu primer intento · Cerrado</div><p class="original">${esc(original(a,i))}</p></div>
+ ${a.photos.length?`<details><summary>Consultar mis hojas (${a.photos.length})</summary>${a.photos.map((p,j)=>`<img src="${p}" style="width:100%" alt="Hoja ${j+1}">`).join('')}</details>`:''}
+ <div class="worked"><div class="eyebrow">Solución de referencia</div><p>${esc(q.solution)}</p></div>
+ <div class="row"><h2>1. Califica tu primer intento</h2><span class="badge" id="pts"></span></div>
+ <p>Marca solo los pasos que justificaste por tu cuenta. Una demostración diferente también puede ser correcta. Deja todas las casillas vacías si corresponde cero.</p>
+ <div>${rubric(i)}</div>
+ <h2 id="fixTitle"></h2><div class="feedback" id="tip"></div>
+ <label id="reason">¿Cuál fue la dificultad principal?<select id="issue" onchange="changeIssue(this.value)"><option value="">Elige una opción</option>${errors.map(e=>`<option ${x.error===e?'selected':''}>${e}</option>`).join('')}</select></label>
+ <label><span id="prompt"></span><textarea rows="4" id="fix" oninput="writeFix(this.value)" placeholder="Escribe aquí tu razonamiento con tus propias palabras.">${esc(x.fix)}</textarea></label>
+ <details><summary>Comprobar una idea de este tema</summary><p><b>${esc(g[2])}</b></p><details style="margin-top:10px"><summary>Revelar explicación</summary><p>${esc(g[3])}. ${esc(g[6])}</p></details></details>
+ <div class="note">Repaso en la lista original · ${q.refs.map(r=>`n.º ${r} (§${source[r].replace('.',' · ejercicio ')})`).join(' y ')}</div>
+ <div class="fail" id="err" role="alert"></div>
+ <div class="row"><button ${!i?'disabled':''} onclick="jump(${i-1})">← Anterior</button><button class="main" onclick="checkProblem()">Confirmar ${a.items.every((v,j)=>v.checked||i===j)?'y reflexionar':'y continuar'} →</button></div>
+ </div></section>`);refreshFeedback()
+}
+function needs(i){return score(a,i)<points[i]}
+function mark(j,v){let x=a.items[a.at];x.marks[j]=v;dirty();refreshFeedback()}
+function dirty(){a.items[a.at].checked=false;save();msg('');main.querySelector('nav').outerHTML=tabs()}
+function writeFix(v){let x=a.items[a.at];x.fix=v;if(x.checked)dirty();else save()}
+function changeIssue(v){a.items[a.at].error=v;dirty();refreshFeedback()}
+function refreshFeedback(){
+ let i=a.at,x=a.items[i],p=score(a,i),g=advice[qs[i].idx],todo=w[i].flatMap((v,j)=>x.marks[j]?[]:[g[7+j]]);
+ $('pts').textContent=p+' / '+points[i]+' puntos';$('reason').hidden=!needs(i);
+ $('fixTitle').textContent=needs(i)?'2. Corrige el razonamiento':'2. Comprueba tu argumento';
+ $('prompt').textContent=needs(i)?'¿Dónde se detuvo o falló tu intento? Reescribe el paso y explica por qué ahora es válido.':'Explica el paso decisivo con tus palabras. ¿Cómo lo comprobarías o qué error evitarías?';
+ $('tip').innerHTML=needs(i)?`<b>Vuelve al primer criterio pendiente</b><p>«${esc(todo[0])}»</p><p style="margin-top:7px">${esc(nextTips[errors.indexOf(x.error)]||g[0])}</p>`:`<b>Prueba de comprensión</b><p>${esc(g[2])} Relaciona tu respuesta con la solución que diste.</p>`
+}
+function checkProblem(){
+ let i=a.at,x=a.items[i];
+ if(!a.paper&&!x.draft.trim()&&score(a,i)>0){
+ popup('¿Resolviste en papel?', '<p>No hay texto registrado para este problema. Si tu solución está en el cuaderno, adjunta la foto original al enviar el informe. Si lo dejaste en blanco, desmarca los criterios.</p>',cancel+'<button class="main" onclick="a.paper=true;save();closeBox();checkProblem()">Enviaré mi hoja por separado</button>');return
+ }
+ if(needs(i)&&!x.error)return msg('Identifica primero la dificultad principal.');
+ if(!x.fix.trim())return msg('Escribe la corrección o explica tu argumento antes de continuar.');
+ if(needs(i)&&x.fix.trim()===x.draft.trim())return msg('Explica el cambio con respecto a tu respuesta original.');
+ x.checked=true;let j=a.items.findIndex(y=>!y.checked);
+ if(j!==-1)return jump(j);
+ a.phase='plan';save();plan()
+}
+function overview(){
+ return `<div class="cardsum">${qs.map((q,i)=>`<div class="card"><div class="row"><div class="eyebrow">${levels[i]}</div><b>${score(a,i)}/${points[i]} pts</b></div><h3 class="grow">${esc(q.title)}</h3><span class="note">${needs(i)?esc(a.items[i].error):'Todos los criterios marcados'}</span><button onclick="revise(${i})">Revisar problema ${i+1}</button></div>`).join('')}</div>`
+}
+function revise(i){a.phase='review';jump(i)}
+function plan(){
+ let j=[0,1,2].sort((l,r)=>score(a,l)/points[l]-score(a,r)/points[r]||r-l)[0],x=a.items[j],q=qs[j],c=db.attempts[0];
+ topPage(`${stepPath(3)}<div class="stack"><div class="row"><h1>Balance de ${k?'la tarea':'la clase'}</h1><span class="large">${sum(a)} / 10</span></div>
+ <p>Esta puntuación corresponde al intento original. Las correcciones quedan registradas por separado.</p>${overview()}
+ <section class="card pad stack"><div class="eyebrow">Para seguir mejorando</div>
+ ${k&&c?`<div class="muted"><b>Tu compromiso de clase · ${sum(c)}/10</b><div class="original">${esc(c.plan)}</div></div>`:''}
+ <h2>${needs(j)?`Vuelve a «${esc(q.title)}»`:'Pon a prueba tu demostración'}</h2>
+ <div class="call">${esc(needs(j)?nextTips[errors.indexOf(x.error)]: 'Intenta rehacer la demostración sin consultar la solución. Explica dónde usaste cada hipótesis.')}<br><b>Pregunta para repasar</b> · ${esc(advice[q.idx][2])}</div>
+ <label>${k?'¿Qué cambiaste respecto al examen de clase? Cita un paso concreto y explica qué te falta practicar.':'¿Qué harás de manera distinta en la tarea? Describe una acción concreta y cómo comprobarás que funcionó.'}<textarea id="plan" rows="4" oninput="a.plan=this.value;save()" placeholder="Menciona el problema y una decisión matemática específica.">${esc(a.plan)}</textarea></label>
+ <div class="fail" id="err" role="alert"></div><button class="main" onclick="complete()">Finalizar y ver evidencia →</button></section></div>`)
+}
+function complete(){
+ if(!a.plan.trim())return msg('Escribe una acción de mejora concreta.');
+ if(!a.items.every(x=>x.checked))return msg('Confirma la revisión de los tres problemas.');
+ a.phase='done';a.reviewed=Date.now();save();report()
+}
+
+
+const reportStyle=`
+.evidence{color:#182f40;background:white;font:16px/1.52 Arial,sans-serif;max-width:880px;margin:0 auto;overflow-wrap:anywhere}
+.evidence h1,.evidence h2{font:normal 1.8em Georgia,serif;line-height:1.2;margin:8px 0 14px}.evidence h2{font-size:1.37em}.evidence h3{font-size:1.02em;color:#095f57;margin:12px 0 5px}
+.evidence p{margin:.45em 0}.evidence .written{white-space:pre-wrap;border-left:3px solid #608782;padding:4px 0 4px 12px}
+.evidence .tag{font:700 .82em Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0c6359}.evidence small{color:#385467;font-size:.87em}
+.evidence table{border-collapse:collapse;width:100%;margin:10px 0}.evidence th,.evidence td{font-size:.94em;text-align:left;padding:7px;border-bottom:1px solid #c6d5d5;vertical-align:top}.evidence th:last-child,.evidence td:last-child{white-space:nowrap;text-align:right}
+.evidence section{border-top:2px solid #17796c;padding:16px 0;margin:22px 0}.evidence .pic{display:grid;grid-template-columns:1fr 30%;gap:16px;align-items:center}.evidence svg{width:100%;max-height:150px}.evidence svg text{font:italic 16px Georgia;paint-order:stroke;stroke:white;stroke-width:3px;fill:#17374a}
+.evidence .photo{display:block;max-width:100%;max-height:221mm;margin:10px auto;object-fit:contain}
+@media screen and (max-width:600px){.evidence .pic{display:block}.evidence{font-size:15px}}
+@media print{body{margin:0}.evidence{font-size:10.5pt;max-width:none}.evidence section{break-before:page;page-break-before:always;margin:0}.evidence h2,.evidence h3{break-after:avoid}.evidence tr,.evidence .pic,.evidence img{break-inside:avoid}.evidence p{orphans:3;widows:3}.noPrint{display:none!important}@page{size:letter;margin:15mm}}
+`;
+function paperNote(){return a.photos.length?(a.photos.length===1?'Una hoja del desarrollo original adjunta.':`${a.photos.length} hojas del desarrollo original adjuntas.`):a.paper?'El estudiante entrega sus hojas originales por separado.':'Respuestas registradas en la página.'}
+function evidence(){
+ const c=db.attempts[0];let id=prefix[k]+a.id;
+ return `<article class="evidence"><div class="tag">Geometría Euclidiana · Pogorélov §§14–17</div><h1>${k?'Examen de tarea':'Examen de clase'} · ${id}</h1>
+ <p><b>${esc(db.student)}</b>${db.group?' · '+esc(db.group):''}</p>
+ <p>Clase C${db.cid} &nbsp; · &nbsp; Tarea T${homework(db.cid)}</p><p><small>Inicio ${esc(fmt(a.start))} · Entrega ${esc(fmt(a.end))}<br>Tiempo ${duration(Math.round((a.end-a.start)/1000))} de 30:00 · ${a.timeout?'Cierre automático':'Entrega voluntaria'} · Horario local del dispositivo</small></p>
+ <h2>Autoevaluación del primer intento · ${sum(a)}/10</h2>
+ <table><thead><tr><th>Problema</th><th>Balance del estudiante</th><th>Puntos</th></tr></thead><tbody>${qs.map((q,i)=>`<tr><td>${i+1}. ${esc(q.title)}</td><td>${needs(i)?esc(a.items[i].error):'Todos los criterios marcados'}</td><td>${score(a,i)} / ${points[i]}</td></tr>`).join('')}</tbody></table>
+ ${k&&c?`<h3>Compromiso del examen de clase · ${sum(c)}/10</h3><p class="written">${esc(c.plan)}</p>`:''}
+ <h3>${k?'Lo que cambié y lo que debo practicar':'Mi plan para la tarea'}</h3><p class="written">${esc(a.plan)}</p>
+ <p><small>${paperNote()} La puntuación la asignó el estudiante. Las correcciones se hicieron después de cerrar el intento. Revisión finalizada el ${esc(fmt(a.reviewed))}.</small></p>
+ ${qs.map((q,i)=>{
+ const x=a.items[i],g=advice[q.idx];
+ return `<section><div class="tag">${id} · ${esc(db.student)} · ${q.sections.map(n=>'§'+n).join(' y ')}</div><h2>${i+1}. ${esc(q.title)} · ${score(a,i)}/${points[i]}</h2><div class="pic"><p>${esc(q.problem)}</p><div>${q.svg}</div></div>
+ <h3>Mi respuesta original</h3><p class="written">${esc(original(a,i))}</p>
+ <h3>Mi autoevaluación</h3><table><tbody>${w[i].map((v,j)=>`<tr><td>${esc(g[7+j])}</td><td>${x.marks[j]?v:0} / ${v}</td></tr>`).join('')}</tbody></table>
+ ${needs(i)?`<h3>Dificultad principal</h3><p>${esc(x.error)}</p>`:''}
+ <h3>${needs(i)?'Mi corrección razonada':'Mi comprobación'}</h3><p class="written">${esc(x.fix)}</p></section>`}).join('')}
+ ${a.photos.map((p,j)=>`<section><div class="tag">${esc(db.student)} · ${id} · Hoja original ${j+1}</div><img class="photo" src="${p}" alt="Hoja ${j+1}"></section>`).join('')}</article>`
+}
+function fillPrint(){
+ const out=$('printout');if(a?.phase==='done'&&!out.innerHTML)out.innerHTML='<style>'+reportStyle+'</style>'+evidence();return out
+}
+function printEvidence(){
+ const out=fillPrint();
+ const pics=[...out.querySelectorAll('img')].filter(pic=>!pic.complete);
+ if(!pics.length){window.print();return}
+ const loaded=Promise.all(pics.map(p=>new Promise(done=>{p.onload=p.onerror=done;if(p.complete)done()})));
+ Promise.race([loaded,new Promise(done=>setTimeout(done,1500))]).then(()=>{if(a?.phase==='done')window.print()})
+}
+function download(){
+ const content='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evidencia · '+prefix[k]+a.id+'</title><style>body{margin:0;padding:24px}'+reportStyle+'</style></head><body>'+evidence()+'</body></html>';
+ const blob=new Blob([content],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='Geometria_'+names[k]+'_'+prefix[k]+a.id+'_'+db.student.replace(/[^\p{L}\d]+/gu,'_')+'.html';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function report(){
+ const t=db.attempts[1];
+ topPage(`${stepPath(4)}<div class="stack"><section class="card pad stack"><div class="row"><span class="eyebrow">Autoevaluación · ${esc(db.student)}</span><span class="large">${sum(a)} / 10</span></div><h1>${k?'Prepara tu entrega':'Examen de clase completado'}</h1>
+ ${k?`<ol><li>Abre la vista previa y revisa que se lean tus respuestas, correcciones y fotos.</li><li>Elige <b>Imprimir / guardar PDF</b> y selecciona «Guardar como PDF». También puedes descargar el informe en HTML.</li><li>Envía el archivo al profesor por el medio acordado. ${a.paper&&!a.photos.length?'<b>Añade por separado las fotos de tus hojas originales.</b>':''} La página no hace el envío.</li></ol>`:`<div class="soft">Anota <b class="code">C${db.cid}</b> y guarda tu informe. Para hacer la tarea en otro dispositivo, abre esta página y selecciona «Ya hice la clase en otro dispositivo». El código genera la misma tarea <b class="code">T${homework(db.cid)}</b> en ambos dispositivos.</div><p class="original">${esc(a.plan)}</p>`}
+ <div class="inline"><button class="main" onclick="printEvidence()">Imprimir / guardar PDF</button><button onclick="download()">Descargar informe HTML</button><button class="subtle" onclick="planAgain()">Revisar autoevaluación</button></div>
+ ${a.photoCount>a.photos.length?'<p class="fail">Faltan fotos guardadas. Envía las hojas por separado junto con este informe.</p>':''}<p class="note">${paperNote()} ${k?'Comparte solo el informe y las hojas necesarias.':'El tiempo de tarea empieza al pulsar «Empezar 30 min».'}</p>
+ </section>
+ ${!k?`<div class="row card pad"><div><div class="eyebrow violet">Siguiente actividad</div><h2>Examen de tarea</h2></div><button class="main" onclick="${t?'openAttempt(1)':'home();prepare(1)'}">${t?'Ver tarea':'Preparar tarea'} →</button></div>`:''}
+ <details><summary>Vista previa del informe · ${prefix[k]}${a.id}</summary><style>${reportStyle}</style>${evidence()}</details></div>`)
+}
+function planAgain(){a.phase='plan';save();plan()}
+window.addEventListener('beforeprint',fillPrint);
+window.addEventListener('afterprint',()=>{$('printout').innerHTML=''});
+window.addEventListener('pageshow',tick);
+document.addEventListener('visibilitychange',tick);
+setInterval(tick,300);boot()
+
+</script></body></html>
