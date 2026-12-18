@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torca y centro de masa · Estática UAS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#15243f;background:#f4f6fa;font:16px/1.55 'Segoe UI',Arial,sans-serif;--blue:#194fce;--ink:#15243f;--sub:#536581;--border:#dce2ed;--light:#eef4ff}
+main,header>div,footer{max-width:1176px;margin:auto;padding:0 32px}header{background:white;border-bottom:1px solid var(--border)}header>div,.row,.spread,.brand,.tools,.btn,.meta,.badge{display:flex;align-items:center;gap:12px}.spread,header>div{justify-content:space-between}header>div{height:76px}.brand{font-size:22px;letter-spacing:-.8px;color:#102342;font-weight:750;cursor:pointer}.brand span{letter-spacing:.05px;font-weight:500;font-size:15px;color:var(--sub);border-left:1px solid #ced6e2;padding-left:16px;margin-left:4px}
+button,input,textarea,select{font:inherit;color:inherit}button{background:none;cursor:pointer;padding:0;border:0}button:hover{color:var(--blue)}.btn{border-radius:10px;font-weight:600;justify-content:center;padding:11px 18px;border:1px solid #ccd6e5;background:white;gap:9px;line-height:1.4;font-size:15px}.btn:hover{background:#eef4ff;border-color:#b7c9f4}.primary{background:var(--blue);color:white;border-color:var(--blue);padding:13px 21px;box-shadow:0 2px 3px #08258814}.primary:hover{background:#103fb1;border-color:#103fb1;color:white}.flat{border-color:transparent;background:none;color:#354968}.ico{width:21px;height:21px;flex:none;vertical-align:middle}.wide{width:100%}.titlelink{color:var(--blue);font-size:15px;font-weight:600}.tools{gap:6px}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #e98f16;outline-offset:4px}
+main{padding-top:32px}.hero{border-radius:22px;background:linear-gradient(108deg,#13389c 1%,#154dce 65%,#1b5bdb);position:relative;overflow:hidden;isolation:isolate;padding:36px 44px;color:white;display:flex;align-items:center}.hero:before,.cover:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff15 1px,transparent 1px),linear-gradient(90deg,#ffffff15 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,transparent 18%,black 85%);z-index:-1}.plane{position:absolute;right:1.4%;width:51%;top:50%;transform:translateY(-50%);z-index:-1}.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.9px;color:#d9e9ff}.eyebrow:before{content:'';background:#ffcb57;width:27px;height:3px;border-radius:9px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,5vw,64px);line-height:1.01;letter-spacing:-2.8px;margin:15px 0 24px;font-weight:700}h2{font-size:24px;line-height:1.25;letter-spacing:-.7px}h3{font-size:18px;line-height:1.35;letter-spacing:-.27px}p+p{margin-top:10px}.meta{font-size:15px;gap:19px;font-weight:500}.meta span{display:flex;align-items:center;gap:8px}.meta span+span{border-left:1px solid #ffffff65;padding-left:18px}.meta svg{width:18px}
+.grid{display:grid;grid-template-columns:1.48fr 1fr;gap:24px;align-items:start;margin-top:24px}.panel,dialog{background:white;border-radius:18px;padding:28px 30px;border:1px solid var(--border);box-shadow:0 3px 8px #1a395003}.panel p,.muted,small{color:var(--sub)}.panel>p{margin-top:9px}.trail .step{display:flex;gap:17px;align-items:center;position:relative;padding:16px 0}.trail{padding-bottom:14px}.trail h2{margin-bottom:5px}.step+.step{border-top:1px solid #e9edf4}.step p{font-size:15px;margin:3px 0 0;line-height:1.35}.step strong{font-size:17px;display:block;line-height:1.35;letter-spacing:-.25px}.tile{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:13px;color:#184fcc;background:#eaf1ff}.tile .ico{width:24px;height:24px}.t1{background:#ecf7f6;color:#087c78}.t2{background:#f2efff;color:#7147c4}.t3{background:#fff3de;color:#a35a00}.t4{background:#eaf6ff;color:#13669d}
+label{display:block;font-size:14px;font-weight:650;margin:18px 0 6px}input,textarea,select{width:100%;font-size:16px;padding:11px 14px;line-height:1.45;border:1px solid #cbd4e2;border-radius:9px;background:#fff;min-width:0;max-width:100%}input::placeholder,textarea::placeholder{color:#758399}input:focus,textarea:focus,select:focus{outline:3px solid #dce7ff;border-color:#2b62d8}textarea{display:block;resize:vertical;min-height:95px}.form .primary{margin:23px 0 15px}.form>p{font-size:15px}.note{font-size:14px;line-height:1.5;display:flex;gap:9px;align-items:flex-start;color:var(--sub)}.note .ico{width:17px;margin-top:0}.center{text-align:center}footer{display:flex;justify-content:space-between;color:#657692;gap:12px;font-size:14px;margin:26px auto 35px}footer button{text-decoration:underline;text-underline-offset:3px}
+dialog{max-width:min(540px,94vw);color:var(--ink);padding:28px}dialog::backdrop{background:#08193e75}dialog p,dialog li{margin:12px 0}dialog .row,.actions{margin-top:20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.actions{justify-content:space-between}.error{color:#ab352e;font-size:15px;margin-top:12px}#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%);color:white;background:#132a4f;padding:12px 22px;border-radius:12px;width:max-content;max-width:94%;box-shadow:0 3px 16px #0002;z-index:10}#toast:empty{display:none}
+.content{max-width:950px;margin:auto}.kicker{font-size:14px;color:#214fbd;font-weight:650;letter-spacing:.6px}.pageTitle{font-size:clamp(29px,4vw,40px);margin:9px 0 16px;line-height:1.15;letter-spacing:-1.3px}.content>.panel,.stack>*+*{margin-top:18px}.content>.panel{padding:28px 32px}.content p{line-height:1.62}.content .lede{color:var(--sub);max-width:760px}.pad{padding-top:17px}.badge{font-size:14px;font-weight:600;background:var(--light);border-radius:8px;padding:5px 10px;color:#19479e;width:max-content;max-width:100%}.green{color:#066c59;background:#e4f7ef}.amber{color:#8e441b;background:#fff0e1}.strong{font-weight:700}.callout{background:#edf4ff;border-radius:12px;padding:18px 20px;margin-top:17px;color:#1b3975}.callout p{color:inherit}.good{color:#006b55}.problem{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.diagram{background:#f6f9fe;border:1px solid #e0e7f2;border-radius:14px;overflow:hidden}.diagram svg{width:100%;display:block}.problem p{color:#223758}.answers{display:flex;gap:18px;flex-wrap:wrap}.answers>div{flex:1 1 135px;max-width:320px}.unit{display:flex;align-items:center;border:1px solid #cad4e3;border-radius:10px;background:#f8fafc}.unit input{border:0;border-right:1px solid #dce4ee;border-radius:9px 0 0 9px}.unit span{padding:0 13px;color:#486080;white-space:nowrap}.qnav{display:flex;gap:9px;margin-top:20px}.qnav button{flex:1;border:1px solid #ccd7e8;background:#fff;padding:10px 0;border-radius:10px;font-weight:650}.qnav .done{background:#e5f5f0;color:#0a7059;border-color:#b0dfd1}.qnav .active{color:white;background:var(--blue);border-color:var(--blue)}.qnav .ico{height:15px;width:15px;margin-left:6px}details{border-top:1px solid var(--border);padding:15px 0}details:last-child{padding-bottom:0}summary{cursor:pointer;color:#184799;font-weight:600}details p{margin:10px 0}.math{font:20px/1.5 Georgia,serif;background:#f2f6fc;border-radius:9px;padding:14px 17px;margin:13px 0;color:#112e5c;overflow-wrap:anywhere}.score{font-size:36px;font-weight:700;letter-spacing:-1.2px;color:#1549bb}.scoregrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:15px}.scoregrid>div{padding:17px 20px;background:#f2f6fc;border-radius:14px}.scoregrid small{display:block;font-size:14px}.reviewcard .diagram{max-width:330px;margin:auto}.lineitem{padding:12px 0;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #e5ebf4;flex-wrap:wrap}.reviewcard h3{margin:0}.reviewcard .spread{align-items:flex-start}.reviewcard .badge{flex:none}.reviewcard .callout{margin-bottom:10px}.reviewcard .problem{margin:12px 0}.reviewcard{overflow-wrap:anywhere}.reviewcard textarea{min-height:75px}.reviewcard .error{font-weight:600}.sub{font-size:14px;color:#5a6a85}.sheet{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}.sheet img{max-height:110px;max-width:125px;display:block;border-radius:6px}.sheet button{font-size:14px;color:#ae2c38}.flat.small{font-size:14px;padding:7px 0}.hide,[hidden]{display:none!important}.blue{color:var(--blue)}#warn{background:#fff3cf;color:#733f12;text-align:center;padding:8px}.short{margin-bottom:17px}ol,ul{padding-left:21px}li{margin-bottom:7px}
+@media(max-width:970px){.hero{padding:30px}.plane{width:48%;right:0}.grid{grid-template-columns:1.2fr 1fr;gap:16px}.step p{font-size:14px}.panel{padding:23px}.meta{gap:10px;font-size:14px}.meta span+span{padding-left:10px}.brand span{display:none}.hero h1{font-size:48px}}
+@media(max-width:740px){header>div,main,footer{padding-left:15px;padding-right:15px}main{padding-top:18px}.grid,.problem{grid-template-columns:1fr;gap:15px;margin-top:16px}.grid>.form{grid-row:1}.hero{display:block;padding:24px 23px 10px;border-radius:16px}.plane{position:static;transform:none;display:block;margin:5px auto 0;width:100%;max-width:390px}.hero h1{font-size:clamp(36px,9.8vw,47px);letter-spacing:-1.7px;margin:9px 0 16px}.eyebrow{font-size:12px}.brand{font-size:19px;gap:6px}.brand>svg{width:32px}.tools{gap:3px}.tools .btn{font-size:14px;padding:8px;gap:5px}.tools .ico{width:18px}.extra{display:none}header>div{height:64px}.panel,.content>.panel{padding:20px}.step{gap:11px!important}.meta{font-size:13px;gap:9px}.meta span{gap:4px}.meta span+span{padding-left:9px}.meta svg{width:16px}.form .primary{margin-top:18px}footer{flex-wrap:wrap;justify-content:center}.actions>.btn{flex:1 1 auto}.problem .diagram{max-width:450px;width:100%;margin:auto}.scoregrid{gap:9px}.scoregrid>div{padding:11px}.score{font-size:29px}.scoregrid small{font-size:13px}.qnav .ico{display:none}.reviewcard .spread,.wrap{flex-wrap:wrap}.pageTitle{font-size:30px}.answer{max-width:none}.answers{gap:10px}.eyebrow:before{width:19px}h2{font-size:22px}.content .panel>p{font-size:16px}}
+@media(max-width:365px){.meta svg{display:none}.tools .ico{display:none}.hero{padding:20px 16px}.brand{font-size:17px}.meta{font-size:12px}}
+</style></head><body>
+<header><div><button class="brand" data-do="home" aria-label="Estática, inicio"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#194fce"/><path d="M6 27L33 12M12 30h16m-14 0 6-10 6 10" stroke="white" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="16.5" r="4.1" fill="#ffcd62"/><circle cx="26" cy="10" r="2.9" fill="white"/></svg>Estática<span>Aeronáutica · UAS</span></button><div class="tools" id="tools"></div></div></header>
+<div hidden id="warn">El almacenamiento local no está disponible. Descarga una copia de tu avance antes de salir.</div>
+<main id="app"></main><footer id="foot"></footer><dialog id="modal"></dialog><div id="toast" role="status"></div><input type="file" hidden id="import" accept=".json,application/json">
+<template id="art">
+<svg class="plane" viewBox="0 0 580 290" role="img" aria-label="Avión ligero en vista lateral con el centro de masa, el peso y la distancia de referencia señalados">
+<defs>
+<linearGradient id="paint" x2=".1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f1f7ff"/><stop offset="1" stop-color="#aacbf9"/></linearGradient>
+<linearGradient id="glass" x2=".2" y2="1"><stop stop-color="#659cf8"/><stop offset="1" stop-color="#18499f"/></linearGradient>
+</defs>
+<g fill="none" stroke="#b1d4ff" stroke-width="1" opacity=".64"><path stroke-dasharray="6 5" d="M22 154H551M78 53V245M345 22V269M495 57V222"/><path d="M31 211H550M6 106h98m396 0h60M163 82h105m-90-7h69m-58-7h30"/><circle cx="345" cy="154" r="108" stroke-dasharray="3 6"/><path d="M78 231H345m-267-6v12m267-12v12m-258-9-9 3 9 3m249-6 9 3-9 3"/></g>
+<g stroke="#0e388c" stroke-linejoin="round" stroke-width="1.7" fill="url(#paint)">
+<path d="M328 154l80 39-6 4-98-34zM440 165l-19 34 7 1 23-35z"/><ellipse cx="421" cy="201" rx="9" ry="10" fill="#092c70"/><circle cx="421" cy="201" r="4.5"/>
+<path d="M503 137q-11-54-1-59 6-2 4 59m0 12q10 54 2 59-7 1-6-59" fill="#a9d4ff"/><path d="M487 132q29 2 31 11-1 6-30 8z"/>
+<path d="M72 130l-26-70q-1-5 5-5h18q9-1 16 9l48 58 140 5 52-30q9-5 20-5h34q11 0 19 8l29 22 47 4q19 2 24 14l-3 16q-5 13-40 17l-103 5q-43 0-81-10L91 141q-25-5-28-9z"/>
+<path d="M56 82l44 4 12 14-50-5z" fill="#2352af" stroke="none"/><path d="M60 95l52 5 5 6-55-5z" fill="#ffbf42" stroke="none"/>
+<path fill="#16479f" stroke="none" d="M99 129l204 11 123-7 62 4-73 3-88 14z"/><path fill="#ffbb33" stroke="none" d="M165 140l162 16 143-14-141 21z"/>
+<path d="M24 123l49-3 81 8-26 6-102-7z"/>
+<g fill="url(#glass)"><path d="M292 125l40-25 8-1-2 26zM346 99h27l8 26h-37zM380 99l9 2 30 23h-32z"/></g>
+<path d="M345 130l-4 26 6 13h39l-4-39m48-6 7 44m-330-47 12 4m37 1 3 24m116-23 1 39m-216-99 19 49" stroke-width=".9" fill="none" opacity=".65"/>
+<path d="M354 96L235 90q-10 0-11 4l21 5 103 2 59-4q6-3-3-5l-75-4-70 2" /><path d="M347 95l57-1m-164 0 59 2" stroke="#6d94cd"/>
+<path d="M248 98l82 69 6-2-80-67zM357 173l-16 27h-7l15-27zM445 172l12 32h6l-10-33z"/>
+<g fill="#0a2559"><circle cx="334" cy="200" r="12"/><circle cx="461" cy="202" r="9"/></g><circle cx="334" cy="200" r="6"/><circle cx="461" cy="202" r="4.5"/><path d="M475 143l-2 9m-4-9-2 9m-4-8-2 9" stroke-width="3"/>
+</g>
+<g stroke="#ffcf5d" stroke-width="3" fill="none"><path d="M345 156V263"/><circle cx="345" cy="154" r="12" fill="#1a459c"/><path d="M345 134v40m-20-20h40" stroke-width="2"/><path d="M338 254l7 13 7-13z" fill="#ffcf5d"/><path d="M353 144l74-79h41" stroke-width="1.6"/></g>
+<g font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#ffdb75"><text x="431" y="56">CM</text><text x="362" y="262" font-style="italic">W</text></g><text x="201" y="252" fill="#e2eeff" font-size="20" font-family="Georgia" font-style="italic">x<tspan dy="4" font-size="12">CM</tspan></text>
+</svg></template>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), app=$('#app'), modal=$('#modal');
+const symbols={book:'M12 6Q6 2 2 5v14q4-3 10 0 6-3 10 0V5q-4-3-10 1v13',paper:'M7 3H4v19h16V3h-3M8 2h8v4H8zM8 11h8m-8 5h5',edit:'M12 5H4v16h16v-8M10 15l1-4 9-9 3 3-9 9z',chart:'M4 3v18h17M9 16v-4m5 4V6m5 10V9',save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',guide:'M5 2h10l5 5v15H5zM14 2v6h6M9 12h7m-7 5h5',lock:'M5 10h14v11H5zM8 10V7a4 4 0 018 0v3m-4 5v2',check:'M4 12l5 5L20 6',layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',repeat:'M4 10a8 8 0 0114-4l2 3m0-6v6h-6M20 14A8 8 0 016 18l-2-3m0 6v-6h6',list:'M9 6h12M9 12h12M9 18h12M3 5l1 1 2-2M3 11l1 1 2-2M3 17l1 1 2-2'};
+const icon=k=>'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+symbols[k]+'"/></svg>';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(s,op,cl='')=>'<button type="button" class="btn '+cl+'" data-do="'+op+'">'+s+'</button>';
+const key='uas.estatica.cm.v1',empty=()=>({v:1,name:'',group:'',study:'',plan:'',review:'',final:'',exams:[],view:'home',q:0});
+let S=empty(), exams=[],timer;
+function toast(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',4000)}
+function save(){try{localStorage.setItem(key,JSON.stringify(S));$('#warn').hidden=true}catch{$('#warn').hidden=false}}
+const now=()=>new Date().toISOString(), stamp=v=>new Date(v).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'});
+function ask(title,content,action='',yes='Aceptar'){modal.innerHTML='<h2>'+title+'</h2>'+content+'<div class="row">'+(action?btn('Cancelar','close')+btn(yes,action,'primary'):btn('Entendido','close','primary'))+'</div>';modal.showModal()}
+const fmt=x=>Number(x.toFixed(2)).toString(),rad=x=>x*Math.PI/180;
+function seed(){return crypto.getRandomValues(new Uint32Array(1))[0]||1}
+function random(s){return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+const value=s=>/^[+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(String(s).trim())?Number(String(s).trim().replace(',','.')):NaN;
+const ok=(x,y)=>Math.abs(value(x)-y)<=.01000001;
+const txt=(x,y,t,c='#243e65',a='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+'" font-weight="600" font-size="15">'+t+'</text>';
+const line=(x,y,u,v,c='#577295',w=2,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const dot=(x,y,r=5,c='#174eb4')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const red='#bd3843',teal='#03786f',purple='#7344bc';
+function arrow(x,y,u,v,c=red){return line(x,y,u,v,c,3)+'<path transform="translate('+u+' '+v+') rotate('+Math.atan2(v-y,u-x)*180/Math.PI+')" d="M0 0l-12 -5v10Z" fill="'+c+'"/>'}
+const bar=(a,b,y)=>line(a,y,b,y,'#254970',12)+line(a,y,b,y,'#bfd4ec',8);
+const dim=(a,b,y,t)=>line(a,y,b,y,'#6f8ba9',1)+line(a,y-5,a,y+5)+line(b,y-5,b,y+5)+txt((a+b)/2,y+20,t);
+const svg=(s,title)=>'<div class="diagram"><svg viewBox="0 0 410 236" role="img" aria-label="'+esc(title)+'">'+s+'</svg></div>';
+
+function generate(e){
+const rand=random(e.seed),pick=a=>a[Math.floor(rand()*a.length)],alt=i=>!!(e.mask&(1<<i)),tasks=[];
+function add(title,text,drawing,fields,steps,hint){tasks.push({title,text,fig:svg(drawing,title),fields,steps,hint,topic:tasks.length<3?'Torca':'Centro de masa'})}
+{
+let a=pick([30,40,45,50,60,70]),F=pick([35,45,55,60,75,80,90,100]),r=pick([18,20,24,25,28,30,35,40]),d=alt(0)?1:-1,y=d>0?154:82,fx=106*Math.cos(rad(a)),fy=106*Math.sin(rad(a)),v=d*r*F*Math.sin(rad(a))/100;
+add('Una fuerza oblicua','Una llave horizontal de '+r+' cm se extiende a la derecha de O. En su extremo se aplican '+F+' N hacia la derecha, '+a+'° por '+(d>0?'encima':'debajo')+' de la horizontal. Calcula la torca respecto a O, con signo.',
+bar(45,225,y)+dot(45,y,16,'#254970')+dot(45,y,12,'#fff')+dot(45,y)+txt(45,y+36,'O')+dim(45,225,y-42,r+' cm')+line(225,y,377,y,'#879abb',1.3,'5 4')+arrow(225,y,225+fx,y-d*fy)+txt(239+fx,y-d*fy-4,F+' N',red,'start')+'<path d="M263 '+y+' A38 38 0 0 '+(d>0?0:1)+' '+(225+fx*38/106)+' '+(y-d*fy*38/106)+'" stroke="'+purple+'" stroke-width="2" fill="none"/>'+txt(289,y-d*15+5,a+'°',purple),
+[['Torca en O',v,'N·m']],['Convierte la longitud de la llave a metros. r = '+r/100+' m. Solo la componente perpendicular produce giro.','τ = '+(d<0?'−':'')+'('+r/100+')('+F+') sen '+a+'° = '+fmt(v)+' N·m. El giro es '+(d>0?'antihorario.':'horario.')],'Convierte cm a m y determina el sentido del giro antes de calcular el seno.');
+}
+{
+let a=alt(1),F=pick([20,25,30,35,40,45,50,55,60]),D=pick([30,36,42,48,50,60,64,70]),v=-F*D/100;
+if(a)add('Par de fuerzas en un volante','El volante tiene '+D+' cm de diámetro. En A actúan '+F+' N hacia arriba y en B la misma fuerza hacia abajo. Considera solo estas fuerzas. Calcula la torca neta con signo respecto a O y luego respecto a A.',
+dot(205,119,68,'#254970')+dot(205,119,65,'#bad8ef')+dot(205,119,56,'#f6f9fe')+bar(137,273,119)+dot(205,119,10)+txt(205,101,'O')+arrow(137,119,137,29)+arrow(273,119,273,209)+txt(95,50,F+' N',red)+txt(316,196,F+' N',red)+txt(120,137,'A')+txt(289,112,'B')+dim(137,273,203,D+' cm'),
+[['Torca en O',v,'N·m'],['Torca en A',v,'N·m']],['En O, ambos giros son horarios. τ = −2 × '+F+' × '+D/200+' = '+fmt(v)+' N·m.','En A, la fuerza local tiene brazo cero. τ = −'+F+' × '+D/100+' = '+fmt(v)+' N·m. El par tiene el mismo momento en ambos puntos.'],'Usa el radio para cada fuerza en O y el diámetro para la fuerza en B al tomar momentos en A.');
+else{
+let b=pick([1,1.5,2,2.5]),c=pick([1,1.5,2,3]),G=pick([16,24,32,48,64]),u=56+298*b/(b+c);
+if(b*F===c*G)G+=6;
+add('Dos cargas en una barra','En una barra de peso despreciable actúan dos fuerzas hacia abajo. Hay '+F+' N en A, a '+b+' m a la izquierda de O, y '+G+' N en B, a '+c+' m a su derecha. Calcula la torca neta de las dos fuerzas respecto a O y respecto a A.',
+bar(56,354,124)+arrow(56,45,56,119)+arrow(354,45,354,119)+txt(56,32,F+' N',red)+txt(354,32,G+' N',red)+dot(u,124)+txt(u,107,'O')+txt(56,150,'A')+txt(354,150,'B')+dim(56,u,173,b+' m')+dim(u,354,173,c+' m'),
+[['Torca en O',F*b-G*c,'N·m'],['Torca en A',-G*(b+c),'N·m']],['En O, la fuerza izquierda produce giro positivo y la derecha negativo. τ = '+F+' × '+b+' − '+G+' × '+c+' = '+fmt(F*b-G*c)+' N·m.','En A, la primera fuerza tiene brazo cero. τ = −'+G+' × '+(b+c)+' = '+fmt(-G*(b+c))+' N·m.'],'Vuelve a medir todos los brazos al cambiar el punto de referencia.');}}
+{
+let L=pick([4,5,6,8]),a=pick([30,35,40,45,50]),W=pick([120,160,180,200,240]),P=pick([180,240,280,300,360,400]),x=L*(alt(2) ? .75 : .25),Ty=W/2+P*x/L,T=Ty/Math.sin(rad(a)),Ay=W+P-Ty;
+let scale=Math.min(165,111/Math.tan(rad(a))),h=scale*Math.tan(rad(a)),b=333-scale;
+let diagram=bar(b,333,143)+line(b,143-h-12,b,161,'#294667',5)+line(b,143-h,333,143,teal,3)+dot(b,143,6)+txt(b-16,149,'A')+txt(349,148,'B')+txt(333-scale*.39,133,a+'°',purple)+txt(b+scale*.44,126-h*.56,'T',teal);
+let pos=b+scale*x/L;
+diagram+=arrow(pos,146,pos,193)+txt(pos,214,P+' N',red);
+
+diagram+=txt(15,26,'AB = '+L+' m','#38577e','start')+txt(15,49,'Carga a '+x+' m de A','#38577e','start')+txt(15,72,'Viga de '+W+' N','#38577e','start');
+add('Viga sostenida por un cable','Una viga horizontal uniforme de '+L+' m y peso '+W+' N está articulada en A. Una carga de '+P+' N cuelga a '+x+' m de A. En B, un cable tira hacia la pared y forma '+a+'° con la viga. En equilibrio, calcula la tensión y la reacción vertical en A (positiva hacia arriba).',diagram,
+[['Tensión',T,'N'],['Reacción vertical',Ay,'N']],['El peso de la viga actúa a '+L/2+' m. Tomando momentos en A, Tᵧ = ('+W+' × '+L/2+' + '+P+' × '+x+') / '+L+' = '+fmt(Ty)+' N.','T = '+fmt(Ty)+' / sen '+a+'° = '+fmt(T)+' N. Por equilibrio vertical, Aᵧ = '+W+' + '+P+' − '+fmt(Ty)+' = '+fmt(Ay)+' N.'],'Dibuja el peso propio en la mitad de la viga. Solo la componente vertical de la tensión genera momento en A.');
+}
+{
+let L=pick([3,4,5,6,8]),a=pick([2,3,4,5]),b=pick([6,7,8,9,10]),m=pick([2,3,4,6,8]);if(alt(3))[a,b]=[b,a];let M=a+b+m,X=(b*L+m*L/2)/M;
+add('Punto de apoyo','Una barra uniforme de '+L+' m tiene masa de '+m+' kg. En sus extremos izquierdo y derecho se fijan masas de '+a+' y '+b+' kg, respectivamente. ¿A qué distancia del extremo izquierdo debes colocar un único apoyo para equilibrarla? ¿Qué fuerza vertical ejerce el apoyo?',
+bar(56,354,132)+[56,354].map((x,i)=>'<rect x="'+(x-23)+'" y="'+(126-5*[a,b][i])+'" width="46" height="'+5*[a,b][i]+'" rx="3" fill="#2871ce"/>'+txt(x,113-5*[a,b][i],[a,b][i]+' kg')).join('')+txt(205,108,m+' kg',teal)+dim(56,354,168,L+' m')+txt(56,156,'0'),
+[['Posición del apoyo',X,'m'],['Fuerza hacia arriba',M*9.81,'N']],['La barra equivale a una masa de '+m+' kg en x = '+L/2+' m. La masa total es '+M+' kg.','xCM = ('+a+' × 0 + '+m+' × '+L/2+' + '+b+' × '+L+') / '+M+' = '+fmt(X)+' m. El apoyo equilibra todo el peso, R = '+M+' × 9.81 = '+fmt(M*9.81)+' N.'],'Incluye la propia barra en el numerador y en la masa total. El apoyo se ubica debajo del centro de masa.');
+}
+{
+let X=pick([3,4,5,6]),Y=pick([2,3,4,5]),a=pick([1,2,3]),b=pick([3,4,5,6]),c=pick([4,5,6,7,8]),m=a+b+c,loc=alt(4)?X:0,v=(b*X+c*loc)/m,w=c*Y/m;
+let s=line(70,181,359,181)+line(70,181,70,26)+line(70,45,333,45,'#a8bed7',1,'4 4')+line(333,45,333,181,'#a8bed7',1,'4 4')+txt(378,187,'x')+txt(60,21,'y');
+[[70,181,a,'A'],[333,181,b,'B'],[loc?333:70,45,c,'C']].forEach(([x,y,k,n])=>s+=dot(x,y,6+k,'#2664be')+txt(x+(x>200?-59:59),y-12,n+' · '+k+' kg'));
+add('Masas en el plano','Tres partículas se encuentran en A = (0, 0), B = ('+X+', 0) y C = ('+loc+', '+Y+'), en metros. Sus masas son '+a+', '+b+' y '+c+' kg, respectivamente. Calcula ambas coordenadas de su centro de masa.',s+txt(70,207,'0')+txt(333,207,X+' m')+txt(40,50,Y+' m'),
+[['x del CM',v,'m'],['y del CM',w,'m']],['La masa total es '+m+' kg. Calcula cada promedio ponderado por separado.','xCM = ('+b+' × '+X+' + '+c+' × '+loc+') / '+m+' = '+fmt(v)+' m. Solo C tiene altura positiva, así que yCM = '+c+' × '+Y+' / '+m+' = '+fmt(w)+' m.'],'No mezcles coordenadas. La masa de una partícula en el origen también cuenta en el denominador.');
+}
+{
+let W=pick([18,20,22,24,26]),H=pick([12,14,16,18]),w=pick([6,8,10]),h=pick([4,6,8]),right=alt(5),A=W*H,B=w*h,cx=right?W-w/2:w/2,cy=H-h/2,X=(A*W/2-B*cx)/(A-B),Y=(A*H/2-B*cy)/(A-B);
+let k=Math.min(224/W,140/H),u=205-W*k/2,v=183-H*k,b=u+W*k,l=right?b-w*k:u,r=l+w*k;
+let d='<path d="M'+u+' 183H'+b+'V'+v+'H'+u+'Z M'+l+' '+v+'h'+w*k+'v'+h*k+'h-'+w*k+'Z" fill-rule="evenodd" fill="#accbf8" stroke="#225396" stroke-width="2"/><rect x="'+l+'" y="'+v+'" width="'+w*k+'" height="'+h*k+'" fill="#fff1ef" stroke="#bd3843" stroke-dasharray="5 3"/>'+txt((l+r)/2,v-10,w+' cm',red)+txt(right?b+34:u-34,v+h*k/2+5,h+' cm',red)+dim(u,b,201,W+' cm')+txt(right?u-36:b+36,143,H+' cm')+dot(u,183)+txt(u-15,189,'O');
+add('Placa con un recorte','De una placa rectangular homogénea de '+W+' cm de ancho por '+H+' cm de alto se retira un rectángulo de '+w+' × '+h+' cm en la esquina superior '+(right?'derecha':'izquierda')+'. El espesor es constante. Localiza el centro de masa de la pieza restante desde la esquina inferior izquierda, con x hacia la derecha y y hacia arriba.',d,
+[['x del CM',X,'cm'],['y del CM',Y,'cm']],['Usa áreas con signo. Placa completa de '+A+' cm² en ('+W/2+', '+H/2+') y recorte de '+B+' cm² en ('+cx+', '+cy+'). Quedan '+(A-B)+' cm².','xCM = ('+A+' × '+W/2+' − '+B+' × '+cx+') / '+(A-B)+' = '+fmt(X)+' cm.','yCM = ('+A+' × '+H/2+' − '+B+' × '+cy+') / '+(A-B)+' = '+fmt(Y)+' cm.'],'Resta el área del hueco y también sus momentos de área. El centro se aleja de la esquina recortada.');
+}
+return tasks}
+
+const topics=['Torca','Centro de masa'],fields=(q,fn)=>q.fields.map((f,j)=>fn(f,j)).join(''),get=i=>S.exams[i], code=e=>e.seed.toString(36).toUpperCase()+'-'+e.mask.toString(36).toUpperCase();
+function newExam(){
+let first=get(0),e={seed:seed(),mask:first?(first.mask^63):seed()%64,start:now(),end:'',answers:[],fix:[],work:[],pics:[]};
+let q=generate(e);while(first&&q.some((t,i)=>t.text===exams[0][i].text)){e.seed=seed();q=generate(e)}
+q.forEach(t=>{e.answers.push(t.fields.map(()=>''));e.fix.push(t.fields.map(()=>''));e.work.push('')});
+exams.push(q);S.exams.push(e);S.q=0;go('exam')
+}
+function points(i,k){let q=exams[i][k];return q.fields.filter((f,j)=>ok(get(i).answers[k][j],f[1])).length/q.fields.length}
+function score(i,topic){return exams[i].reduce((n,q,k)=>n+(topic===undefined||q.topic===topic?points(i,k):0),0)}
+const grade=i=> (score(i)*10/6).toFixed(2);
+function pending(i){let n=0;exams[i].forEach((q,k)=>q.fields.forEach(([,v],j)=>{if(!ok(get(i).answers[k][j],v)&&!ok(get(i).fix[k][j],v))n++}));return n}
+function stage(){return !get(0)?'study':!get(0).end?'exam':!get(1)?'review':!get(1).end?'exam':S.finished?'report':'review'}
+function go(view){S.view=view;save();render();window.scrollTo(0,0)}
+function input(key,label,hint='',v='',max=80,area=false){return '<label for="'+key+'">'+label+'</label>'+(area?'<textarea id="'+key+'" maxlength="'+max+'" data-key="'+key+'" placeholder="'+esc(hint)+'">'+esc(v)+'</textarea>':'<input id="'+key+'" data-key="'+key+'" maxlength="'+max+'" value="'+esc(v)+'" placeholder="'+esc(hint)+'">')}
+const memo=(k,l,p,v=S[k],n=460)=>input(k,l,p,v,n,true);
+const steps=[['book','Estudia los conceptos','Repasa las fórmulas y resuelve ejemplos.'],['paper','Primer examen','Resuelve 3 problemas de torca y 3 de centro de masa.'],['edit','Corrige y vuelve a estudiar','Revisa tus errores y explica cómo los corregiste.'],['repeat','Segundo examen','Aplica lo que aprendiste con nuevos problemas.'],['chart','Entrega tus evidencias','Compara tus resultados y descarga tu reporte en PDF.']];
+function home(){
+let started=!!S.started;
+return '<div class="hero"><div><div class="eyebrow">Tarea de Estática</div><h1>Torca y centro<br>de masa</h1><div class="meta"><span>'+icon('layers')+'2 exámenes</span><span>'+icon('list')+'6 problemas por examen</span></div></div>'+$('#art').innerHTML+'</div><div class="grid"><section class="panel trail"><h2>Tu recorrido</h2>'+steps.map(([ic,t,d],i)=>'<div class="step"><div class="tile t'+i+'">'+icon(ic)+'</div><div><strong>'+t+'</strong><p>'+d+'</p></div></div>').join('')+'</section><section class="panel form"><h2>'+(started?'Continúa tu tarea':'Antes de empezar')+'</h2><p>'+(started?'Tu avance está en este dispositivo. Puedes actualizar tus datos antes de entregar.':'Estos datos aparecerán en tu reporte de evidencias.')+'</p>'+input('name','Nombre completo','Escribe tu nombre',S.name)+input('group','Grupo','Ej. 1-A',S.group,28)+'<div id="err" role="alert" class="error"></div>'+btn(started?({study:'Continuar repaso',exam:'Continuar examen',review:'Continuar revisión',report:'Ver reporte'})[stage()]:'Comenzar repaso','start','wide primary')+'<div class="note">'+icon('lock')+'<span>Tu avance se guarda en este navegador. Para cambiar de dispositivo, guarda una copia.</span></div><div class="center pad"><button class="titlelink" data-do="load">Recuperar avance</button></div></section></div>'}
+function heading(k,t,desc){return '<div class="kicker">'+k+'</div><h1 class="pageTitle">'+t+'</h1><p class="lede">'+desc+'</p>'}
+const lessons=[
+['Torca de una fuerza','τ = ± r F sen θ = ± F d⊥','Traza la línea de acción de la fuerza. El brazo d⊥ es la distancia perpendicular desde el eje hasta esa línea. Usa metros, newtons y grados. El giro antihorario es positivo.','Una llave de 30 cm apunta a la derecha. Aplicas 40 N a 30° hacia abajo. ¿Cuánto vale la torca?','La componente hacia abajo es de 20 N. Por tanto, τ = −0.30 × 20 = −6 N·m. La componente horizontal pasa por el eje.'],
+['Equilibrio de una viga','ΣFₓ = 0     ·     ΣFᵧ = 0     ·     Στ = 0','Dibuja todas las fuerzas. En una viga uniforme, el peso actúa a la mitad. Tomar momentos respecto a una articulación elimina sus reacciones de esa ecuación.','Una viga de 2 m y 80 N se articula a la izquierda y se sostiene a la derecha con una cuerda vertical. ¿Cuánto tira la cuerda?','2T − 80 × 1 = 0. Así, T = 40 N. Los otros 40 N los aporta la articulación hacia arriba. Un par de fuerzas opuestas puede sumar cero en fuerza y aun producir giro.'],
+['Centro de masa en una recta y en el plano','xCM = Σ(mᵢ xᵢ) / Σmᵢ     ·     yCM = Σ(mᵢ yᵢ) / Σmᵢ','Elige un solo origen y calcula un promedio ponderado por cada eje. Una barra uniforme se puede representar mediante una masa en su punto medio.','En (0, 0) hay 2 kg y en (6, 3) hay 4 kg. Las coordenadas están en metros. ¿Dónde está el centro de masa?','M = 6 kg. xCM = (2 × 0 + 4 × 6) / 6 = 4 m. yCM = (2 × 0 + 4 × 3) / 6 = 2 m. El centro está más cerca de la masa mayor.'],
+['Placas homogéneas y recortes','xCM = Σ(Aᵢ xᵢ) / ΣAᵢ     ·     yCM = Σ(Aᵢ yᵢ) / ΣAᵢ','Si la densidad y el espesor son constantes, usa las áreas como pesos. Suma rectángulos sin traslape o resta los huecos. Mide todos los centros desde el mismo origen.','De un cuadrado de 10 cm de lado se retira la esquina superior derecha de 2 × 2 cm. ¿Dónde queda el centro medido desde abajo a la izquierda?','El cuadrado tiene área 100 y centro (5, 5). El hueco tiene área 4 y centro (9, 9). Cada coordenada vale (100 × 5 − 4 × 9) / 96 ≈ 4.83 cm.']];
+function lessonsUI(){return lessons.map(([t,f,h,q,a],i)=>'<details '+(!i?'open':'')+'><summary>'+t+'</summary><div class="math">'+f+'</div><p>'+h+'</p><p><strong>Inténtalo.</strong> '+q+'</p><details><summary>Ver solución del ejemplo</summary><p>'+a+'</p></details></details>').join('')}
+function study(){return heading('PASO 1 DE 5','Repaso antes del examen','Ten a la mano papel, lápiz y una calculadora en grados. Resuelve los ejemplos antes de ver las soluciones. No necesitas integrales.')+'<section class="panel">'+lessonsUI()+'</section><section class="panel"><h2>Bitácora de estudio</h2>'+memo('study','¿Qué estudiaste y cómo resolviste uno de los ejemplos?','Describe un paso de tu procedimiento y cómo comprobaste el resultado.')+'<p class="sub">Tu explicación se incluirá en las evidencias. Conserva también tus operaciones en papel.</p><div id="err" role="alert" class="error"></div><div class="actions">'+btn('Inicio','home')+btn('Generar primer examen','first','primary')+'</div></section>'}
+function problem(q){return '<div class="problem"><p>'+q.text+'</p>'+q.fig+'</div>'}
+function answerInput(k,j,f,v,fix=false){let key=(fix?'fix':'ans')+'-'+k+'-'+j;return '<div><label for="'+key+'">'+(fix?'Corrección · ':'')+f[0]+'</label><div class="unit"><input autocomplete="off" type="text" id="'+key+'" data-key="'+key+'" maxlength="18" value="'+esc(v)+'" placeholder="Resultado"><span>'+f[2]+'</span></div></div>'}
+function exam(){
+let i=S.exams.length-1,e=get(i),k=S.q,q=exams[i][k];
+return heading('PASO '+(i?4:2)+' DE 5   ·   '+code(e),i?'Segundo examen':'Primer examen','Trabaja en grados, usa g = 9.81 m/s² y toma el giro antihorario como positivo. Las figuras son esquemáticas. Escribe solo números, con signo si corresponde. Redondea al final a dos decimales. Se acepta punto o coma decimal.')+
+'<nav class="qnav">'+exams[i].map((_,j)=>'<button class="'+(j===k?'active':e.answers[j].every(x=>Number.isFinite(value(x)))?'done':'')+'" aria-label="Problema '+(j+1)+'" data-do="q'+j+'">'+(j+1)+(e.answers[j].every(x=>Number.isFinite(value(x)))?icon('check'):'')+'</button>').join('')+'</nav><section class="panel"><div class="spread short"><span class="badge">'+q.topic+'</span><span class="muted">Problema '+(k+1)+' de 6</span></div><h2 class="short">'+q.title+'</h2>'+problem(q)+'<div class="answers">'+fields(q,(f,j)=>answerInput(k,j,f,e.answers[k][j]))+'</div>'+memo('work-'+k,'Procedimiento (opcional)','Anota tu ecuación, sustitución o razonamiento. También puedes adjuntar fotos al final.',e.work[k],300)+'<div id="err" class="error" role="alert"></div><div class="actions">'+btn(k?'Anterior':'Guardar y salir',k?'q'+(k-1):'home')+btn(k===5?'Revisar y calificar':'Siguiente problema',k===5?'submit':'q'+(k+1),'primary')+'</div></section><p class="sub pad">Cada problema vale lo mismo. Si hay dos resultados, cada uno vale la mitad. La calificación original se conserva después de corregir. Tolerancia de ±0.01 en las unidades indicadas.</p>'}
+function summary(i){return '<div><strong>Examen '+(i+1)+'</strong><div class="score">'+grade(i)+'<span style="font-size:17px"> / 10</span></div>'+topics.map(t=>'<small>'+t+' · '+fmt(score(i,t))+' de 3</small>').join('')+'<small>'+stamp(get(i).end)+'</small></div>'}
+function reviewCard(i,k,read=false){
+let q=exams[i][k],e=get(i),s=points(i,k);
+return '<section class="panel reviewcard" id="card'+i+'-'+k+'"><div class="spread"><h3>'+(k+1)+'. '+q.title+'</h3><span class="badge '+(s===1?'green':'amber')+'">'+(s===1?'Correcto':s===0?'Incorrecto':'Parcial')+' · '+fmt(s)+'/1</span></div><details class="pad" style="border:0"><summary>Enunciado y procedimiento original</summary>'+problem(q)+'<p>'+esc(e.work[k]||'Sin anotaciones digitales.')+'</p></details>'+fields(q,([label,v,u],j)=>'<div class="lineitem"><strong>'+label+'</strong><span class="'+(ok(e.answers[k][j],v)?'good':'')+'">Tu respuesta: '+esc(e.answers[k][j])+' '+u+' · Correcta: <b>'+fmt(v)+' '+u+'</b></span></div>')+'<div class="callout">'+q.steps.map(x=>'<p>'+x+'</p>').join('')+'</div>'+(s===1?'':'<p><strong>Para revisar.</strong> '+q.hint+'</p><div class="answers">'+fields(q,(f,j)=>ok(e.answers[k][j],f[1])?'':read?'<p>Corrección · '+f[0]+': '+esc(e.fix[k][j])+' '+f[2]+'</p>':answerInput(k,j,f,e.fix[k][j],true))+'</div>')+'</section>'}
+function review(){
+let i=S.exams.length-1,low=score(i,topics[0])<score(i,topics[1])?0:1,miss=exams[i].map((q,k)=>points(i,k)<1?k+1:0).filter(Boolean);
+return heading(i?'PASO 5 DE 5':'PASO 3 DE 5',i?'Revisa tu segundo examen':'Corrige y vuelve a estudiar','Compara tus operaciones con las soluciones. Rehaz los cálculos que fallaron y escribe los resultados corregidos. Tu nota original se mantiene.')+'<section class="panel"><div class="scoregrid">'+summary(i)+'<div><strong>'+(miss.length?'Para repasar':'¡Seis problemas correctos!')+'</strong><p>'+(miss.length?'Revisa '+(miss.length===1?'el problema ':'los problemas ')+miss.join(', ')+'. '+(score(i,topics[0])===score(i,topics[1])?'Repasa ambos temas.':'Empieza por '+topics[low].toLowerCase()+'.'):'Comprueba un resultado por otro método y explica cómo lo hiciste.')+'</p></div></div></section>'+exams[i].map((q,k)=>reviewCard(i,k)).join('')+'<section class="panel"><h2 class="short">'+(i?'Reflexión final':'Registro de correcciones')+'</h2>'+memo(i?'final':'review',i?'¿Qué cambió entre tus intentos y qué te falta practicar?':'¿En qué paso te equivocaste y cómo lo corregiste?','Cita un problema y una decisión concreta. Si todo fue correcto, explica una verificación independiente.')+(i?'':'<h3 class="pad short">Segundo repaso</h3>'+lessonsUI()+memo('plan','¿Qué volviste a estudiar y qué hiciste diferente al practicar?','Resuelve de nuevo un ejemplo y describe la comprobación.'))+'<div id="err" class="error" role="alert"></div><div class="actions">'+btn('Guardar y salir','home')+btn(i?'Preparar evidencias':'Generar segundo examen',i?'finish':'second','primary')+'</div></section>'}
+
+function delta(){let d=Number(grade(1))-Number(grade(0));return (d>0?'+':'')+d.toFixed(2)+' puntos sobre 10'}
+function report(){return heading('PASO 5 DE 5','Evidencias de aprendizaje',esc(S.name)+' · Grupo '+esc(S.group))+'<section class="panel"><div class="spread wrap"><h2>Comparación de resultados</h2><span class="badge">'+delta()+'</span></div><div class="scoregrid">'+summary(0)+summary(1)+'</div><p>Las calificaciones corresponden a tus respuestas originales. Tus correcciones se muestran por separado.</p></section><section class="panel"><h2 class="short">Bitácora de estudio</h2>'+['study','review','plan','final'].map((k,j)=>'<details><summary>'+['Estudio inicial','Correcciones','Segundo repaso','Reflexión final'][j]+'</summary><p style="overflow-wrap:anywhere">'+esc(S[k])+'</p></details>').join('')+'</section><section class="panel"><h2>Procedimientos y entrega</h2><p>Puedes incluir hasta dos fotos de tus operaciones por examen. Revisa que se lean bien. Evita incluir rostros o datos de otras personas.</p>'+[0,1].map(i=>'<label for="pic'+i+'">Examen '+(i+1)+' · '+get(i).pics.length+' de 2 fotos</label>'+(get(i).pics.length<2?'<input type="file" accept="image/*" id="pic'+i+'" data-pic="'+i+'">':'')+'<div class="sheet">'+get(i).pics.map((s,j)=>'<div><img alt="Procedimiento '+(j+1)+'" src="'+s+'"><button data-do="remove'+i+j+'">Quitar foto</button></div>').join('')+'</div>').join('')+'<div class="callout">Descarga el PDF y entrégalo a tu profesor junto con los procedimientos que no hayas incluido. La página no envía archivos automáticamente.</div><div class="actions">'+btn('Editar reflexión','edit')+btn(icon('save')+'Descargar evidencias en PDF','pdf','primary')+'</div></section>'+[0,1].map(i=>'<section class="panel"><details style="border:0;padding:0"><summary>Consultar examen '+(i+1)+' y soluciones</summary><div class="stack pad">'+exams[i].map((_,k)=>reviewCard(i,k,true)).join('')+'</div></details></section>').join('')}
+function render(){
+$('#tools').innerHTML=btn(icon('guide')+'<span>Guía<span class="extra"> de entrega</span></span>','guide','flat')+btn(icon('save')+'<span>Guardar<span class="extra"> avance</span></span>','backup');
+$('#foot').innerHTML='<span>Estática · Universidad Autónoma de Sinaloa</span>'+(S.view==='home'?'<button data-do="reset">Nueva tarea</button>':'<button data-do="home">Volver al inicio</button>');
+app.innerHTML=S.view==='home'?home():'<div class="content">'+({study,exam,review,report})[S.view]()+'</div>';
+}
+function err(s,id){let p=$('#err');if(p)p.textContent=s;let x=id?document.getElementById(id):p;if(x){x.focus({preventScroll:true});x.scrollIntoView({block:'center'})}else toast(s)}
+function validateInfo(){for(let k of ['name','group'])if(!S[k].trim()){err('Escribe tu nombre y grupo para continuar.',k);return false}return true}
+function validNote(k){if(S[k].trim().length<12){err('Escribe una explicación de al menos 12 caracteres en tu bitácora.',k);return false}return true}
+function download(blob,file){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function filename(){return 'Estatica_'+(S.name.trim().replace(/[^a-z0-9áéíóúñ]+/gi,'_').slice(0,40)||'avance')}
+function handle(a){
+if(modal.open)modal.close();
+let i=S.exams.length-1,e=get(i);
+if(a==='guide')ask('¿Qué debes entregar?','<ol><li>Estudia los ejemplos y registra tu procedimiento inicial.</li><li>Resuelve seis problemas en papel. Captura tus resultados y pulsa «Revisar y calificar».</li><li>Compara con las soluciones, corrige cada error y registra lo que volviste a estudiar.</li><li>Resuelve otro examen de seis problemas y explica qué cambió.</li><li>Descarga el PDF con ambos intentos y entrégalo con tus operaciones. Puedes anexar fotos desde la página.</li></ol><p class="sub">«Guardar avance» descarga una copia para continuar después. Ese archivo JSON no es la entrega. Usa «Recuperar avance» en el inicio para abrirlo.</p>');
+if(a==='home')go('home');
+if(a==='start'&&validateInfo()){S.started=true;go(stage())}
+if(a==='first'&&validNote('study')&&!get(0))newExam();
+if(/^q[0-5]$/.test(a)){S.q=+a[1];go('exam')}
+if(a==='submit'){
+for(let k=0;k<6;k++)for(let j=0;j<e.answers[k].length;j++)if(!Number.isFinite(value(e.answers[k][j]))){S.q=k;go('exam');return err('Completa este resultado con un número, sin unidades. Para negativos usa el signo −.','ans-'+k+'-'+j)}
+ask('¿Calificar este examen?','<p>Se conservarán tus respuestas originales y después podrás corregirlas. La corrección no modifica tu calificación.</p>','grade','Calificar examen')}
+if(a==='grade'&&!e.end){e.end=now();go('review')}
+if(a==='second'||a==='finish'){
+if(pending(i)){for(let k=0;k<6;k++)for(let j=0;j<e.answers[k].length;j++){let v=exams[i][k].fields[j][1];if(!ok(e.answers[k][j],v)&&!ok(e.fix[k][j],v)){let t=document.getElementById('fix-'+k+'-'+j);t.closest('.answers').nextElementSibling?.remove();let warning=document.createElement('p');warning.className='error';warning.textContent='Revisa la corrección. Compara con el resultado y las unidades de la solución.';t.closest('.answers').after(warning);t.focus();t.scrollIntoView({block:'center'});return}}}
+if(a==='second'&&i===0&&validNote('review')&&validNote('plan'))newExam();
+if(a==='finish'&&i===1&&validNote('final')){S.finished=true;go('report')}}
+if(a==='edit'){S.finished=false;go('review');$('#final').scrollIntoView({block:'center'})}
+if(a==='reset')ask('¿Empezar otra tarea?','<p>Se borrarán los intentos y las fotos de este navegador. Guarda tu avance o descarga tu reporte antes de continuar.</p>','clear','Borrar y empezar');
+if(a==='clear'){S=empty();exams=[];go('home')}
+if(a==='backup'){download(new Blob([JSON.stringify(S)],{type:'application/json'}),filename()+'_avance.json');toast('Copia de avance en JSON. Usa «Recuperar avance» para abrirla.')}
+if(a==='load'){$('#import').value='';$('#import').click()}
+if(a==='restore'&&restored){S=restored;restored=null;exams=S.exams.map(generate);go('home');toast('Avance recuperado')}
+if(a.startsWith('remove')){get(+a[6]).pics.splice(+a[7],1);save();render()}
+if(a==='pdf')makePDF();
+}
+document.addEventListener('click',ev=>{let t=ev.target.closest('[data-do]');if(t)handle(t.dataset.do)});
+app.addEventListener('input',ev=>{
+let id=ev.target.dataset.key;if(!id)return;
+let [type,k,j]=id.split('-'),v=ev.target.value,e=S.exams.at(-1);
+if(type==='ans'||type==='fix'){v=v.replace(/−/g,'-');e[type==='ans'?'answers':'fix'][k][j]=v}
+else if(type==='work')e.work[k]=v;
+else S[id]=v;
+if(type==='fix'){let tag=ev.target.closest('.answers').nextElementSibling;if(tag?.classList.contains('error'))tag.remove()}if($('#err'))$('#err').textContent='';
+save()});
+let restored;
+function restore(raw){
+let a=JSON.parse(raw),assert=x=>{if(!x)throw Error('invalid')},s=empty();
+assert(a.v===1&&Array.isArray(a.exams)&&a.exams.length<=2);
+for(let k of ['name','group','study','plan','review','final']){assert(typeof a[k]==='string'&&a[k].length<=({name:80,group:28}[k]||460));s[k]=a[k]}
+s.started=!!a.started;s.finished=!!a.finished;
+s.q=Number.isInteger(a.q)&&a.q>=0&&a.q<6?a.q:0;
+for(let e of a.exams){
+assert(Number.isInteger(e.mask)&&e.mask>=0&&e.mask<64&&Number.isInteger(e.seed)&&e.seed>0&&e.seed<4294967296);
+assert(!isNaN(Date.parse(e.start))&&(!e.end||!isNaN(Date.parse(e.end))));
+let qs=generate(e);
+for(let k of ['answers','fix'])assert(Array.isArray(e[k])&&e[k].length===6&&e[k].every((row,l)=>Array.isArray(row)&&row.length===qs[l].fields.length&&row.every(x=>typeof x==='string'&&x.length<=18&&(k==='fix'||!e.end||Number.isFinite(value(x))))));
+assert(Array.isArray(e.work)&&e.work.length===6&&e.work.every(x=>typeof x==='string'&&x.length<=300));
+assert(Array.isArray(e.pics)&&e.pics.length<=2&&e.pics.every(x=>typeof x==='string'&&x.length<1500000&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(x)));
+s.exams.push({seed:e.seed,mask:e.mask,start:new Date(e.start).toISOString(),end:e.end?new Date(e.end).toISOString():'',answers:e.answers,fix:e.fix,work:e.work,pics:e.pics})}
+assert(!s.exams[1]||s.exams[0].end);assert(!s.finished||s.exams[1]?.end);assert(!s.exams.length||s.started);
+return s}
+$('#import').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{if(f.size>7000000)throw Error();restored=restore(await f.text());ask('Recuperar avance','<p>Copia de '+esc(restored.name||'estudiante')+'. Reemplazará el avance de este navegador.</p>','restore','Recuperar')}catch{toast('Archivo inválido. Elige la copia JSON de esta actividad.')}};
+function loadImg(url){return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url})}
+let processing=false;
+app.addEventListener('change',async ev=>{
+let n=ev.target.dataset.pic;if(n===undefined||!ev.target.files.length||processing)return;
+let url=URL.createObjectURL(ev.target.files[0]),e=get(+n);processing=true;
+try{let img=await loadImg(url),c=document.createElement('canvas'),s=Math.min(1,1450/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;
+let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);
+let data=c.toDataURL('image/jpeg',.8);if(data.length>1000000)data=c.toDataURL('image/jpeg',.56);if(data.length>=1500000)throw Error();
+if(e.pics.length<2)e.pics.push(data);save();render();toast('Foto añadida al reporte.')}catch{toast('No se pudo cargar la imagen. Prueba una foto JPG o PNG.')}finally{processing=false;URL.revokeObjectURL(url)}});
+
+function pdfBytes(pages){
+const enc=new TextEncoder(),parts=[],off=[0];let pos=0;
+function put(x){if(typeof x==='string')x=enc.encode(x);parts.push(x);pos+=x.length}
+function obj(n,t){off[n]=pos;put(n+' 0 obj\n'+t+'\nendobj\n')}
+put('%PDF-1.4\n%âãÏÓ\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(i*3+3)+' 0 R').join(' ')+'] >>');
+pages.forEach((jpg,i)=>{let n=3+i*3,t='q 612 0 0 792 0 0 cm /P Do Q\n';
+obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /XObject << /P '+(n+2)+' 0 R >> >> /Contents '+(n+1)+' 0 R >>');
+obj(n+1,'<< /Length '+t.length+' >>\nstream\n'+t+'endstream');
+off[n+2]=pos;put((n+2)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width 1530 /Height 1980 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');put(jpg);put('\nendstream\nendobj\n')});
+let table=pos;put('xref\n0 '+off.length+'\n0000000000 65535 f \n');off.slice(1).forEach(o=>put(String(o).padStart(10,'0')+' 00000 n \n'));put('trailer\n<< /Root 1 0 R /Size '+off.length+' >>\nstartxref\n'+table+'\n%%EOF\n');return new Blob(parts,{type:'application/pdf'})}
+async function makePDF(){
+if(processing)return toast('Espera a que se cargue la imagen.');
+let btn=$('[data-do=pdf]');btn.disabled=true;processing=true;toast('Preparando el PDF…');
+try{
+let pages=[],c=document.createElement('canvas');c.width=1530;c.height=1980;let ctx=c.getContext('2d');ctx.scale(2.5,2.5);
+let y,navy='#10264c',blue='#1748b2',grey='#425778',width=528;
+function text(s,x,yy,sz=11,b=false,col=navy){ctx.font=(b?'bold ':'')+sz+'px Arial';ctx.fillStyle=col;ctx.fillText(s,x,yy)}
+function wrap(s,sz,w=width,b=false){ctx.font=(b?'bold ':'')+sz+'px Arial';let lines=[],row='';for(let word of s.trim().split(/\s+/)){if(ctx.measureText(row+' '+word).width>w&&row){lines.push(row);row=''}while(ctx.measureText(word).width>w){let n=word.length;while(n>1&&ctx.measureText(word.slice(0,n)).width>w)n--;lines.push(word.slice(0,n));word=word.slice(n)}row+=(row?' ':'')+word}lines.push(row);return lines}
+function para(s,sz=10.6,b=false,col=navy,lh=14){for(let row of wrap(s,sz,width,b)){text(row,42,y,sz,b,col);y+=lh}}
+function sep(){ctx.fillStyle='#cad6e9';ctx.fillRect(42,y,width,.7);y+=19}
+function begin(t){
+ctx.fillStyle='white';ctx.fillRect(0,0,612,792);ctx.fillStyle=blue;ctx.fillRect(0,0,612,6);
+text('UAS    /    ESTÁTICA     ·     AERONÁUTICA',42,37,9,true,blue);text('TORCA Y CENTRO DE MASA',425,37,9,true,grey);text(t,42,73,23,true);
+y=96;para(S.name+'   ·   Grupo '+S.group,10.5,true,grey,13);y+=3;sep()}
+function end(){ctx.fillStyle='#c6d4e8';ctx.fillRect(42,744,width,1);text('Evidencias de aprendizaje    /    '+code(get(0))+'   ·   '+code(get(1)),42,763,9,false,grey);text('Pág. '+(pages.length+1),530,763,9,true,blue);
+pages.push(Uint8Array.from(atob(c.toDataURL('image/jpeg',.91).split(',')[1]),v=>v.charCodeAt(0)))}
+function check(h,t){if(y+h>736){end();begin(t+' · continuación')}}
+begin('Reporte de aprendizaje');
+for(let i=0;i<2;i++){let x=42+270*i;ctx.fillStyle='#edf3ff';ctx.fillRect(x,y-8,258,94);text('EXAMEN '+(i+1)+'    /    '+code(get(i)),x+14,y+11,9,true,blue);text(grade(i)+' / 10',x+14,y+39,20,true,blue);text('Torca  '+fmt(score(i,topics[0]))+'/3      Centro de masa  '+fmt(score(i,topics[1]))+'/3',x+14,y+58,10,true);text('Calificado el '+stamp(get(i).end),x+14,y+74,9,false,grey)}
+y+=112;para('Cambio en la calificación original: '+delta()+'.',12,true);y+=7;para('Cada problema vale una unidad. Los incisos tienen el mismo peso dentro del problema. La suma se convierte a una escala de 0 a 10. Las correcciones no alteran la nota inicial.',10,false,grey);y+=9;sep();
+for(let [t,s] of [['Estudio inicial',S.study],['Corrección del primer examen',S.review],['Segundo repaso',S.plan],['Reflexión final',S.final]]){check(38+wrap(s,10.5).length*13,'Bitácora');para(t,12,true,blue);y+=4;para(s,10.5,false,navy,13);y+=13}
+end();
+for(let i=0;i<2;i++){
+let e=get(i),title='Examen '+(i+1)+'   /   '+grade(i)+' de 10';begin(title);
+para('Inicio: '+stamp(e.start)+'     ·     Cierre: '+stamp(e.end)+'     ·     Versión '+code(e),9.8,false,grey);y+=11;
+for(let k=0;k<6;k++){
+if(k===3&&y>450){end();begin(title+' · continuación')}let q=exams[i][k];let rows=q.fields.map(([n,v,u],j)=>n+'   ·   Original: '+e.answers[k][j]+' '+u+'   /   Clave: '+fmt(v)+' '+u+'   /   '+(ok(e.answers[k][j],v)?'Correcto':'Corrección: '+e.fix[k][j]+' '+u));
+let work=e.work[k]?'Procedimiento inicial: '+e.work[k]:'',sol=q.steps.join(' '),h=65+wrap(q.text,10.5).length*13+rows.reduce((s,r)=>s+wrap(r,10,width,true).length*14,0)+wrap(sol,10).length*13+(work?wrap(work,10).length*13+6:0);
+check(h,title);para((k+1)+'. '+q.title+'    ·    '+fmt(points(i,k))+' / 1',12,true,blue);y+=5;para(q.text,10.5,false,navy,13);y+=5;
+for(let r of rows)para(r,10,true,'#116460');y+=5;
+if(work){para(work,10,false,navy,13);y+=6}para(sol,10,false,grey,13);y+=5;sep()}
+end()}
+for(let i=0;i<2;i++)for(let [j,url] of get(i).pics.entries()){let im=await loadImg(url);begin('Examen '+(i+1)+'   /   Procedimiento '+(j+1));let sc=Math.min(width/im.width,(728-y)/im.height);ctx.drawImage(im,(612-im.width*sc)/2,y,im.width*sc,im.height*sc);end()}
+download(pdfBytes(pages),filename()+'_evidencias.pdf');toast('PDF listo. Revisa la descarga y entrégala a tu profesor.');
+}catch(ex){console.error(ex);toast('No se pudo generar el PDF. Guarda tu avance e intenta de nuevo sin fotos.')}finally{processing=false;btn.disabled=false}}
+try{let raw=localStorage.getItem(key);if(raw){S=restore(raw);exams=S.exams.map(generate);S.view=S.started?stage():'home'}}catch{$('#warn').hidden=false}
+render()
+</script></body></html>
